@@ -74,3 +74,25 @@ must perform no decoding or decompression on the login host. Verification,
 extraction, feature computation and downstream probes run through Slurm. Global
 feature caches persist pooled embeddings only; full spatial maps require explicit
 dense-task need.
+
+## Home quota offload on 2026-11-18
+
+Slurm job **213655** moved five inactive archive trees to
+`/nbu/people/ppopescu/stable-challenge-image-next-round/home-offload`. The
+paths below are relative to `experiment_outputs` and resolve to the same
+relative paths under the NBU destination.
+
+| Archive | Home file blocks released |
+|---|---:|
+| `green-area` | 5.15 GiB |
+| `next-round/training` | 3.36 GiB |
+| `sweeps` | 3.19 GiB |
+| `duration` | 0.53 GiB |
+| `backbone-pooling` | 1.25 GiB |
+
+The move released **13.48 GiB** in total. Each tree was checksum-verified
+before publication, and each published link was checked against its NBU
+destination. Home usage after the migration was 60.38 GiB out of 100 GiB.
+The active ViT and LocaLeReg workflow continued using its own scratch paths.
+The per-tree audit is `home-offload/audit-213655.jsonl` relative to the
+project's NBU directory.

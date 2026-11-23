@@ -74,6 +74,9 @@ def make_encoder(config=None):
     if backbone == 'resnet18':
         return CompactResNet18(c.get('stage_widths', [40,80,160,320]),
                                c.get('stage_depths', [2,2,2,2]), c.get('readout', 'gap'))
+    if backbone == 'vit-tiny-p8':
+        from .vit_locale.vit import TinyViT
+        return TinyViT()
     raise ValueError(f'Unsupported backbone: {backbone}')
 
 
@@ -90,8 +93,17 @@ def make_method(config):
                 return make_encoder(config)
             factory.__name__ = name
             register_model(factory)
-    return LeJEPA(encoder_name=name, pretrained=False,
-                  lamb=config["lamb"], n_slices=config["n_slices"], drop_path_rate=0.)
+    method = LeJEPA
+    kwargs = {}
+    if "objective" in config:
+        from .vit_locale.method import MatchedLeJEPA
+        method = MatchedLeJEPA
+        kwargs["config"] = config
+    elif config.get('local_views') == 0:
+        from .cnn_round.objective import GlobalOnlyLeJEPA
+        method = GlobalOnlyLeJEPA
+    return method(encoder_name=name, pretrained=False,
+                  lamb=config["lamb"], n_slices=config["n_slices"], drop_path_rate=0., **kwargs)
 
 
 def load_encoder(path):

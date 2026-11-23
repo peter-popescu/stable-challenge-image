@@ -23,7 +23,9 @@ def resolve_augmentation(config):
             raise ValueError(f'Invalid range: {key}')
         if key.endswith('_scale') and hi > 1:
             raise ValueError('Crop area fractions must not exceed one')
-    for key in ('global_views', 'local_views', 'global_size', 'local_size', 'blur_kernel'):
+    if type(policy['local_views']) is not int or policy['local_views'] < 0:
+        raise ValueError('local_views must be a nonnegative integer')
+    for key in ('global_views', 'global_size', 'local_size', 'blur_kernel'):
         if type(policy[key]) is not int or policy[key] < 1:
             raise ValueError(f'{key} must be a positive integer')
     if policy['blur_kernel'] % 2 != 1:

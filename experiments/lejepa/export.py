@@ -12,10 +12,10 @@ from .model import load_encoder
 def export(checkpoint, output):
     torch.set_num_threads(1)
     encoder = load_encoder(checkpoint)
-    return export_encoder(encoder, output)
+    return export_encoder(encoder, output, exact_width='objective' in encoder.experiment_config)
 
 
-def export_encoder(encoder, output):
+def export_encoder(encoder, output, *, exact_width=False):
     """Use the shared export utility, with zero padding only at export."""
     torch.set_num_threads(1)
     encoder = encoder.eval().cpu()
@@ -28,6 +28,18 @@ def export_encoder(encoder, output):
     # The shared-node allocation may contain only a few of the host's CPUs.
     with patch.object(ort, 'InferenceSession', side_effect=bounded_session):
         export_onnx(encoder, str(output), pad=True)
+    if exact_width:
+        import onnx
+
+        # The legacy exporter can leave the feature axis of Pad symbolic.
+        # Its value is fixed by PadTo; update only the public type metadata.
+        graph = onnx.load(str(output), load_external_data=False)
+        width = graph.graph.output[0].type.tensor_type.shape.dim[1]
+        if width.HasField('dim_value') and width.dim_value != 1024:
+            raise ValueError('Unexpected ONNX output width')
+        width.dim_value = 1024
+        onnx.save(graph, str(output))
+        onnx.checker.check_model(str(output))
     assert Path(output).stat().st_size < 20 * 1024**2
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1
@@ -38,7 +50,8 @@ def export_encoder(encoder, output):
         with torch.no_grad():
             expected = PadTo(encoder)(x).numpy()
         actual = session.run(None, {'image': x.numpy()})[0]
-        assert actual.shape == (batch, 1024)
+        assert actual.shape == (batch, 1024) and actual.dtype == np.float32
+        assert np.isfinite(actual).all()
         np.testing.assert_allclose(actual, expected, rtol=1e-3, atol=1e-4)
 
 

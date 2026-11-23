@@ -150,8 +150,8 @@ def completed_result(spec, output):
     return result
 
 
-def run(spec,device='cuda'):
-    output=OUTPUT/spec['name'];output.mkdir(parents=True,exist_ok=True)
+def run(spec,device='cuda',output_root=OUTPUT):
+    output=output_root/spec['name'];output.mkdir(parents=True,exist_ok=True)
     existing=completed_result(spec,output)
     if existing is not None:return existing
     if (output/'cache/pruned.json').exists():

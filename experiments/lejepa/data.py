@@ -29,6 +29,9 @@ def augmentation(c, local=False):
     if c['solarization_probability']:
         transforms.append(T.RandomSolarize(c['solarization_threshold'],
                                            p=c['solarization_probability']))
+    if c.get('degradation_probability'):
+        from .degradation import RandomDegradation
+        transforms.append(RandomDegradation(c['degradation_probability']))
     return T.Compose(transforms + [preprocessing()])
 
 

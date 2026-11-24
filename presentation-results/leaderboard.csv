@@ -1,0 +1,7 @@
+run_id,checkpoint,readout,onnx_sha256,submission_date,evaluation_date,evaluation_id,score_pct,submitted_export_path,reported_submission_identifier,identity_status,historical_local_loo_pct,notes
+original-200-seed42,200,max2,,,,,62.60,,869f65b3caa341222b2518b3666bccf764d8365e24646192e6d303e59d7c7405,reported model only,68.40,experiments/lejepa/SUBMISSIONS.md
+tuned-200-seed42,200,max2,,,,,61.37,,93ac0d2c9ef9425b4899b3c9af51d7d378322ee721ce756c61489cd6247fb296,reported model only,72.40,experiments/lejepa/SUBMISSIONS.md
+tuned-400-seed43,400,max2,,,,,62.53,,c5a48edfc111f2bfe73a593ece4b52c44c4325cb67ee3554b8f8a53b4bf20fc2,reported model only,73.47,experiments/lejepa/SUBMISSIONS.md
+jitter-200-seed42,200,max2,6eb03d72f752a4f47b7afa04d45eb1a17b1a495bbc92a7e2f529a2d083ffe809,,,,,experiment_outputs/submissions/jitter-strong-seed42-epoch200/lejepa-resnet9-jitter-strong-seed42-epoch200.onnx,,prepared export,72.13,Submission metadata records preparation
+resnet18-tuned-400-seed42,400,last_two_avgmax,56ea4ea609a0121decb929e28ca95aea79450129962f2e168f5ba5537570653d,,,,,experiment_outputs/next-round/final-frozen/exports/resnet18-tuned-400-seed42__last_two_avgmax.onnx,,candidate export,76.13,Confirm whether this export was submitted
+resnet18-tuned-1600,800,last_two_avgmax,bec385055c316f34ca3348fa3fbd707db5d232fe215b0d0c68b01b52906cfe9e,,,,,/nbu/people/ppopescu/stable-challenge-image-next-round/vit-transfer/resnet18-milestones/epoch800/last_two_avgmax.onnx,,candidate export,77.07,Confirm whether this export was submitted

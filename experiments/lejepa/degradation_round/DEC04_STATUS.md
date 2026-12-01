@@ -82,6 +82,9 @@ uses the latest successfully evaluated upload and may refresh after selection.
 | **255377** | `distill-high` | Weight 0.14137, targeting 75% of the LeJEPA gradient at initialization | ~3.5 h from start | **255394** after 255377 |
 | **255395** | `r9-pairs` | Compare mean/max blocks of 512 features per encoder, with raw and per-image unit-normalized concatenation | After R9 endpoint and **255391** | Exports from the same job |
 
+As of Tuesday at 13:56, all seven training jobs were running and logging optimizer
+steps. Slurm estimated a 14:20 start for the unlabeled-only PCA refit.
+
 The 400-epoch CNN arms monitor official clean LOO and update the recoverable checkpoint
 every 100 epochs. The 800-epoch arm does so every 200 epochs. Endpoint jobs use the
 actual checkpoint epoch in the output name if a training job ends early. Evaluation

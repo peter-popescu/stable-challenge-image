@@ -34,18 +34,22 @@ CORRUPTIONS = {
 SEED = 42
 
 
+def image_batches(ds, ids, kind=None, severity=None, seed=SEED):
+    for offset in range(0, len(ids), 32):
+        batch = []
+        for row in ids[offset:offset + 32]:
+            image = ds[int(row)]['image'].convert('RGB').resize((96, 96), Image.Resampling.BILINEAR)
+            if kind is not None:
+                generator = torch.Generator().manual_seed(seed + int(row)) if kind == 'noise' else None
+                image = degrade(image, kind, severity, generator)
+            batch.append(np.asarray(image, dtype=np.float32) / 255)
+        yield normalize(torch.from_numpy(np.stack(batch)).permute(0, 3, 1, 2).cuda())
+
+
 def embeddings(model, spec, ds, ids, kind=None, severity=None, seed=SEED):
     values = {readout: [] for readout in KINDS}
     with torch.inference_mode():
-        for offset in range(0, len(ids), 32):
-            batch = []
-            for row in ids[offset:offset + 32]:
-                image = ds[int(row)]['image'].convert('RGB').resize((96, 96), Image.Resampling.BILINEAR)
-                if kind is not None:
-                    generator = torch.Generator().manual_seed(seed + int(row)) if kind == 'noise' else None
-                    image = degrade(image, kind, severity, generator)
-                batch.append(np.asarray(image, dtype=np.float32) / 255)
-            x = normalize(torch.from_numpy(np.stack(batch)).permute(0, 3, 1, 2).cuda())
+        for x in image_batches(ds, ids, kind, severity, seed):
             for readout, z in suite.pooled(model, x, spec, KINDS).items():
                 values[readout].append(z.cpu().numpy())
     return {readout: np.concatenate(parts) for readout, parts in values.items()}

@@ -137,9 +137,9 @@ def fit_probes(features, labels, folds):
     return [Ridge().fit(features[folds != i], labels[folds != i]) for i in range(5)]
 
 
-def evaluate(output, ds, calculate):
+def evaluate(output, ds, calculate, reuse):
     ids, labels, folds = development_index()
-    clean = features(output, ds, ids, calculate, 'clean')
+    clean = features(output, ds, ids, calculate, reuse, 'clean')
     rows, probes = {}, {}
     for name, z in clean.items():
         probes[name] = fit_probes(z, labels, folds)
@@ -150,20 +150,27 @@ def evaluate(output, ds, calculate):
     for kind, levels in CORRUPTIONS.items():
         for level, severity in enumerate(levels, start=1):
             case = f'{kind}_{level}'
-            for name, z in features(output, ds, ids, calculate, case, kind, severity).items():
+            for name, z in features(output, ds, ids, calculate, reuse, case, kind, severity).items():
                 rows[name]['corruptions'][case] = dict(severity=severity, **score(probes[name], z, labels, folds))
     for row in rows.values():
         row['corruption_mean'] = mean(v['accuracy'] for v in row['corruptions'].values())
     return rows
 
 
-def features(output, ds, ids, calculate, case, kind=None, severity=None):
+def features(output, ds, ids, calculate, reuse, case, kind=None, severity=None):
     path = output / f'features-{case}.npz'
     if not path.exists():
+        prior = reuse / path.name if reuse is not None else None
+        cached = None
+        if prior is not None and prior.is_file():
+            with np.load(prior) as stored:
+                np.testing.assert_array_equal(stored['row_ids'], ids)
+                # avgmaxstd stores the 256 means, 256 maxima, then stds.
+                cached = torch.from_numpy(stored['avgmaxstd'][:, :512]).cuda().split(32)
         batches = {}
         with torch.inference_mode():
-            for x in image_batches(ds, ids, kind, severity):
-                for name, z in calculate(x).items():
+            for i, x in enumerate(image_batches(ds, ids, kind, severity)):
+                for name, z in calculate(x, cached[i] if cached is not None else None).items():
                     batches.setdefault(name, []).append(z.cpu().numpy())
         values = {}
         for name, chunks in batches.items():
@@ -200,6 +207,7 @@ def main():
     parser.add_argument('mode', choices=('baseline', 'r18', 'r9', 'ensemble'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--checkpoint', type=Path, default=BASE_CHECKPOINT)
+    parser.add_argument('--reuse-r9-features', type=Path)
     args = parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Run through Slurm')
@@ -216,6 +224,15 @@ def main():
                 data_sha256=digest(DATA), folds_sha256=digest(FOLDS),
                 partners={k: dict(path=v, sha256=digest(v)) for k, v in partners.items()},
                 source_sha256=digest(__file__))
+    reuse = args.reuse_r9_features
+    if reuse is not None and (reuse / 'plan.json').is_file():
+        saved = json.loads((reuse / 'plan.json').read_text())
+        shared_keys = ('checkpoint_sha256', 'data_sha256', 'folds_sha256', 'source_sha256')
+        if args.mode != 'ensemble' or saved['mode'] != 'r9' or any(saved[k] != plan[k] for k in shared_keys):
+            raise ValueError('Incompatible degraded R9 feature cache')
+        plan['reuse'] = str(reuse)
+    else:
+        reuse = None
     plan_path = args.output / 'plan.json'
     if plan_path.exists() and json.loads(plan_path.read_text()) != plan:
         raise ValueError('Candidate inputs changed; use a new output directory')
@@ -226,8 +243,8 @@ def main():
     if args.mode == 'ensemble':
         partner_models = {name: load(dict(checkpoint=path), 'cuda') for name, path in partners.items()}
 
-        def calculate(x):
-            a = AVGMAX(model.spatial(x))
+        def calculate(x, cached):
+            a = AVGMAX(model.spatial(x)) if cached is None else cached
             values = {}
             for name, partner in partner_models.items():
                 b = AVGMAX(partner.spatial(x))
@@ -248,14 +265,14 @@ def main():
             pca = None
             kinds = ('gap', 'avgmaxstd', 'all_means', 'last_two_avgmax')
 
-        def calculate(x):
+        def calculate(x, _cached):
             return pool(stage_maps(model, x, backbone), backbone, kinds, pca)
 
         def build(name):
             factors = tuple(v.cpu() for v in pca) if name == 'pca384' else None
             return Single(model.cpu(), backbone, name, factors)
 
-    rows = evaluate(args.output, ds, calculate)
+    rows = evaluate(args.output, ds, calculate, reuse)
     atomic_json(args.output / 'scores.json', dict(plan=plan, readouts={**previous, **rows}))
     export_names = select_exports(rows)
     if args.mode == 'baseline':

@@ -46,7 +46,8 @@ class Experiment(pl.LightningModule):
         self.method = make_method(config)
         if config.get('distillation_weight', 0) > 0:
             from .degradation_round.distillation import prediction_head
-            self.teacher_head = prediction_head(self.method.backbone.embed_dim)
+            with torch.random.fork_rng(devices=[]):
+                self.teacher_head = prediction_head(self.method.backbone.embed_dim)
         if config.get('reconstruction_weight', 0) > 0:
             from .cnn_round.objective import MaskedReconstruction
             self.reconstruction = MaskedReconstruction(self.method.backbone)
@@ -177,7 +178,8 @@ def main():
                 'resume': str(a.resume),
                 **initialization,
                 'runtime': {'stop_after_epochs': a.stop_after_epochs, 'max_epochs': budget,
-                            'retain_every': a.retain_every}}
+                            'retain_every': a.retain_every, 'checkpoint_every': a.checkpoint_every,
+                            'probe_every': a.probe_every}}
     (a.output / ('resume.json' if a.resume else 'resolved.json')).write_text(json.dumps(metadata, indent=2))
     loader = DataLoader(dataset, batch_size=c['batch_size'], shuffle=True,
                         num_workers=c['workers'], drop_last=True)

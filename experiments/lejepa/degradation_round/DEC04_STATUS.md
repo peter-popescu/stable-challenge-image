@@ -73,8 +73,8 @@ uses the latest successfully evaluated upload and may refresh after selection.
 | **255335** | `r9-d30-400` | R9 with GAP and the degraded R18 recipe could complement prior R9 encoders | Wed early morning | **255391** after 255335 |
 | **255374** | `teacher` | Cache and calibrate against Patrick’s 1,600-epoch MAE + LeJEPA hybrid | Tue afternoon | Training dependencies below |
 | **255375** | `distill-control` | Continue baseline for 100 epochs at 0.0003 with a fresh five-epoch warmup and cosine | ~3.5 h from start | **255392** after 255375 |
-| **255376** | `distill-low` | Add target matching at roughly 25% of the LeJEPA gradient at initialization | ~3.5 h from start | **255393** after 255376 |
-| **255377** | `distill-high` | Add target matching at roughly 75% of the LeJEPA gradient at initialization | ~3.5 h from start | **255394** after 255377 |
+| **255376** | `distill-low` | Weight 0.04712, targeting 25% of the LeJEPA gradient at initialization | ~3.5 h from start | **255393** after 255376 |
+| **255377** | `distill-high` | Weight 0.14137, targeting 75% of the LeJEPA gradient at initialization | ~3.5 h from start | **255394** after 255377 |
 | **255395** | `r9-pairs` | Compare mean/max blocks of 512 features per encoder, with raw and per-image unit-normalized concatenation | After R9 endpoint and **255391** | Exports from the same job |
 
 The 400-epoch CNN arms monitor official clean LOO and update the recoverable checkpoint
@@ -87,11 +87,13 @@ suites are deferred. Initial CNN timing was roughly two minutes per epoch on RTX
 The teacher handoff reports label-free pretraining on the 7,500 training images.
 Its `hyb-w03-e1600/encoder.pt` SHA-256 is
 `9f7810853db05de32b2f8e8660c93a522e6f46c445f7f104ee52357622a42553`.
-Job 255374 checks against the handoff manifest and caches normalized, clean
+Job 255374 completed the handoff checksum check and cached normalized, clean
 192-dimensional patch means in source row order. Both distillation arms apply cosine
 distance to global student views and keep degradation and the original LeJEPA loss.
 `teacher/calibration.json` records eight real-batch loss values and last-stage
-backbone gradient norms that set the coefficients. The prediction head is training-only.
+backbone gradient norms that set the coefficients. Median losses were 0.04338 for
+LeJEPA and 1.05217 for unweighted cosine distance. The respective median gradient
+norms were 0.00941 and 0.05026. The prediction head is training-only.
 
 The pair sweep uses the retained tuned clean 200-epoch, strong-jitter 200-epoch,
 and tuned 400-epoch R9 checkpoints. The export checks the actual ONNX size and
@@ -104,6 +106,7 @@ the shared filesystem and 40 GiB free on the home filesystem. Training saves spa
 recovery checkpoints and candidate evaluation saves pooled features only. ConvStem
 ViT is deferred while the priority arms and GPU dependencies are pending.
 
-The remaining provenance item is the November 24 upload receipt or file. Local
-artifact searches use the public submission ID as the lookup key. Both plausible
-baseline ONNX files remain archived for comparison.
+The remaining provenance item is the November 24 upload receipt or file. Slurm
+job **255489** hashed 428 ONNX paths under the repository's experiment outputs and
+project NBU archive. No raw file digest equaled the public submission ID. Both
+plausible baseline ONNX files remain archived for comparison.

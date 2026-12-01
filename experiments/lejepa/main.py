@@ -102,6 +102,9 @@ def main():
     p.add_argument('--resume', type=Path)
     p.add_argument('--stop-after-epochs', type=int, help='Execution limit; does not change the configured LR schedule')
     p.add_argument('--retain-every', type=int, default=0, help='Retain additional milestone checkpoints every N epochs')
+    p.add_argument('--checkpoint-every', type=int, default=1, help='Update the recovery checkpoint every N epochs')
+    p.add_argument('--probe-every', type=int, default=0, help='Run a clean ridge probe every N epochs')
+    p.add_argument('--initialize', type=Path, help='Load SSL model weights with fresh optimizer and schedule')
     p.add_argument('--smoke', action='store_true')
     p.add_argument('--accelerator', choices=['cpu', 'gpu'], default='gpu')
     a = p.parse_args()
@@ -118,8 +121,10 @@ def main():
         budget = training_budget(c, a.stop_after_epochs)
     except ValueError as error:
         p.error(str(error))
-    if a.retain_every < 0:
-        p.error('--retain-every must be nonnegative')
+    if a.retain_every < 0 or a.probe_every < 0 or a.checkpoint_every < 1:
+        p.error('Invalid checkpoint or probe cadence')
+    if a.initialize and a.resume:
+        p.error('Choose initialization or resume')
     if a.resume:
         saved = torch.load(a.resume, map_location='cpu', weights_only=False)['hyper_parameters']['config']
         if saved != c:
@@ -141,6 +146,11 @@ def main():
     with a.data.open('rb') as f:
         for chunk in iter(lambda: f.read(1024 * 1024), b''):
             digest.update(chunk)
+    initialization = {}
+    if a.initialize:
+        from .sweep import digest as file_digest
+        initialization = {'initialize': {'path': str(a.initialize.resolve()),
+                                        'sha256': file_digest(a.initialize)}}
     metadata = {'config': c, 'augmentation': augmentation_metadata(c),
                 'data': str(a.data.resolve()), 'data_sha256': digest.hexdigest(), 'dataset_size': len(dataset),
                 'python': platform.python_version(), 'torch': torch.__version__,
@@ -148,6 +158,7 @@ def main():
                 'git': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                 'git_diff': subprocess.check_output(['git', 'diff'], text=True),
                 'resume': str(a.resume),
+                **initialization,
                 'runtime': {'stop_after_epochs': a.stop_after_epochs, 'max_epochs': budget,
                             'retain_every': a.retain_every}}
     (a.output / ('resume.json' if a.resume else 'resolved.json')).write_text(json.dumps(metadata, indent=2))
@@ -156,7 +167,10 @@ def main():
     callbacks = [EpochSeed(), LearningRateMonitor(logging_interval='step'),
                  ModelCheckpoint(dirpath=a.output / 'checkpoints',
                                  save_last='link' if c.get('rolling_checkpoint_only') else True,
-                                 every_n_epochs=1, save_top_k=1, monitor=None)]
+                                 every_n_epochs=a.checkpoint_every, save_top_k=1, monitor=None)]
+    if a.probe_every:
+        from .degradation_round.milestone_probe import CleanProbe
+        callbacks.append(CleanProbe(a.probe_every, a.output))
     if c.get('resource_metrics', False):
         from .resources import ResourceMetrics
         callbacks.insert(1, ResourceMetrics(a.output))
@@ -177,7 +191,13 @@ def main():
                              tags=['lejepa', c.get('backbone', 'resnet9'), 'smoke' if a.smoke else 'training'],
                              flush_logs_every_n_steps=10), log_every_n_steps=1,
                          callbacks=callbacks)
-    trainer.fit(Experiment(c), loader, ckpt_path=str(a.resume) if a.resume else None)
+    experiment = Experiment(c)
+    if a.initialize:
+        saved = torch.load(a.initialize, map_location='cpu', weights_only=False)
+        experiment.method.load_state_dict(
+            {name.removeprefix('method.'): value for name, value in saved['state_dict'].items()
+             if name.startswith('method.')}, strict=True)
+    trainer.fit(experiment, loader, ckpt_path=str(a.resume) if a.resume else None)
 
 
 if __name__ == '__main__':

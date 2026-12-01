@@ -225,6 +225,9 @@ def main():
                 partners={k: dict(path=v, sha256=digest(v)) for k, v in partners.items()},
                 source_sha256=digest(__file__))
     reuse = args.reuse_r9_features
+    if args.mode == 'ensemble' and reuse is None:
+        training_name = args.checkpoint.parent.parent.name
+        reuse = args.output.parent / f'eval-{training_name}'
     if reuse is not None and (reuse / 'plan.json').is_file():
         saved = json.loads((reuse / 'plan.json').read_text())
         shared_keys = ('checkpoint_sha256', 'data_sha256', 'folds_sha256', 'source_sha256')

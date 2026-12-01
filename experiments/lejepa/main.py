@@ -44,12 +44,19 @@ class Experiment(pl.LightningModule):
         self.save_hyperparameters({'config': config})
         self.config = config
         self.method = make_method(config)
+        if config.get('distillation_weight', 0) > 0:
+            from .degradation_round.distillation import prediction_head
+            self.teacher_head = prediction_head(self.method.backbone.embed_dim)
         if config.get('reconstruction_weight', 0) > 0:
             from .cnn_round.objective import MaskedReconstruction
             self.reconstruction = MaskedReconstruction(self.method.backbone)
 
     def training_step(self, batch, batch_idx):
-        result = self.method(global_views=batch['global'], local_views=batch['local'])
+        if hasattr(self, 'teacher_head'):
+            from .degradation_round.distillation import matching_losses
+            result, distillation = matching_losses(self.method, self.teacher_head, batch)
+        else:
+            result = self.method(global_views=batch['global'], local_views=batch['local'])
         if not torch.isfinite(result.loss):
             raise FloatingPointError('SSL loss became nonfinite')
         for name, value in [('loss', result.loss), ('invariance', result.inv_loss),
@@ -57,6 +64,12 @@ class Experiment(pl.LightningModule):
             self.log(name, value, on_step=True, on_epoch=True,
                      batch_size=batch['global'][0].shape[0])
         loss = result.loss
+        if hasattr(self, 'teacher_head'):
+            loss = loss + self.config['distillation_weight'] * distillation
+            if not torch.isfinite(loss):
+                raise FloatingPointError('Distillation or total loss became nonfinite')
+            for name, value in [('distillation', distillation), ('total_loss', loss)]:
+                self.log(name, value, on_step=True, on_epoch=True, batch_size=batch['global'][0].shape[0])
         if self.config.get('reconstruction_weight', 0) > 0:
             reconstruction = self.reconstruction(self.method.backbone, batch['global'])
             loss = loss + self.config['reconstruction_weight'] * reconstruction
@@ -139,7 +152,11 @@ def main():
                         ignore=shutil.ignore_patterns('__pycache__'))
         for filename in ['pyproject.toml', 'uv.lock', 'training_data.py', 'export_onnx.py']:
             shutil.copy2(filename, source / filename)
-    dataset = Views(str(a.data), c)
+    if c.get('distillation_weight', 0) > 0:
+        from .degradation_round.distillation import TeacherViews
+        dataset = TeacherViews(str(a.data), c, Path(c['teacher_cache']))
+    else:
+        dataset = Views(str(a.data), c)
     if len(dataset) < c['batch_size']:
         p.error('Dataset smaller than batch size; drop_last would yield no batches')
     digest = hashlib.sha256()

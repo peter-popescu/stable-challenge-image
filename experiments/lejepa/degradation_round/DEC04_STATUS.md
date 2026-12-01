@@ -16,7 +16,9 @@ the uploaded bytes. [November 24 leaderboard snapshot](https://github.com/galila
 
 Slurm **217570** completed the matching degraded R18 run on November 21 under
 `../resnet18-degradation-400` relative to the run root. Its launch and resolved
-configs exactly match [resnet18-400.json](resnet18-400.json). Seed 42, 400 epochs,
+configs exactly match [resnet18-400.json](resnet18-400.json), and the archived
+encoder, readout, data adapter, augmentation and degradation sources match the
+current versions byte for byte. Seed 42, 400 epochs,
 batch 128, FP32, AdamW at 0.003 with weight decay 0.0001, 10-epoch warmup and cosine
 decay. Two global 96 px and two local 48 px views use the recorded standard
 augmentations, plus independent degradation at probability 0.30 per view. Four
@@ -42,9 +44,11 @@ local export by five-fold and corruption is final-stage mean/max/std.
 LOO and five-fold use the challenge Ridge probe. Corruption is the equal-weight
 mean of eight held-out conditions using the corresponding clean-trained fold
 probe. Frozen job **255362** reused the archived GAP, mean/max/std, and all-stage
-mean metrics and pooled the new geometries in one pass per condition. PCA fit
-unwhitened 384-dimensional components on pooled statistics from all 7,500 original
-images with the label column excluded. Coarse pooling uses final-stage 2×2 mean
+mean metrics and pooled the new geometries in one pass per condition. The initial
+PCA diagnostic fit unwhitened 384-dimensional components on pooled statistics
+from all 7,500 original images with the label column excluded. Job **255502**
+refits PCA on the 6,750 unlabeled rows, excluding the development rows, and writes
+the submission candidate under `frozen-r18-pca-unlabeled/`. Coarse pooling uses final-stage 2×2 mean
 bins with adjacent channels averaged in pairs. Embedding caches contain pooled
 vectors. Candidate files passed PyTorch/ONNX parity at batches 1, 3, and 4 and all
 six official checks. Exact paths and hashes are in `frozen-r18/exports.json`.
@@ -56,10 +60,11 @@ six official checks. Exact paths and hashes are in `frozen-r18/exports.json`.
 | GAP | `baseline/gap.onnx` | 16.65 | 74.00% | 73.87% | 73.43% |
 | All-stage mean | Archived evaluation | — | 74.53% | 74.40% | 73.10% |
 | Coarse 2×2 | `frozen-r18/spatial2.onnx` | 16.66 | 72.80% | 72.53% | 71.87% |
-| PCA of all-stage mean/max/std | `frozen-r18/pca384.onnx` | 19.31 | 70.80% | 70.53% | 68.78% |
+| Initial PCA diagnostic | `frozen-r18/pca384.onnx` | 19.31 | 70.80% | 70.53% | 68.78% |
 
-Last-two-stage mean/max is the first candidate for feedback. The spatial and PCA
-files test distinct readouts and have weaker local evidence. The public leaderboard
+Last-two-stage mean/max is the first candidate for feedback. The spatial readout
+has weaker local evidence. Use the unlabeled-only PCA fit for submission selection.
+The public leaderboard
 uses the latest successfully evaluated upload and may refresh after selection.
 [Challenge rules](https://github.com/galilai-group/stable-challenge-image/blob/main/CHALLENGE.md).
 
@@ -98,6 +103,7 @@ norms were 0.00941 and 0.05026. The prediction head is training-only.
 The pair sweep uses the retained tuned clean 200-epoch, strong-jitter 200-epoch,
 and tuned 400-epoch R9 checkpoints. The export checks the actual ONNX size and
 signature, and the evaluation reuses the degraded R9 endpoint features when present.
+Prior exports pairing the same R9 architecture were approximately 18.60 MiB.
 
 ## Resources and open items
 
@@ -105,6 +111,7 @@ All primary runs use existing NBU scratch. The launch check showed 55 TiB free o
 the shared filesystem and 40 GiB free on the home filesystem. Training saves sparse
 recovery checkpoints and candidate evaluation saves pooled features only. ConvStem
 ViT is deferred while the priority arms and GPU dependencies are pending.
+The CPU regression run **255494** reported 42 passed and eight GPU-only skips.
 
 The remaining provenance item is the November 24 upload receipt or file. Slurm
 job **255489** hashed 428 ONNX paths under the repository's experiment outputs and

@@ -3,6 +3,9 @@
 Selection target is Thursday, December 3. All times are Eastern. The run root is
 `/nbu/people/ppopescu/stable-challenge-image-next-round/dec04`. Job logs are
 `<job-name>-<job-id>.log` in that root. Training and feature extraction use Slurm.
+The live SPT viewer for this round listens on `127.0.0.1:4244` on aramis.
+Forward local port 4244 to that address through the same SSH route used for
+the CNN viewer.
 
 ## 69.67% baseline
 

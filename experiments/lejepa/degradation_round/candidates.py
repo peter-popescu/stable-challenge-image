@@ -84,19 +84,24 @@ def combine(a, b, normalized):
 def fit_pca(model, ds, output):
     from sklearn.decomposition import PCA
 
-    # Fit on original images in source row order. Data has only an image column here.
+    # Exclude the official labeled development rows. PCA reads only image pixels.
     if len(ds) != 7500:
         raise ValueError('Expected the 7,500 original training images')
+    development_ids, _, _ = development_index()
+    fit_ids = np.setdiff1d(np.arange(len(ds)), development_ids, assume_unique=True)
+    if len(fit_ids) != 6750:
+        raise ValueError('Expected 6,750 unlabeled training rows')
     path = output / 'pca384.npz'
     if not path.exists():
         with torch.inference_mode():
             raw = torch.cat([rich(stage_maps(model, x, 'resnet18')).cpu()
-                             for x in image_batches(ds, np.arange(len(ds)))]).numpy()
+                             for x in image_batches(ds, fit_ids)]).numpy()
         pca = PCA(n_components=384, svd_solver='randomized', random_state=42).fit(raw)
         np.savez(path.with_suffix('.tmp.npz'), center=pca.mean_, components=pca.components_,
-                 explained_variance_ratio=pca.explained_variance_ratio_)
+                 fit_row_ids=fit_ids, explained_variance_ratio=pca.explained_variance_ratio_)
         path.with_suffix('.tmp.npz').replace(path)
     with np.load(path) as saved:
+        np.testing.assert_array_equal(saved['fit_row_ids'], fit_ids)
         return tuple(torch.from_numpy(saved[key]).float().cuda() for key in ('center', 'components'))
 
 
@@ -204,7 +209,7 @@ def baseline_scores():
 
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    parser.add_argument('mode', choices=('baseline', 'r18', 'r9', 'ensemble'))
+    parser.add_argument('mode', choices=('baseline', 'pca', 'r18', 'r9', 'ensemble'))
     parser.add_argument('output', type=Path)
     parser.add_argument('--checkpoint', type=Path, default=BASE_CHECKPOINT)
     parser.add_argument('--reuse-r9-features', type=Path)
@@ -258,12 +263,12 @@ def main():
         def build(name):
             return Paired(model.cpu(), partner_models[name.removesuffix('-unit')].cpu(), name.endswith('-unit'))
     else:
-        if args.mode == 'baseline':
+        if args.mode in ('baseline', 'pca'):
             if checkpoint_hash != BASE_HASH:
                 raise ValueError('Expected the pinned baseline checkpoint')
             previous = baseline_scores()
             pca = fit_pca(model, ds, args.output)
-            kinds = ('last_two_avgmax', 'spatial2', 'pca384')
+            kinds = ('last_two_avgmax', 'spatial2', 'pca384') if args.mode == 'baseline' else ('pca384',)
         else:
             pca = None
             kinds = ('gap', 'avgmaxstd', 'all_means', 'last_two_avgmax')
@@ -278,8 +283,8 @@ def main():
     rows = evaluate(args.output, ds, calculate, reuse)
     atomic_json(args.output / 'scores.json', dict(plan=plan, readouts={**previous, **rows}))
     export_names = select_exports(rows)
-    if args.mode == 'baseline':
-        # The three new geometries are distinct candidates, including spatial/PCA transfer hypotheses.
+    if args.mode in ('baseline', 'pca'):
+        # Retain spatial/PCA transfer hypotheses alongside the clean and robustness leaders.
         export_names = tuple(rows)
     elif args.mode in ('r18', 'r9'):
         export_names = tuple(dict.fromkeys((*export_names, 'gap')))

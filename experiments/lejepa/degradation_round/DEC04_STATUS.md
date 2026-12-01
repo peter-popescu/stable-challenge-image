@@ -1,0 +1,109 @@
+# December 4 submission round
+
+Selection target is Thursday, December 3. All times are Eastern. The run root is
+`/nbu/people/ppopescu/stable-challenge-image-next-round/dec04`. Job logs are
+`<job-name>-<job-id>.log` in that root. Training and feature extraction use Slurm.
+
+## 69.67% baseline
+
+The same anonymous participant moved from 65.63% on November 21 to 69.67% on
+November 24. The 69.67% public submission ID is
+`90048bc7ff1585a4a33e3f59a4668bbf188ad13f40493c5c76185e2cf5108d9f`.
+The earlier public submission ID equals the 65.63% identifier already in the project
+audit. The November 24 upload filename and its file digest still need a receipt or
+the uploaded bytes. [November 24 leaderboard snapshot](https://github.com/galilai-group/stable-challenge-image/blob/3eddd12cc472f948b3ffab5fba1c906ede405e63/docs/leaderboard.json).
+[November 25 leaderboard snapshot](https://github.com/galilai-group/stable-challenge-image/blob/f1f4f17cbd05217f9ad57fc45c4e138fad00ace9/docs/leaderboard.json).
+
+Slurm **217570** completed the matching degraded R18 run on November 21 under
+`../resnet18-degradation-400` relative to the run root. Its launch and resolved
+configs exactly match [resnet18-400.json](resnet18-400.json). Seed 42, 400 epochs,
+batch 128, FP32, AdamW at 0.003 with weight decay 0.0001, 10-epoch warmup and cosine
+decay. Two global 96 px and two local 48 px views use the recorded standard
+augmentations, plus independent degradation at probability 0.30 per view. Four
+equally likely operations preserve the [original severity ranges](README.md).
+The encoder has widths 40/80/160/320, `[2,2,2,2]` blocks, and GAP for training.
+SIGReg weight is 0.005 with 1,024 slices.
+
+The 400-epoch checkpoint has 23,200 updates. Both export sidecars identify that same
+checkpoint. The existing ONNX files, sidecars, checkpoint and configs were copied
+and rehashed under `baseline/` with `SHA256SUMS`. The highest-performing original
+local export by five-fold and corruption is final-stage mean/max/std.
+
+| Preserved file in `baseline/` | SHA-256 |
+| --- | --- |
+| `launch-config.json` | `fca1fd9ed94371111229fe4d7d3711d9a5e69dc7be5f827410418cf1620f3aeb` |
+| `resolved.json` | `9819ae4d1ecced88fd4c28b2ab9158132c2737ca17d8acf7fe76e328eb22e5bc` |
+| `retained-epoch-399-step-23200.ckpt` | `b1f77e1ea48295b8c7f6684f02d24d49dfb183d576c54de166974a6a9602e7d0` |
+| `gap.onnx` | `c22d92395e8359e19a8a27396912fda249638e161b637255b4539e2354b56ff5` |
+| `avgmaxstd.onnx` | `acb661e822470418a7b6aed68af79ff62a7e1066648281a956856924b13a187f` |
+
+## Ready for validation feedback
+
+LOO and five-fold use the challenge Ridge probe. Corruption is the equal-weight
+mean of eight held-out conditions using the corresponding clean-trained fold
+probe. Frozen job **255362** reused the archived GAP, mean/max/std, and all-stage
+mean metrics and pooled the new geometries in one pass per condition. PCA fit
+unwhitened 384-dimensional components on pooled statistics from all 7,500 original
+images with the label column excluded. Coarse pooling uses final-stage 2×2 mean
+bins with adjacent channels averaged in pairs. Embedding caches contain pooled
+vectors. Candidate files passed PyTorch/ONNX parity at batches 1, 3, and 4 and all
+six official checks. Exact paths and hashes are in `frozen-r18/exports.json`.
+
+| Readout | Output file | MiB | Clean LOO | Clean five-fold | Clean-trained corruption |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Last two stages mean/max | `frozen-r18/last_two_avgmax.onnx` | 16.66 | 74.80% | 74.93% | 74.45% |
+| Final mean/max/std | `baseline/avgmaxstd.onnx` | 16.66 | 73.73% | 74.53% | 74.03% |
+| GAP | `baseline/gap.onnx` | 16.65 | 74.00% | 73.87% | 73.43% |
+| All-stage mean | Archived evaluation | — | 74.53% | 74.40% | 73.10% |
+| Coarse 2×2 | `frozen-r18/spatial2.onnx` | 16.66 | 72.80% | 72.53% | 71.87% |
+| PCA of all-stage mean/max/std | `frozen-r18/pca384.onnx` | 19.31 | 70.80% | 70.53% | 68.78% |
+
+Last-two-stage mean/max is the first candidate for feedback. The spatial and PCA
+files test distinct readouts and have weaker local evidence. The public leaderboard
+uses the latest successfully evaluated upload and may refresh after selection.
+[Challenge rules](https://github.com/galilai-group/stable-challenge-image/blob/main/CHALLENGE.md).
+
+## Training and follow-up jobs
+
+| Training job | Output suffix | Hypothesis and configuration | Completion estimate | Candidate job |
+| --- | --- | --- | --- | --- |
+| **255332** | `r18-d30-800` | More optimization at p=0.30, fresh 800-epoch warmup/cosine from initialization | Wed afternoon/evening | **255388** after 255332 |
+| **255333** | `r18-d50-400` | p=0.50 could improve robustness with the same severities and standard augmentation | Wed early morning | **255389** after 255333 |
+| **255334** | `r18-d15-400` | p=0.15 could preserve more clean detail while learning robustness | Wed early morning | **255390** after 255334 |
+| **255335** | `r9-d30-400` | R9 with GAP and the degraded R18 recipe could complement prior R9 encoders | Wed early morning | **255391** after 255335 |
+| **255374** | `teacher` | Cache and calibrate against Patrick’s 1,600-epoch MAE + LeJEPA hybrid | Tue afternoon | Training dependencies below |
+| **255375** | `distill-control` | Continue baseline for 100 epochs at 0.0003 with a fresh five-epoch warmup and cosine | ~3.5 h from start | **255392** after 255375 |
+| **255376** | `distill-low` | Add target matching at roughly 25% of the LeJEPA gradient at initialization | ~3.5 h from start | **255393** after 255376 |
+| **255377** | `distill-high` | Add target matching at roughly 75% of the LeJEPA gradient at initialization | ~3.5 h from start | **255394** after 255377 |
+| **255395** | `r9-pairs` | Compare mean/max blocks of 512 features per encoder, with raw and per-image unit-normalized concatenation | After R9 endpoint and **255391** | Exports from the same job |
+
+The 400-epoch CNN arms monitor official clean LOO and update the recoverable checkpoint
+every 100 epochs. The 800-epoch arm does so every 200 epochs. Endpoint jobs use the
+actual checkpoint epoch in the output name if a training job ends early. Evaluation
+jobs write `scores.json` and `exports.json` under `eval-<run>/`. Full downstream
+suites are deferred. Initial CNN timing was roughly two minutes per epoch on RTX
+2080 Ti GPUs. Completion estimates exclude evaluation queue time.
+
+The teacher handoff reports label-free pretraining on the 7,500 training images.
+Its `hyb-w03-e1600/encoder.pt` SHA-256 is
+`9f7810853db05de32b2f8e8660c93a522e6f46c445f7f104ee52357622a42553`.
+Job 255374 checks against the handoff manifest and caches normalized, clean
+192-dimensional patch means in source row order. Both distillation arms apply cosine
+distance to global student views and keep degradation and the original LeJEPA loss.
+`teacher/calibration.json` records eight real-batch loss values and last-stage
+backbone gradient norms that set the coefficients. The prediction head is training-only.
+
+The pair sweep uses the retained tuned clean 200-epoch, strong-jitter 200-epoch,
+and tuned 400-epoch R9 checkpoints. The export checks the actual ONNX size and
+signature, and the evaluation reuses the degraded R9 endpoint features when present.
+
+## Resources and open items
+
+All primary runs use existing NBU scratch. The launch check showed 55 TiB free on
+the shared filesystem and 40 GiB free on the home filesystem. Training saves sparse
+recovery checkpoints and candidate evaluation saves pooled features only. ConvStem
+ViT is deferred while the priority arms and GPU dependencies are pending.
+
+The remaining provenance item is the November 24 upload receipt or file. Local
+artifact searches use the public submission ID as the lookup key. Both plausible
+baseline ONNX files remain archived for comparison.

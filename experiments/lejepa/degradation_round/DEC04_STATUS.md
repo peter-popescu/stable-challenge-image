@@ -50,8 +50,8 @@ probe. Frozen job **255362** reused the archived GAP, mean/max/std, and all-stag
 mean metrics and pooled the new geometries in one pass per condition. The initial
 PCA diagnostic fit unwhitened 384-dimensional components on pooled statistics
 from all 7,500 original images with the label column excluded. Job **255502**
-refits PCA on the 6,750 unlabeled rows, excluding the development rows, and writes
-the submission candidate under `frozen-r18-pca-unlabeled/`. Coarse pooling uses final-stage 2×2 mean
+refit PCA on the 6,750 unlabeled rows and exported it under
+`frozen-r18-pca-unlabeled/`. Coarse pooling uses final-stage 2×2 mean
 bins with adjacent channels averaged in pairs. Embedding caches contain pooled
 vectors. Candidate files passed PyTorch/ONNX parity at batches 1, 3, and 4 and all
 six official checks. Exact paths and hashes are in `frozen-r18/exports.json`.
@@ -63,37 +63,59 @@ six official checks. Exact paths and hashes are in `frozen-r18/exports.json`.
 | GAP | `baseline/gap.onnx` | 16.65 | 74.00% | 73.87% | 73.43% |
 | All-stage mean | Archived evaluation | — | 74.53% | 74.40% | 73.10% |
 | Coarse 2×2 | `frozen-r18/spatial2.onnx` | 16.66 | 72.80% | 72.53% | 71.87% |
-| Initial PCA diagnostic | `frozen-r18/pca384.onnx` | 19.31 | 70.80% | 70.53% | 68.78% |
+| PCA fitted on the 6,750 unlabeled rows | `frozen-r18-pca-unlabeled/pca384.onnx` | 19.31 | 71.07% | 70.40% | 69.32% |
 
-Last-two-stage mean/max is the first candidate for feedback. The spatial readout
-has weaker local evidence. Use the unlabeled-only PCA fit for submission selection.
-The public leaderboard
-uses the latest successfully evaluated upload and may refresh after selection.
-[Challenge rules](https://github.com/galilai-group/stable-challenge-image/blob/main/CHALLENGE.md).
+## Thursday shortlist
+
+All seven training jobs and all nine follow-up jobs completed successfully by
+Wednesday at 15:02 Eastern. The high-weight distilled R18 is the first choice
+on the local evidence. At the same last-two-stage readout, it gained 2.40 pp
+LOO, 2.13 pp five-fold, and 1.58 pp mean corruption accuracy over the
+continuation control. The p=0.15 run is the strongest undistilled candidate on
+mean corruption accuracy. The long run and R9 ensemble offer different
+training and readout choices. Hidden-transfer performance remains unmeasured
+for these exports.
+
+| Candidate | Verified artifact relative to the run root | MiB | LOO | Five-fold | Mean corruption |
+| --- | --- | ---: | ---: | ---: | ---: |
+| High-weight distillation | `eval-distill-high/last_two_avgmax.onnx` | 16.66 | 76.27% | 76.53% | 75.98% |
+| R18 at p=0.15 | `eval-r18-d15-400/last_two_avgmax.onnx` | 16.66 | 75.87% | 75.20% | 75.50% |
+| R18 at 800 epochs, final mean/max/std | `eval-r18-d30-800/avgmaxstd.onnx` | 16.66 | 75.07% | 75.20% | 75.05% |
+| Degraded R9 + tuned 400-epoch R9, unit-normalized blocks | `r9-pairs/tuned-400-seed43-unit.onnx` | 18.60 | 77.87% | 76.93% | 69.10% |
+
+The p=0.50 R18 reached 73.17% mean corruption with last-two-stage mean/max.
+The low-weight distillation arm reached 75.27% on that same readout. The
+best single R9 reached 73.95% with final mean/max/std. The strongest R9 pair
+on corruption was the normalized strong-jitter pair at 69.78%. All three
+pair exports passed the official checks and were about 18.60 MiB. See each
+output's `scores.json` and `exports.json` for the full matrix and hashes.
+
+The leaderboard uses the latest successfully evaluated upload and may refresh
+after selection. [Challenge rules](https://github.com/galilai-group/stable-challenge-image/blob/main/CHALLENGE.md).
 
 ## Training and follow-up jobs
 
-| Training job | Output suffix | Hypothesis and configuration | Completion estimate | Candidate job |
+| Training job | Output suffix | Hypothesis and configuration | Completed (Eastern) | Candidate job |
 | --- | --- | --- | --- | --- |
-| **255332** | `r18-d30-800` | More optimization at p=0.30, fresh 800-epoch warmup/cosine from initialization | Wed afternoon/evening | **255388** after 255332 |
-| **255333** | `r18-d50-400` | p=0.50 could improve robustness with the same severities and standard augmentation | Wed early morning | **255389** after 255333 |
-| **255334** | `r18-d15-400` | p=0.15 could preserve more clean detail while learning robustness | Wed early morning | **255390** after 255334 |
-| **255335** | `r9-d30-400` | R9 with GAP and the degraded R18 recipe could complement prior R9 encoders | Wed early morning | **255391** after 255335 |
-| **255374** | `teacher` | Cache and calibrate against Patrick’s 1,600-epoch MAE + LeJEPA hybrid | Tue afternoon | Training dependencies below |
-| **255375** | `distill-control` | Continue baseline for 100 epochs at 0.0003 with a fresh five-epoch warmup and cosine | ~3.5 h from start | **255392** after 255375 |
-| **255376** | `distill-low` | Weight 0.04712, targeting 25% of the LeJEPA gradient at initialization | ~3.5 h from start | **255393** after 255376 |
-| **255377** | `distill-high` | Weight 0.14137, targeting 75% of the LeJEPA gradient at initialization | ~3.5 h from start | **255394** after 255377 |
-| **255395** | `r9-pairs` | Compare mean/max blocks of 512 features per encoder, with raw and per-image unit-normalized concatenation | After R9 endpoint and **255391** | Exports from the same job |
+| **255332** | `r18-d30-800` | More optimization at p=0.30, fresh 800-epoch warmup/cosine from initialization | Wed 14:57 | **255388** after 255332 |
+| **255333** | `r18-d50-400` | p=0.50 could improve robustness with the same severities and standard augmentation | Wed 02:55 | **255389** after 255333 |
+| **255334** | `r18-d15-400` | p=0.15 could preserve more clean detail while learning robustness | Wed 02:21 | **255390** after 255334 |
+| **255335** | `r9-d30-400` | R9 with GAP and the degraded R18 recipe could complement prior R9 encoders | Wed 02:03 | **255391** after 255335 |
+| **255374** | `teacher` | Cache and calibrate against Patrick’s 1,600-epoch MAE + LeJEPA hybrid | Tue 13:47 | Training dependencies below |
+| **255375** | `distill-control` | Continue baseline for 100 epochs at 0.0003 with a fresh five-epoch warmup and cosine | Tue 16:59 | **255392** after 255375 |
+| **255376** | `distill-low` | Weight 0.04712, targeting 25% of the LeJEPA gradient at initialization | Tue 17:07 | **255393** after 255376 |
+| **255377** | `distill-high` | Weight 0.14137, targeting 75% of the LeJEPA gradient at initialization | Tue 17:08 | **255394** after 255377 |
+| **255395** | `r9-pairs` | Compare mean/max blocks of 512 features per encoder, with raw and per-image unit-normalized concatenation | Wed 02:12 | Exports from the same job |
 
-As of Tuesday at 13:56, all seven training jobs were running and logging optimizer
-steps. Slurm estimated a 14:20 start for the unlabeled-only PCA refit.
+The unlabeled-only PCA job **255502** completed Tuesday at 14:22. The R9
+pair sweep depended on training job **255335** and endpoint evaluation **255391**.
 
 The 400-epoch CNN arms monitor official clean LOO and update the recoverable checkpoint
 every 100 epochs. The 800-epoch arm does so every 200 epochs. Endpoint jobs use the
 actual checkpoint epoch in the output name if a training job ends early. Evaluation
 jobs write `scores.json` and `exports.json` under `eval-<run>/`. Full downstream
 suites are deferred. Initial CNN timing was roughly two minutes per epoch on RTX
-2080 Ti GPUs. Completion estimates exclude evaluation queue time.
+2080 Ti GPUs. Completed (Eastern)s exclude evaluation queue time.
 
 The teacher handoff reports label-free pretraining on the 7,500 training images.
 Its `hyb-w03-e1600/encoder.pt` SHA-256 is
@@ -109,14 +131,13 @@ norms were 0.00941 and 0.05026. The prediction head is training-only.
 The pair sweep uses the retained tuned clean 200-epoch, strong-jitter 200-epoch,
 and tuned 400-epoch R9 checkpoints. The export checks the actual ONNX size and
 signature, and the evaluation reuses the degraded R9 endpoint features when present.
-Prior exports pairing the same R9 architecture were approximately 18.60 MiB.
 
 ## Resources and open items
 
 All primary runs use existing NBU scratch. The launch check showed 55 TiB free on
 the shared filesystem and 40 GiB free on the home filesystem. Training saves sparse
 recovery checkpoints and candidate evaluation saves pooled features only. ConvStem
-ViT is deferred while the priority arms and GPU dependencies are pending.
+ViT remained outside this round.
 The CPU regression run **255494** reported 42 passed and eight GPU-only skips.
 
 The remaining provenance item is the November 24 upload receipt or file. Slurm

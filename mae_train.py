@@ -28,6 +28,12 @@ projector maps it to --proj-dim, and LeJEPA's loss is added:
               which stops the invariance term from collapsing everything to one point
 
 --recon-weight 0 gives plain LeJEPA on the same encoder, for comparison.
+
+--local-views N adds N small crops (--local-size px, default 48) per image to the LeJEPA term only (not to the
+MAE loss): all views are pulled toward the centre of the --views full-size views, as in LeJEPA's multi-crop.
+
+--degrade p degrades each training view with probability p by one of Gaussian noise, blur or a lower
+resolution (the ranges of Pascal's SwAV --degrade-probability), so the encoder relies less on fine detail.
 """
 
 import argparse
@@ -40,6 +46,7 @@ import time
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from timm.models.vision_transformer import VisionTransformer
 from torch.utils.data import DataLoader, Dataset
 from torchvision.transforms import v2
@@ -70,6 +77,8 @@ def parse_args():
     p.add_argument("--rot90", type=float, default=0.0,
                    help="probability of rotating a view by 90, 180 or 270 degrees (with the horizontal flip this "
                         "covers all 8 square symmetries; suits galaxies and satellite tiles, which have no 'up')")
+    p.add_argument("--degrade", type=float, default=0.0,
+                   help="probability of degrading a view by Gaussian noise, blur or a lower resolution")
     # MAE
     p.add_argument("--mask-ratio", type=float, default=0.75)
     p.add_argument("--no-norm-pix", action="store_true", help="reconstruct raw pixels instead of per-patch normalised ones")
@@ -83,7 +92,7 @@ def parse_args():
     p.add_argument("--dec-depth", type=int, default=4)
     p.add_argument("--dec-heads", type=int, default=8)
     # How an image's tokens become one embedding vector
-    p.add_argument("--pool", choices=["mean", "cls", "cls+mean"], default="mean")
+    p.add_argument("--pool", choices=POOLS, default="mean")
     p.add_argument("--feature-layers", default="",
                    help="comma-separated block numbers to pool and concatenate, e.g. 7,8,9 (default: final output)")
     # MAE + SIGReg hybrid (LeJEPA's loss on top of MAE). --sigreg-weight 0 (default) = pure MAE.
@@ -91,7 +100,12 @@ def parse_args():
                    help="weight of the LeJEPA term (invariance + lambda * SIGReg); 0 disables it")
     p.add_argument("--recon-weight", type=float, default=1.0, help="weight of the MAE loss (0 = LeJEPA only)")
     p.add_argument("--sigreg-lambda", type=float, default=0.02, help="SIGReg weight inside the LeJEPA term")
-    p.add_argument("--views", type=int, default=2, help="augmented views per image (hybrid only)")
+    p.add_argument("--views", type=int, default=2, help="augmented full-size views per image (hybrid only)")
+    p.add_argument("--local-views", type=int, default=0,
+                   help="small crops per image, used only in the LeJEPA term (hybrid only)")
+    p.add_argument("--local-size", type=int, default=48, help="side length of the small crops, a multiple of the patch size")
+    p.add_argument("--local-crop", type=float, nargs=2, default=(0.05, 0.3), metavar=("MIN", "MAX"),
+                   help="area fraction of the image that a small crop covers")
     p.add_argument("--proj-hidden", type=int, default=1024)
     p.add_argument("--proj-dim", type=int, default=256)
     p.add_argument("--slices", type=int, default=1024, help="random directions for the SIGReg test")
@@ -127,36 +141,83 @@ class RandomRot90(nn.Module):
         return x
 
 
-class Augmented(Dataset):
-    """Training view(s) of one image: random crop (resized back to 96) + horizontal flip, optional 90-degree
-    rotation, colour jitter and grayscale, then normalise. With views > 1 it returns a tuple of independently
-    augmented views."""
+# Ranges Degrade draws from, the same as Pascal's SwAV --degrade-probability (swav_data.py)
+DEGRADE_NOISE_SIGMA = (0.02, 0.10)  # standard deviation on the [0, 1] pixel scale
+DEGRADE_BLUR_SIGMA = (0.5, 2.0)     # pixels
+DEGRADE_SCALE = (0.33, 0.75)        # side length after downsampling, as a fraction of the view
 
-    def __init__(self, images, crop_min, views=1, jitter=0.0, gray=0.0, rot90=0.0):
-        self.images, self.views = images, views
-        tfs = [
-            v2.RandomResizedCrop(96, scale=(crop_min, 1.0), interpolation=v2.InterpolationMode.BICUBIC, antialias=True),
-            v2.RandomHorizontalFlip(),
-        ]
-        if rot90 > 0:
-            tfs.append(RandomRot90(rot90))
-        if jitter > 0:
-            tfs.append(v2.RandomApply([v2.ColorJitter(0.4, 0.4, 0.2, 0.1)], p=jitter))
-        if gray > 0:
-            tfs.append(v2.RandomGrayscale(p=gray))
-        tfs += [
-            v2.ToDtype(torch.float32, scale=True),  # uint8 [0,255] -> float [0,1]
-            v2.Normalize(MEAN, STD),                 # same ImageNet normalisation the evaluator applies
-        ]
-        self.tf = v2.Compose(tfs)
+
+class Degrade(nn.Module):
+    """With probability p, degrade a uint8 view [3, H, W] by one of: Gaussian noise, blur, lower resolution.
+
+    The kind and its strength are drawn uniformly. JPEG compression is left out on purpose, so shift_score.py
+    keeps one kind of damage the encoder never saw in training.
+    """
+
+    def __init__(self, p):
+        super().__init__()
+        self.p = p
+
+    def forward(self, x):
+        if torch.rand(()) >= self.p:
+            return x
+        kind, t = int(torch.randint(3, ())), float(torch.rand(()))
+        draw = lambda lo_hi: lo_hi[0] + t * (lo_hi[1] - lo_hi[0])
+        y = x.float() / 255
+        if kind == 0:
+            y = y + draw(DEGRADE_NOISE_SIGMA) * torch.randn_like(y)
+        elif kind == 1:
+            sigma = draw(DEGRADE_BLUR_SIGMA)
+            y = v2.functional.gaussian_blur(y, kernel_size=2 * math.ceil(3 * sigma) + 1, sigma=sigma)
+        else:
+            h, w = y.shape[-2:]
+            small = (max(1, round(h * draw(DEGRADE_SCALE))), max(1, round(w * draw(DEGRADE_SCALE))))
+            y = F.interpolate(y[None], size=small, mode="bilinear", antialias=True, align_corners=False)
+            y = F.interpolate(y, size=(h, w), mode="bilinear", align_corners=False)[0]
+        return (y.clamp(0, 1) * 255).round().to(torch.uint8)
+
+
+def view_transform(size, scale, jitter=0.0, gray=0.0, rot90=0.0, degrade=0.0):
+    """One random view: crop (resized to `size`) + horizontal flip, optional 90-degree rotation, colour jitter,
+    grayscale and degradation, then normalise."""
+    tfs = [
+        v2.RandomResizedCrop(size, scale=scale, interpolation=v2.InterpolationMode.BICUBIC, antialias=True),
+        v2.RandomHorizontalFlip(),
+    ]
+    if rot90 > 0:
+        tfs.append(RandomRot90(rot90))
+    if jitter > 0:
+        tfs.append(v2.RandomApply([v2.ColorJitter(0.4, 0.4, 0.2, 0.1)], p=jitter))
+    if gray > 0:
+        tfs.append(v2.RandomGrayscale(p=gray))
+    if degrade > 0:
+        tfs.append(Degrade(degrade))
+    tfs += [
+        v2.ToDtype(torch.float32, scale=True),  # uint8 [0,255] -> float [0,1]
+        v2.Normalize(MEAN, STD),                 # same ImageNet normalisation the evaluator applies
+    ]
+    return v2.Compose(tfs)
+
+
+class Augmented(Dataset):
+    """Training view(s) of one image. With views == 1 and no local views it returns one tensor; otherwise a
+    tuple of `views` full-size (96 px) views followed by `local_views` small ones (`local_size` px)."""
+
+    def __init__(self, images, crop_min, views=1, jitter=0.0, gray=0.0, rot90=0.0, degrade=0.0,
+                 local_views=0, local_size=48, local_crop=(0.05, 0.3)):
+        self.images, self.views, self.local_views = images, views, local_views
+        self.tf = view_transform(96, (crop_min, 1.0), jitter, gray, rot90, degrade)
+        self.local_tf = view_transform(local_size, tuple(local_crop), jitter, gray, rot90, degrade)
 
     def __len__(self):
         return len(self.images)
 
     def __getitem__(self, i):
-        if self.views == 1:
-            return self.tf(self.images[i])
-        return tuple(self.tf(self.images[i]) for _ in range(self.views))
+        img = self.images[i]
+        if self.views == 1 and self.local_views == 0:
+            return self.tf(img)
+        return (tuple(self.tf(img) for _ in range(self.views))
+                + tuple(self.local_tf(img) for _ in range(self.local_views)))
 
 
 def normalise(images_uint8):
@@ -171,6 +232,9 @@ def normalise(images_uint8):
 # Model
 # ---------------------------------------------------------------------------------------------------
 
+POOLS = ["mean", "cls", "cls+mean", "max", "mean+max"]
+
+
 def pool_tokens(tokens, pool):
     """[B, 1 + num_patches, D] tokens -> one vector per image."""
     cls, patches = tokens[:, 0], tokens[:, 1:]
@@ -178,6 +242,10 @@ def pool_tokens(tokens, pool):
         return cls
     if pool == "mean":
         return patches.mean(1)
+    if pool == "max":
+        return patches.amax(1)
+    if pool == "mean+max":
+        return torch.cat([patches.mean(1), patches.amax(1)], dim=1)
     return torch.cat([cls, patches.mean(1)], dim=1)
 
 
@@ -211,6 +279,24 @@ class Encoder(nn.Module):
         return torch.cat([pool_tokens(outs[i - 1], self.pool) for i in self.layers], dim=1)
 
 
+def encode_small(vit, x, pool):
+    """Final-layer embedding of a small crop (e.g. 48 px), for the LeJEPA term only.
+
+    The ViT is built for 96 px, so this runs its parts by hand with the positional embedding resized to the
+    smaller patch grid (as DINO does for its local crops). The exported encoder never takes this path.
+    """
+    p = vit.patch_embed.patch_size[0]
+    gh, gw = x.shape[-2] // p, x.shape[-1] // p
+    tokens = vit.patch_embed.norm(vit.patch_embed.proj(x).flatten(2).transpose(1, 2))  # [B, gh*gw, D]
+    n = vit.patch_embed.grid_size
+    pos = vit.pos_embed[:, 1:].reshape(1, n[0], n[1], -1).permute(0, 3, 1, 2)
+    pos = F.interpolate(pos, size=(gh, gw), mode="bicubic", align_corners=False).flatten(2).transpose(1, 2)
+    cls = (vit.cls_token + vit.pos_embed[:, :1]).expand(len(x), -1, -1)
+    tokens = torch.cat([cls, tokens + pos], dim=1)
+    tokens = vit.norm(vit.blocks(vit.norm_pre(tokens)))
+    return pool_tokens(tokens, pool)
+
+
 def parse_layers(text):
     return tuple(int(i) for i in text.split(",") if i.strip())
 
@@ -237,9 +323,13 @@ def build_projector(in_dim, hidden, out_dim):
     )
 
 
-def lejepa_loss(z, sigreg, lamb):
-    """LeJEPA loss on projections z [views, batch, dim]: invariance + lamb * SIGReg (as in stable-pretraining)."""
-    center = z.mean(0)
+def lejepa_loss(z, sigreg, lamb, n_global=None):
+    """LeJEPA loss on projections z [views, batch, dim]: invariance + lamb * SIGReg (as in stable-pretraining).
+
+    The centre each view is pulled toward is the mean of the first n_global views (the full-size ones; all
+    views by default), so small local crops are pulled toward the full-image embedding, not the other way.
+    """
+    center = z[:n_global].mean(0)
     inv = (z - center).square().mean()
     sig = sigreg(z.reshape(-1, z.size(-1)))
     return inv + lamb * sig, inv, sig
@@ -302,8 +392,15 @@ def main():
     print(f"{len(images)} training images ({lab.sum()} labelled, used only for the monitoring probe)")
 
     hybrid = a.sigreg_weight > 0
+    if a.local_views and not hybrid:
+        raise SystemExit("--local-views needs the LeJEPA term (--sigreg-weight > 0)")
+    if a.local_views and (a.feature_layers or a.local_size % a.patch_size):
+        raise SystemExit("--local-views needs the final-layer embedding and --local-size divisible by --patch-size")
+    local_views = a.local_views if hybrid else 0
     loader = DataLoader(
-        Augmented(images, a.crop_min, a.views if hybrid else 1, a.jitter, a.gray, a.rot90), batch_size=a.batch_size, shuffle=True, drop_last=True,
+        Augmented(images, a.crop_min, a.views if hybrid else 1, a.jitter, a.gray, a.rot90, a.degrade,
+                  local_views, a.local_size, a.local_crop),
+        batch_size=a.batch_size, shuffle=True, drop_last=True,
         num_workers=a.workers, persistent_workers=a.workers > 0, pin_memory=device.type == "cuda",
         generator=torch.Generator().manual_seed(a.seed),
     )
@@ -322,7 +419,7 @@ def main():
         heads["projector"] = build_projector(feat_dim, a.proj_hidden, a.proj_dim)
         heads["sigreg"] = SlicedEppsPulley(num_slices=a.slices)
         heads.to(device)
-        print(f"MAE + SIGReg hybrid: {a.views} views, loss = {a.recon_weight} * MAE + {a.sigreg_weight} * "
+        print(f"MAE + SIGReg hybrid: {a.views} views + {local_views} local ({a.local_size} px), loss = {a.recon_weight} * MAE + {a.sigreg_weight} * "
               f"(invariance + {a.sigreg_lambda} * SIGReg), projector {feat_dim}-{a.proj_hidden}-{a.proj_dim}")
 
     opt = torch.optim.AdamW(param_groups(mae, a.weight_decay) + param_groups(heads, a.weight_decay),
@@ -362,13 +459,17 @@ def main():
                 with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
                     loss = mae(x).loss
             else:
-                xs = [v.to(device, non_blocking=True) for v in x]
+                vs = [v.to(device, non_blocking=True) for v in x]
+                xs, xl = vs[:a.views], vs[a.views:]  # full-size views, small local crops
                 with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
                     recon = (torch.stack([mae(v).loss for v in xs]).mean() if a.recon_weight > 0
                              else torch.zeros((), device=device))
-                    z = heads["projector"](encoder(torch.cat(xs)))  # unmasked: the embedding we submit
-                z = z.float().view(len(xs), -1, z.size(-1))  # the LeJEPA term in fp32 for stability
-                jepa, inv, sig = lejepa_loss(z, heads["sigreg"], a.sigreg_lambda)
+                    h = encoder(torch.cat(xs))  # unmasked: the embedding we submit
+                    if xl:
+                        h = torch.cat([h, encode_small(vit, torch.cat(xl), a.pool)])
+                    z = heads["projector"](h)
+                z = z.float().view(len(vs), -1, z.size(-1))  # the LeJEPA term in fp32 for stability
+                jepa, inv, sig = lejepa_loss(z, heads["sigreg"], a.sigreg_lambda, n_global=len(xs))
                 loss = a.recon_weight * recon.float() + a.sigreg_weight * jepa
                 sums["recon"] += recon.item(); sums["inv"] += inv.item(); sums["sigreg"] += sig.item()
             opt.zero_grad(set_to_none=True)

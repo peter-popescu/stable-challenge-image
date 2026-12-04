@@ -318,24 +318,38 @@ development rows, with maximum absolute error at most 8.6e-6. Logs and the
 The archived baseline's `SHA256SUMS` check passed for all five preserved
 files.
 
-### CPU timing status
+### Final CPU timings and job status
 
-One ONNX Runtime CPU thread on gpu2002 (Intel Xeon Bronze 3106).
-Timings are milliseconds per image on normalized development images and
-include all view transformations and aggregation.
+Slurm job **291839** completed in **1:27:10** with exit code **0:0**. The
+final `exports.json` contains all five controls and three candidates. Each
+timing is the median of repeated runs with one ONNX Runtime CPU thread on
+gpu2002 (Intel Xeon Bronze 3106), in milliseconds per image. Timings use
+normalized development images and include all view transformations and
+aggregation. All eight exports produced finite `[256,1024]` output and
+matched the first image's batch-one embedding within parity tolerance.
 
 | Export | Batch 1 | Batch 32 | Batch 256 |
 | --- | ---: | ---: | ---: |
+| Original degraded R18/400, single view | 176.2 | 175.9 | 180.2 |
 | Distilled R18, single view | 176.1 | 175.7 | 176.1 |
-| Distilled R18, raw flip mean | 356.7 | 355.4 | 381.7 |
-| Distilled R18, spatial flip | 357.1 | 356.7 | 375.9 |
+| R18/400 p=0.15, single view | 175.9 | 175.7 | 176.1 |
+| Degraded R18/800, single view | 176.2 | 175.8 | 176.3 |
+| Degraded + clean R9 pair, single view | 406.8 | 407.1 | 428.0 |
+| Distilled R18, raw flip mean | 354.7 | 354.4 | 359.1 |
+| Distilled R18, spatial flip | 355.6 | 355.5 | 366.4 |
+| Degraded + clean R9 pair, raw zoom-out mean | 813.5 | 815.7 | 854.5 |
 
-The main job used repeated runs at all three batch sizes. To finish the
-candidate benchmarks sooner, step 291839.4 used repeated runs at batches
-1 and 32 and one timed batch-256 pass with a batch-independence assertion.
-The bounded version is now the default in `tta.py`. Candidate timings from
-that step are in `experiment_outputs/dec04-tta/timing-worker-*.json`.
-The R9 pair's matched timings and the main job's complete timing manifest
-were pending when monitoring stopped. The three candidate files had already
-passed export validation, and their digests were verified against
-`experiment_outputs/dec04-tta/SHA256SUMS`.
+At batch 256, raw flip costs 2.04× the distilled single-view export for a
+0.93 pp mean corruption gain. Spatial flip costs 2.08× and scores 0.10 pp
+below raw flip on mean corruption at the same five-fold accuracy. The R9
+zoom-out costs 2.00× its own control and 2.38× the distilled raw-flip
+export. It gains 0.67 pp five-fold over the distilled raw-flip export,
+with 7.10 pp lower mean corruption.
+
+The bounded timing step **291839.4** also completed successfully. Its
+separate `timing-worker-*.json` records repeated batches of 1 and 32 and
+one timed 256-image pass. The bounded benchmark is now the default in
+`tta.py`. The table uses the original job's sequential, repeated-batch
+measurements for the matched comparisons. After completion, all eight file
+sizes and SHA-256 digests matched the final manifest, and all three new
+exports matched `experiment_outputs/dec04-tta/SHA256SUMS`.

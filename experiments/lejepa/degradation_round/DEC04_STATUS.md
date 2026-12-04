@@ -144,3 +144,198 @@ The remaining provenance item is the November 24 upload receipt or file. Slurm
 job **255489** hashed 428 ONNX paths under the repository's experiment outputs and
 project NBU archive. No raw file digest equaled the public submission ID. Both
 plausible baseline ONNX files remain archived for comparison.
+
+## December 3 evening frozen sweep
+
+### Teacher handoff
+
+The readable handoff at `/nbu/people/averma59/ssl-encoders-handoff` has a
+November 19 manifest (SHA-256
+`cf26246f6c74e23d74b4415ad692d98dd5b838f0941e59bb06c57a6b6fca8327`).
+Its run list includes the previous `hyb-w03-e1600`. The `fin-dl-s0` directory
+and manifest entry were absent. The documented source checkout under
+`~averma59/stable-challenge-image` returned permission denied. Repository
+history, public GitHub and Slack searches, and the course Gmail search yielded
+no newer handoff. The reported 0.7996 clean and 0.7711 shift mean are
+unverified and use Patrick's reported scoring protocol.
+
+Patrick needs to add the following readable files under
+`/nbu/people/averma59/ssl-encoders-handoff/fin-dl-s0/`.
+
+- `encoder.pt` with the native single-view encoder state dict and architecture
+  config, plus the loader if its format or readout differs from `load_encoder.py`.
+- `args.json` with the resolved 1,200-epoch hybrid training config, including
+  the degradation probability, operations, severity ranges and transform order.
+- `log.jsonl` for endpoint verification and `model.onnx` with the exact
+  reported zoom-flip export.
+- Export source and local dependencies under `export/` that define crop rounding and offsets,
+  interpolation options, flip placement, embedding normalization and averaging.
+  Include the launch/export command, training and export commit(s), and the
+  scorer/shift config if changed in the run's `README.md`.
+- Add a `fin-dl-s0` entry to the handoff's top-level `manifest.json` with
+  the seed, epochs, architecture, SHA-256 digests and reported score protocol.
+
+The previous teacher's native readout is the 192-dimensional mean of the
+final LayerNorm patch tokens from a single unaugmented 96×96 input.
+Its archived ONNX zero-pads that raw readout and the distillation cache
+L2-normalizes it. The archived weight and ONNX hashes match the handoff.
+The new teacher's native readout and reported zoom-flip graph require separate
+verification. The latter
+would be a comparison recipe, while distillation targets would be cached in
+native single-view mode in the original 7,500-row order. No training job was
+launched. The matched comparison at the last-two-stage mean/max readout remains
+continuation control 73.87% LOO / 74.40% five-fold / 74.40% mean corruption and
+previous high-weight distillation 76.27% / 76.53% / 75.98%. The prior high-weight
+configuration uses 0.14136949240852378 (0.14137 rounded), an independent
+100-epoch continuation at LR 0.0003 with five warmup epochs, and the original
+degradation-trained R18 weights.
+
+### Protocol and command
+
+One Slurm job runs the fixed 750-row/five-fold protocol and all eight existing
+corruption conditions. Each aggregation fits the official Ridge on its clean
+representation only. It reuses the R9 pair's original raw blocks and caches
+each new view once per model and condition. The R9 pair is the tuned 400-epoch
+seed-43 clean partner, the established five-fold leader among the pairs.
+Pair modes compare raw or unit view averaging within each encoder followed by
+equal unit block norms, and averaging the already unit-block concatenations,
+which retains the relative agreement of each encoder across views.
+
+The local zooms crop the central 90, 84 or 78 pixels and resize to 96
+(approximately 1.067×, 1.143× and 1.231×). Five-crop uses the 84-pixel center
+and four corners. Zoom-out resizes the full image to 84 and applies six pixels
+of edge replication on each side. Resizing is bilinear with
+`align_corners=False` and without antialias, on the evaluator's ImageNet-normalized
+tensor. Each optional horizontal reflection is applied after the crop and
+resize. Complementary two-view concatenations use adjacent-channel averaging
+within each 960d view to give two 480d blocks. For spatial flip, reverse each
+reflected stage map along width, average it elementwise with the original,
+then apply the established pooling. This aligns the reflected feature-grid
+indices. Strided stages retain their sampling-phase difference. Spatial zoom
+warping and Patrick's exact recipe were outside the measured local grid.
+
+The published challenge rules specify a 20 MiB single ONNX file, dynamic
+float32 batches, and deterministic CPU evaluation. The published rules and
+checker have no explicit ban on deterministic multi-view inference or numeric
+inference latency cap. [Challenge rules](https://github.com/galilai-group/stable-challenge-image/blob/main/CHALLENGE.md).
+
+```bash
+sbatch --parsable --job-name=dec04-tta --partition=gpus \
+  --gres=gpu:geforce_gtx_2080_ti:1 --cpus-per-task=4 --mem=24G --time=02:30:00 \
+  --output=experiment_outputs/dec04-tta-%j.log \
+  experiments/lejepa/downstream/slurm.sh \
+  experiments.lejepa.degradation_round.tta experiment_outputs/dec04-tta
+```
+
+Job **291839** ran this configuration after its pending GPU request was
+updated from L40S to RTX 2080 Ti. The run root is
+`experiment_outputs/dec04-tta/`. Each model's `plan.json` records checkpoint
+hashes and exact view configurations. `scores.json` records all conditions and
+`exports.json` records exact artifact paths, sizes, hashes and one-thread CPU
+timings on the same node for batches of 1, 32 and 256.
+
+### Local results
+
+The sweep scored 131 configurations. Rows labeled original use each encoder's
+established readout. Corruption is the equal-weight mean of the eight conditions
+with each configuration's clean-trained fold probes.
+
+| Encoder | View aggregation | LOO | Five-fold | Mean corruption |
+| --- | --- | ---: | ---: | ---: |
+| Original degraded R18/400 | Original | 74.80% | 74.93% | 74.45% |
+| Original degraded R18/400 | Original + zoom-out, raw mean | 75.20% | 75.73% | 75.17% |
+| Original degraded R18/400 | Original + 78px center crop, unit mean | 74.40% | 76.13% | 73.95% |
+| High-weight distilled R18 | Original | 76.27% | 76.53% | 75.98% |
+| High-weight distilled R18 | Original + flip, raw mean | 77.73% | 77.47% | 76.92% |
+| High-weight distilled R18 | Original + flip, unit mean | 77.33% | 77.60% | 76.70% |
+| R18/400 p=0.15 | Original | 75.87% | 75.20% | 75.50% |
+| R18/400 p=0.15 | Original + flip, unit mean | 76.80% | 76.53% | 75.73% |
+| Degraded R18/800 | Original | 75.07% | 75.20% | 75.05% |
+| Degraded R18/800 | Original + zoom-out, concatenated | 76.13% | 76.27% | 75.38% |
+| Degraded + clean R9 pair | Original | 77.87% | 76.93% | 69.10% |
+| Degraded + clean R9 pair | Original + zoom-out, raw mean per encoder | 77.47% | 78.13% | 69.82% |
+| Degraded + clean R9 pair | Original + 90px center crop, unit mean per encoder | 78.13% | 77.87% | 68.27% |
+
+The distilled R18's raw flip average improved **all eight** corruption
+conditions by 0.40 to 1.60 pp. Against its own single-view control it gained
+1.47 pp LOO, 0.93 pp five-fold and 0.93 pp mean corruption. The four-view
+center84 plus original and both flips reached 77.60% five-fold and 76.25%
+mean corruption. Five-crop with and without flips lowered mean corruption
+on all five encoders, including several variants that gained clean accuracy.
+The R9 pair's highest LOO came with a 0.83 pp corruption loss. For its
+zoom-out recipe the raw-independent, unit-independent and already-concatenated
+unit-block averages gave 69.82%, 69.75% and 69.80% mean corruption. These
+differences provide little evidence for a general R9 aggregation order
+advantage.
+
+| Encoder | Pooled raw flip LOO / five-fold / corruption | Spatial flip LOO / five-fold / corruption |
+| --- | --- | --- |
+| Original degraded R18/400 | 74.40 / 75.33 / 74.87% | 74.40 / 75.47 / 74.82% |
+| High-weight distilled R18 | 77.73 / 77.47 / 76.92% | 77.60 / 77.47 / 76.82% |
+| R18/400 p=0.15 | 75.87 / 76.13 / 75.63% | 76.40 / 75.87 / 75.67% |
+| Degraded R18/800 | 75.20 / 75.07 / 74.58% | 75.20 / 74.27 / 74.17% |
+
+Spatial flip improved mean corruption over pooled raw flip by 0.03 pp on
+p=0.15 and reduced it for the other three R18s. The strongest spatial model
+is the distilled R18. These results did not motivate additional spatial
+warping. Per-condition scores for every configuration are in
+`experiment_outputs/dec04-tta/scores.json`.
+
+| Distilled R18 corruption | Resize 0.65 | Resize 0.40 | Blur 0.75 | Blur 1.5 | Noise 0.04 | Noise 0.08 | JPEG 55 | JPEG 30 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raw flip mean vs. original (pp) | +0.40 | +0.67 | +0.80 | +0.40 | +1.33 | +1.33 | +1.60 | +0.93 |
+| Spatial flip vs. original (pp) | +0.13 | +0.80 | +0.40 | +0.13 | +1.07 | +1.73 | +1.20 | +1.20 |
+
+The probe comparisons reuse the local development set and the established
+synthetic corruptions. Hidden-transfer performance remains unmeasured.
+
+### Validated submission shortlist
+
+1. **Distilled R18 raw flip mean** is the robustness pick. It uses the original
+   and its reflection with one shared R18 encoder.
+2. **Single-view distilled R18** is the lower-latency fallback, at
+   `eval-distill-high/last_two_avgmax.onnx` under the December 4 NBU root
+   (SHA-256 `36224f66122c49ca3e610902db52b570cbb9f53640387f431e1db852d811ef43`).
+3. **R9 pair with zoom-out** is the five-fold leader and an alternate for clean
+   performance. It uses one degraded and one clean R9, each shared across its
+   two views. Its corruption mean is 7.10 pp below the distilled R18 flip
+   average. The spatial R18 export provides a validated comparison artifact.
+
+| New file under `experiment_outputs/dec04-tta/` | Bytes | MiB | SHA-256 |
+| --- | ---: | ---: | --- |
+| `distill-high/flip-raw.onnx` | 17,469,799 | 16.66 | `cd419ee72623706e1c93e06d72394cd89414c7ed4ca12f5be4b029ebd70ce9d1` |
+| `r9-pair/zoom_out-raw.onnx` | 19,510,400 | 18.61 | `6a85f96408a263bb8a417bd9aee355a2b1992e490fb001324e25c770fbc28de5` |
+| `distill-high/flip-spatial.onnx` | 17,472,260 | 16.66 | `f4f9a9239e4765cf6cd70377e6352dff0fd0facd319169b42332b257a6147312` |
+
+All three files passed the six official checks and CPU PyTorch/ONNX parity at
+batches 1, 2, 3 and 4. Each contains its weights and accepts float32
+`[B,3,96,96]` with output `[B,1024]`. The exports stack view batches and call
+each encoder once before regrouping by image. Slurm step 291839.3 completed
+the exports while the main job timed controls. The additional parity check
+matched ONNX to the cached scoring embeddings on the first eight normalized
+development rows, with maximum absolute error at most 8.6e-6. Logs and the
+`*.real-parity.json` and `*.official.log` sidecars identify the exact files.
+The archived baseline's `SHA256SUMS` check passed for all five preserved
+files.
+
+### CPU timing status
+
+One ONNX Runtime CPU thread on gpu2002 (Intel Xeon Bronze 3106).
+Timings are milliseconds per image on normalized development images and
+include all view transformations and aggregation.
+
+| Export | Batch 1 | Batch 32 | Batch 256 |
+| --- | ---: | ---: | ---: |
+| Distilled R18, single view | 176.1 | 175.7 | 176.1 |
+| Distilled R18, raw flip mean | 356.7 | 355.4 | 381.7 |
+| Distilled R18, spatial flip | 357.1 | 356.7 | 375.9 |
+
+The main job used repeated runs at all three batch sizes. To finish the
+candidate benchmarks sooner, step 291839.4 used repeated runs at batches
+1 and 32 and one timed batch-256 pass with a batch-independence assertion.
+The bounded version is now the default in `tta.py`. Candidate timings from
+that step are in `experiment_outputs/dec04-tta/timing-worker-*.json`.
+The R9 pair's matched timings and the main job's complete timing manifest
+were pending when monitoring stopped. The three candidate files had already
+passed export validation, and their digests were verified against
+`experiment_outputs/dec04-tta/SHA256SUMS`.

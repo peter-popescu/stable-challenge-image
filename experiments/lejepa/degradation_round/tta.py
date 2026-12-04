@@ -229,24 +229,26 @@ def latency(path, images):
     options.intra_op_num_threads = options.inter_op_num_threads = 1
     sess = ort.InferenceSession(str(path), options, providers=['CPUExecutionProvider'])
     results = {}
-    for batch, repeats in ((1, 20), (32, 7), (256, 3)):
+    # Warm the small benchmarks and use the evaluator-sized batch once to
+    # measure throughput and check that grouping still works at that scale.
+    for batch, warmups, repeats in ((1, 2, 10), (32, 1, 3), (256, 0, 1)):
         x = images[:batch].contiguous().numpy()
         reference = sess.run(None, {'image': x[:1]})[0]
-        for _ in range(2):
-            z = sess.run(None, {'image': x})[0]
-        assert z.shape == (batch, 1024) and np.isfinite(z).all()
-        np.testing.assert_allclose(z[:1], reference, atol=1e-4, rtol=1e-3)
+        for _ in range(warmups):
+            sess.run(None, {'image': x})
         elapsed = []
         for _ in range(repeats):
             start = perf_counter()
-            sess.run(None, {'image': x})
+            z = sess.run(None, {'image': x})[0]
             elapsed.append((perf_counter() - start) * 1000 / batch)
+        assert z.shape == (batch, 1024) and np.isfinite(z).all()
+        np.testing.assert_allclose(z[:1], reference, atol=1e-4, rtol=1e-3)
         results[str(batch)] = median(elapsed)
     return results
 
 
 def shortlist(rows):
-    """Keep the cross-model robust and five-fold leaders, and the best spatial improvement."""
+    """Keep the robust, five-fold, spatial and two-view leaders for validation."""
     candidates = [(model, name, row) for model, metrics in rows.items() for name, row in metrics.items()]
     robust = max(candidates, key=lambda entry: entry[2]['corruption_mean'])
     clean = max(candidates, key=lambda entry: (entry[2]['five_fold']['accuracy'], entry[2]['loo']))

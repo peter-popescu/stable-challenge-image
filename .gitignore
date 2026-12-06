@@ -1,21 +1,20 @@
-# Python / uv
+# Local Python environment and caches
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
 .ruff_cache/
+
+# Research history and runtime artifacts stay local
+.research-backup/
+data/
 runs/
-dino-*.out
-
-# Data: only the small sample is tracked; the evaluation set must never be committed
-data/*
-!data/sample.parquet
-
-# Models (except the reference submission)
+outputs/
+*.out
 *.onnx
-!example_submission/model.onnx
 *.ckpt
 *.pt
 
-# OS
+# Local application files
 .DS_Store
+:memory:.ses

@@ -88,12 +88,68 @@ class Ridge:
         return self.classes[(((x - self.mu) / self.sd) @ self.W + self.ybar).argmax(1)]
 
 
+def classification_metrics(labels, predictions):
+    classes = np.unique(labels)
+    per_class = [
+        {
+            "class_id": int(c),
+            "images": int(np.sum(labels == c)),
+            "correct": int(np.sum((labels == c) & (predictions == c))),
+            "accuracy": float(np.mean(predictions[labels == c] == c)),
+        }
+        for c in classes
+    ]
+    return {
+        "score": float(np.mean(labels == predictions)),
+        "macro_accuracy": float(np.mean([row["accuracy"] for row in per_class])),
+        "per_class": per_class,
+        "images": len(labels),
+        "classes": len(classes),
+    }
+
+
+def support_query(model_path, support_path, query_path, threads=2):
+    """Fit exactly the same ridge probe on support; queries never fit statistics."""
+    import hashlib
+
+    support = Dataset.from_parquet(str(support_path))
+    query = Dataset.from_parquet(str(query_path))
+
+    def image_hashes(dataset):
+        return {
+            hashlib.sha256(np.asarray(image.convert("RGB")).tobytes()).digest()
+            for image in dataset["image"]
+        }
+
+    if image_hashes(support) & image_hashes(query):
+        raise ValueError("Support and query images must be disjoint")
+    support = support.select(np.flatnonzero(np.asarray(support["label"]) != UNLABELLED))
+    query = query.select(np.flatnonzero(np.asarray(query["label"]) != UNLABELLED))
+    if len(support) < 2 or not len(query):
+        raise ValueError("Insufficient labelled support/query images")
+    sy, qy = np.asarray(support["label"]), np.asarray(query["label"])
+    if not set(qy).issubset(set(sy)):
+        raise ValueError("Each query class needs labelled support")
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = threads
+    opts.inter_op_num_threads = 1
+    session = ort.InferenceSession(
+        str(model_path), opts, providers=["CPUExecutionProvider"]
+    )
+    probe = Ridge().fit(embed(session, support), sy)
+    result = classification_metrics(qy, probe.predict(embed(session, query)))
+    result.update(protocol="support_query", **{"lambda": float(probe.lam)})
+    return result
+
+
 def evaluate(model_path, data="data/sample.parquet", threads=None):
     t0 = time.time()
     ds = Dataset.from_parquet(data)
     ds = ds.select(np.flatnonzero(np.asarray(ds["label"]) != UNLABELLED))
     if len(ds) < 2:
-        raise RuntimeError(f"{data!r} has {len(ds)} labelled images; the probe needs at least 2")
+        raise RuntimeError(
+            f"{data!r} has {len(ds)} labelled images; the probe needs at least 2"
+        )
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = threads if threads is not None else os.cpu_count()
     try:
@@ -108,6 +164,7 @@ def evaluate(model_path, data="data/sample.parquet", threads=None):
     t_embed = time.time() - t0
     probe = Ridge().fit(z, y)
     return {
+        **classification_metrics(y, probe.loo_pred),
         "score": float((probe.loo_pred == y).mean()),
         "images": len(y),
         "classes": len(probe.classes),
@@ -129,18 +186,38 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("model", help="path to the ONNX model")
     ap.add_argument(
-        "--data", default="data/sample.parquet", help="parquet file with image and label columns"
+        "--data",
+        default="data/sample.parquet",
+        help="parquet file with image and label columns",
     )
     ap.add_argument("--out", default=None, help="also write the full results JSON here")
+    ap.add_argument(
+        "--support-data",
+        default=None,
+        help="Optional labelled-support parquet for held-out query evaluation",
+    )
+    ap.add_argument("--threads", type=int, default=2)
     a = ap.parse_args()
     if not os.path.isfile(a.data):
         sys.exit(f"Evaluation data not found at {a.data!r}; pass --data")
     try:
-        r = evaluate(a.model, a.data)
+        if a.threads < 1:
+            ap.error("threads must be positive")
+        r = (
+            support_query(a.model, a.support_data, a.data, a.threads)
+            if a.support_data
+            else evaluate(a.model, a.data, a.threads)
+        )
     except SubmissionError as e:
         print(json.dumps({"error": str(e)}))
         sys.exit(1)
-    print_report(r)
+    if a.support_data:
+        print(
+            f"held-out support/query accuracy {r['score']:.2%}; macro {r['macro_accuracy']:.2%}",
+            file=sys.stderr,
+        )
+    else:
+        print_report(r)
     if a.out:
         with open(a.out, "w") as f:
             json.dump(r, f, indent=2)

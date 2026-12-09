@@ -41,17 +41,28 @@ def spread(values):
     return stdev(values) if len(values) > 1 else None
 
 
-def parse(root, model):
+def parse(root, model, *, previous=False):
     rows = []
     for phase in PHASES:
         marker = root / model["id"] / phase / "complete.json"
         if marker.exists():
             done = read(marker)
-            if done["plan"]["row"] != model:
-                raise ValueError(f"Registry differs from completed marker {marker}")
+            record = done["plan"]["row"]
+            if record != model:
+                # SwAV's new checkpoint adds views of the representation.
+                # The older global outputs remain bound to the same ONNX bytes.
+                keys = ("id", "track", "role", "onnx_sha256", "native_dim", "tta", "epochs", "seed")
+                same_export = (model["track"] == "SwAV" and not record.get("spec")
+                               and all(record[k] == model[k] for k in keys)
+                               and done["plan"]["artifacts"]["onnx_sha256"] == model["onnx_sha256"])
+                if not same_export:
+                    raise ValueError(f"Registry differs from completed marker {marker}")
             payload = done["result"]
         else:
-            payload = archives.recover(model, phase)
+            if previous and phase == "challenge" and model["id"] == "swav-final":
+                payload = archives.swav_partial_challenge(root, model)
+            else:
+                payload = [] if previous else archives.recover(model, phase)
             if not payload and phase != "challenge":
                 continue
             done = {"job": None}
@@ -188,7 +199,8 @@ def write_csv(path, rows, default_fields=()):
 
 
 def control_for(model, row, registry, index):
-    control = RANDOM.get(model["architecture"]) if model["track"] in ("LeJEPA", "MAE+SIGReg") else None
+    control = ("random-resnet9" if model["track"] == "SwAV" and model.get("spec") else
+               RANDOM.get(model["architecture"]) if model["track"] in ("LeJEPA", "MAE+SIGReg") else None)
     if not control or control == model["id"]:
         return None
     setting = row["setting"]
@@ -336,7 +348,7 @@ def figure(dest, table):
     plt.close(fig)
 
 
-def coverage(root, registry, rows, dest):
+def coverage(root, registry, rows, dest, previous=None):
     phase_rows = defaultdict(list)
     for r in rows:
         phase_rows[r["model"], r["phase"]].append(r)
@@ -354,7 +366,8 @@ def coverage(root, registry, rows, dest):
                 state = "Global export only"
             elif records:
                 state = ", ".join(sorted({r["provenance"] for r in records}))
-                if not complete.exists() and phase == "challenge":
+                original_complete = previous and (previous / id / phase / "complete.json").exists()
+                if not complete.exists() and phase == "challenge" and (not original_complete or model["track"] == "SwAV"):
                     state += "; extended probes pending"
                 if not complete.exists() and {r["setting"] for r in records} == {"native"} and model.get("spec") and phase in ("cifar100", "dtd", "clevr"):
                     state += "; common pooling pending"
@@ -389,12 +402,13 @@ def paragraph(dest, table):
         for task, mode, title in (("cifar100", "native", "CIFAR-100"),
                                   ("dtd", "native", "DTD"),
                                   ("cifar100", "common", "CIFAR-100 under common pooling"),
+                                  ("dtd", "common", "DTD under common pooling"),
                                   ("pet-miou", "final", "final-map Pet mIoU"),
                                   ("distance", "common", "CLEVR distance"),
                                   ("translation_photo-pck8", "final", "combined geometric and photometric PCK@8"),
                                   ("global-rgb-r2", "common", "global RGB R²")):
             cell = score(task, mode)
-            if cell and not (mode == "common" and task == "cifar100" and track == "MAE+SIGReg"):
+            if cell and not (mode == "common" and track == "MAE+SIGReg"):
                 unit = cell["unit"]
                 delta = f'{cell["delta"]:+.3f}' if unit == "R²" else f'{cell["delta"]:+.2f}'
                 suffix = "" if unit == "R²" and title.endswith("R²") else f" {unit}"
@@ -419,8 +433,17 @@ def paragraph(dest, table):
 def generate(args):
     args.paper.mkdir(parents=True, exist_ok=True)
     registry = {r["id"]: r for r in read(args.registry)}
+    historical = ([row for model in registry.values() for row in parse(args.previous_output, model, previous=True)]
+                  if args.previous_output else [])
     rows = [row for model in registry.values() for row in parse(args.output, model)]
-    index = {(r["model"], r["task"], r["metric"], r["split"], r["setting"]): r for r in rows}
+    index = {(r["model"], r["task"], r["metric"], r["split"], r["setting"]): r
+             for r in historical + rows}
+    # Current archive fallbacks must never supersede completed first-job scores.
+    for row in historical:
+        key = (row["model"], row["task"], row["metric"], row["split"], row["setting"])
+        if not index[key]["job"]:
+            index[key] = row
+    rows = list(index.values())
     for row in rows:
         baseline = control_for(registry[row["model"]], row, registry, index)
         sign = 1 if row["direction"] == "higher" else -1
@@ -428,7 +451,7 @@ def generate(args):
                    random_score=baseline["score"] if baseline else None,
                    above_random=sign * (row["score"] - baseline["score"]) if baseline else None)
     write_csv(args.paper / "results.csv", rows, ("model", "task", "metric", "score"))
-    coverage(args.output, registry, rows, args.paper)
+    coverage(args.output, registry, rows, args.paper, args.previous_output)
     compared = comparison(rows, registry)
     write_csv(args.paper / "comparisons.csv", compared, ("pair", "task", "initial", "final", "delta"))
     table = paper_tables(args.paper, compared, rows, registry)
@@ -461,6 +484,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path, help="Root of completed evaluation markers")
     parser.add_argument("--paper", type=Path, default=HERE / "paper")
     parser.add_argument("--registry", type=Path, default=HERE / "models.json")
+    parser.add_argument("--previous-output", type=Path, help="Completed first-allocation results to retain")
     parser.add_argument("--watch", type=int, metavar="PHASES",
                         help="In an existing Slurm allocation, refresh until this many phases close")
     args = parser.parse_args()

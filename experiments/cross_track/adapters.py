@@ -120,10 +120,17 @@ class Encoder:
         if self.session:
             details["onnx_providers"] = self.session.get_providers()
             actual = self.onnx(images)
-            if self.model is not None and self.row.get("tta") in ("none", "raw flip mean"):
+            if self.model is not None:
+                recipe = self.row.get("tta")
                 expected = single
-                if self.row["tta"] == "raw flip mean":
+                if recipe == "raw flip mean":
                     expected = (expected + self.single(images.flip(-1))) * 0.5
+                elif recipe == "original and 2 center zooms with flips":
+                    from .swav import zoom_flip
+
+                    expected = zoom_flip(self.single, images)
+                elif recipe != "none":
+                    raise ValueError(f"Unknown parity recipe: {recipe}")
                 expected = expected.cpu().numpy()
                 np.testing.assert_allclose(actual, expected, atol=1e-4, rtol=1e-5)
                 details["onnx_parity_max_abs"] = float(np.max(np.abs(actual - expected)))

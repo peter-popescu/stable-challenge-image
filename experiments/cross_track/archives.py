@@ -246,3 +246,23 @@ def recover(row, phase):
     if phase == "challenge":
         return challenge(row, archive)
     return external(row, archive, phase)
+
+
+def swav_partial_challenge(root, model):
+    """Recover the completed clean probe from the interrupted first allocation."""
+    subject = root / model["id"]
+    folder = subject / "challenge/conditions/native"
+    paths = [folder / "plan.json", folder / "results.json", subject / "smoke.json", folder / "predictions.npz"]
+    if not all(path.is_file() for path in paths):
+        return []
+    plan, result, smoke = (read(path) for path in paths[:3])
+    folds = read(FOLDS)["assignments"]
+    if (smoke["onnx_sha256"] != model["onnx_sha256"]
+            or result["dimensions"] != model["native_dim"]
+            or plan["row_ids"] != [r["row_id"] for r in folds]
+            or plan["labels"] != [r["label"] for r in folds]
+            or any(digest(Path(src)) != sha for src, sha in plan["sources"].items())):
+        return []
+    return [dict(setting="native", dimension=result["dimensions"], result=result,
+                 probe_parameters=30 * (result["dimensions"] + 1), provenance="recovered clean stage",
+                 source=str(paths[1]), class_disjoint=[], corruptions={})]

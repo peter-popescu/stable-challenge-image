@@ -9,10 +9,21 @@
     "onnx": "${SWAV_ROOT}/b128-e100-s2.onnx",
     "onnx_sha256": "33ae0fd7a8f1505985ee57fe0ee19769d628543ddc13468ffb03f7f4d53b704b",
     "native_dim": 1024,
-    "readout": "trained FC (export)",
+    "readout": "custom",
     "tta": "none",
     "source_commit": null,
-    "upload_evidence": "origin/degraded-views uploads.json (SHA-256 matched; superseded before scoring)"
+    "upload_evidence": "origin/degraded-views uploads.json (SHA-256 matched; superseded before scoring)",
+    "spec": {
+      "name": "swav-first-b128-e100-s2",
+      "backbone": "resnet9",
+      "seed": 2,
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track/swav-handoff/swav-first-b128-e100-s2.pt",
+      "loader": "experiments.cross_track.swav:load_backbone"
+    },
+    "checkpoint_sha256": "331edc160a4ac2c9ff58ffb8a6ee32d2f1c2e6c77f29b99756da52df799b071d",
+    "checkpoint_origin": "Reconstructed from fused Conv/BN in the uploaded ONNX",
+    "backbone_parameters": 3487296,
+    "native_readout": "Adaptive 2\u00d72 max pool, flatten, trained 1024\u00d71024 FC"
   },
   {
     "id": "swav-final",
@@ -24,11 +35,22 @@
     "onnx": "${SWAV_ROOT}/b128-e800-degrade0.3-mask0.3-dview3-s0-zoom.onnx",
     "onnx_sha256": "c791bf5bf31faf4d2df57b698542fa81d54146d5817421b2695d5383fda9ac24",
     "native_dim": 1024,
-    "readout": "trained FC (export)",
+    "readout": "custom",
     "tta": "original and 2 center zooms with flips",
     "leaderboard": 71.87,
     "upload_evidence": "origin/degraded-views uploads.json / b029ef1",
-    "source_commit": "5733277 (recipe evidence; launch commit unverified)"
+    "source_commit": "5733277 (recipe evidence; launch commit unverified)",
+    "spec": {
+      "name": "swav-best-dview3-s0",
+      "backbone": "resnet9",
+      "seed": 0,
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track/swav-handoff/swav-best-dview3-s0.pt",
+      "loader": "experiments.cross_track.swav:load_backbone"
+    },
+    "checkpoint_sha256": "6fa84803ee6552f84527eb046f1b935cc6f6267251855828e7131eb7ef1b05fa",
+    "checkpoint_origin": "Original training backbone state",
+    "backbone_parameters": 3487296,
+    "native_readout": "Adaptive 2\u00d72 max pool, flatten, trained 1024\u00d71024 FC"
   },
   {
     "id": "dino-initial",

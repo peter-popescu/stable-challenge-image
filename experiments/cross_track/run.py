@@ -34,8 +34,14 @@ def settings(row):
     return out
 
 
-def representative_modes(enc):
+def representative_modes(enc, phase):
     modes = settings(enc.row)
+    if enc.row["track"] == "SwAV" and enc.spec:
+        modes["single"] = enc.row["readout"]
+        # Original job already scored the exact ONNX externally and completed
+        # native challenge for the initial model.
+        if phase != "challenge" or enc.row["role"] == "initial":
+            del modes["native"]
     owners = {}
     keys = {}
     for mode, kind in modes.items():
@@ -53,7 +59,7 @@ def batches(ds, batch_size=32):
 
 def external(enc, task, root):
     ds = suite.external_dataset(task, root)
-    modes, owners = representative_modes(enc)
+    modes, owners = representative_modes(enc, task)
     splits = getattr(ds, "split_sets", {"clevr-light" if task == "clevr" else "official": ds.splits})
     endpoints = ("count", "distance") if task == "clevr" else (task,)
     prior = {}
@@ -113,7 +119,7 @@ def challenge(enc, root):
 
     ids, labels, folds = development_index()
     ds = load_training_data(str(DATA))
-    modes, owners = representative_modes(enc)
+    modes, owners = representative_modes(enc, "challenge")
     history = legacy.challenge_features(enc, ids) if enc.spec else {}
     features = {}
     rgb = common.normalize(common.rgb_images(ds, ids))
@@ -205,7 +211,7 @@ def main():
             failed = True
     if args.smoke:
         return int(failed)
-    sources = [HERE / path for path in ("run.py", "adapters.py", "legacy.py")]
+    sources = [HERE / path for path in ("run.py", "adapters.py", "legacy.py", "swav.py")]
     sources += sorted(Path("experiments/lejepa/downstream").glob("*.py"))
     sources += [Path(module.__file__) for module in (suite, external_probe, frozen)]
     sources += [Path("evaluate.py"), DATA, FOLDS]

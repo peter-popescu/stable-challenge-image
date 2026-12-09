@@ -8,34 +8,34 @@ This directory supports the post-submission analysis for *What Transfers Across 
 
 ## Execution
 
-Allocation **336433** runs on Hydra and writes to `/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track`. The ONNX-only and PyTorch groups run in parallel inside this one allocation, each with four CPU threads and access to the allocated GPU. Each group evaluates DTD and CLEVR-light first, followed by CIFAR-100, challenge probes, spatial diagnostics, and Pet. Recoverable task errors have their own phase records. The repository contains a results snapshot. A report step in allocation 336433 refreshes the NBU paper directory as phases close.
+Allocation **336433** ran on Hydra and wrote to `/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track`. It reached its eight-hour limit after completing 79 of the 80 phases. The SwAV-final native clean probe completed, and its corruption and class-disjoint probes were interrupted. All 72 PyTorch phases and all six SwAV native external phases completed.
+
+Pascal's ZIP added both SwAV backbones. Follow-up allocation **340989** uses the same benchmark plans and writes separate markers under `$output/swav-followup`. It fills common GAP, single-view FC, Pet and correspondence, and finishes the final native challenge phase. Completed original native results retain their original markers. The batch script regenerates the merged tables in `$output/swav-followup/paper` at exit.
 
 ```bash
 output=/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track
-squeue -j 336433
+squeue -j 340989
 sacct -j 336433 -X --format=JobID,State,Elapsed,ExitCode,NodeList
-tail -n 30 "$output/slurm-336433.log" "$output/onnx-336433.log"
-MPLCONFIGDIR="$output/runtime-cache" .venv/bin/python -m experiments.cross_track.report --output "$output"
+tail -n 30 "$output/swav-followup/slurm-340989.log"
+MPLCONFIGDIR="$output/runtime-cache" .venv/bin/python -m experiments.cross_track.report \
+  --output "$output/swav-followup" --previous-output "$output"
 ```
 
 From the repository root, the bounded CPU smoke test uses the three provided sample images and verifies artifact hashes, shapes, and parity where both interfaces are available.
 
 ```bash
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  .venv/bin/python -m experiments.cross_track.run --output "$output" --smoke \
+  .venv/bin/python -m experiments.cross_track.run --output "$output/swav-followup" --smoke \
   --only swav-initial swav-final lejepa-initial lejepa-final mae-initial mae-final
 ```
 
-The command below is the one-allocation launch or resume interface for any authorized follow-up. Set `--swav-root` to the directory containing the two SCP'd originals, which defaults to the current repository. The names and expected digests are in the registry. `--tasks dtd clevr cifar100 challenge spatial pet` takes a subset or reordered list.
+The command below is the SwAV follow-up launch or resume interface. The two ONNX originals default to the current repository. The reusable runner also accepts `--swav-root`, `--tasks`, `--only`, and `--registry`.
 
 ```bash
-sbatch --job-name=cross-track --partition=gpus --gres=gpu:1 \
+sbatch --job-name=cross-track-swav --partition=gpus --gres=gpu:1 \
   --constraint='rtx_a6000|l40|l40s|titan_rtx|gtx_2080_ti' \
-  --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=32G --time=08:00:00 \
-  --output="$output/slurm-%j.log" experiments/cross_track/slurm.sh "$output" \
-  --swav-root "$PWD" --only swav-initial swav-final lejepa-initial lejepa-final \
-  mae-initial mae-final mae-long lejepa-clean-r18 lejepa-degraded-r18 \
-  lejepa-continuation lejepa-post-deadline random-resnet9 random-resnet18 random-vit
+  --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=32G --time=06:00:00 \
+  --output="$output/swav-followup/slurm-%j.log" experiments/cross_track/swav_followup.sh "$output"
 ```
 
 The runner uses per-phase locks. Completion records bind the task to the registry row, checkpoint and export digests, and evaluation sources. Resuming skips completed matching phases. Changed provenance requires its own output root. Large outputs and runtime caches live on NBU. The reports use `reused archive` for matched historical metadata and `reused` once the new allocation checks cached arrays and results. A missing endpoint stays blank.

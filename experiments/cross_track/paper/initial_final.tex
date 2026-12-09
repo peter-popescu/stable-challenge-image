@@ -1,0 +1,21 @@
+% Requires graphicx. Scores are percent except RGB R2. Parentheses give final minus initial.
+\noindent\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+Task & Readout / layer & SwAV & DINO & LeJEPA & MAE+SIGReg \\
+\hline
+CIFAR-100 & native & -- & -- & -- & \shortstack{28.29 $\to$ 31.83\\(+3.54)} \\
+DTD & native & -- & -- & -- & \shortstack{31.81 $\to$ 39.57\\(+7.77)} \\
+CIFAR-100 & common & -- & -- & -- & \shortstack{28.29 $\to$ 31.83\\(+3.54)} \\
+DTD & common & -- & -- & -- & \shortstack{31.81 $\to$ 39.57\\(+7.77)} \\
+Pet mIoU & mid & -- & -- & -- & \shortstack{44.52 $\to$ 51.55\\(+7.03)} \\
+Pet mIoU & final & -- & -- & -- & \shortstack{46.88 $\to$ 54.06\\(+7.18)} \\
+CLEVR count & common & -- & -- & -- & \shortstack{32.90 $\to$ 36.05\\(+3.15)} \\
+CLEVR distance & common & -- & -- & -- & \shortstack{36.65 $\to$ 39.25\\(+2.60)} \\
+Rotation PCK@8 & final & -- & -- & -- & \shortstack{36.17 $\to$ 19.78\\(-16.39)} \\
+Photometric PCK@8 & final & -- & -- & -- & \shortstack{97.84 $\to$ 97.38\\(-0.46)} \\
+Translation + photo PCK@8 & final & -- & -- & -- & \shortstack{96.21 $\to$ 45.78\\(-50.43)} \\
+RGB accessibility & common & -- & -- & -- & \shortstack{0.938 $\to$ 0.866\\(-0.072)} \\
+Official LOO & native & -- & -- & \shortstack{68.40 $\to$ 77.73\\(+9.33)} & \shortstack{54.13 $\to$ 79.60\\(+25.47)} \\
+Fixed corruptions & native & -- & -- & -- & -- \\
+\end{tabular}%
+}

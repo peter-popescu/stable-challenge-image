@@ -1,0 +1,454 @@
+[
+  {
+    "id": "swav-initial",
+    "track": "SwAV",
+    "role": "initial",
+    "architecture": "ResNet-9",
+    "epochs": 100,
+    "seed": 2,
+    "onnx": "${SWAV_ROOT}/b128-e100-s2.onnx",
+    "onnx_sha256": "33ae0fd7a8f1505985ee57fe0ee19769d628543ddc13468ffb03f7f4d53b704b",
+    "native_dim": 1024,
+    "readout": "trained FC (export)",
+    "tta": "none",
+    "source_commit": null,
+    "upload_evidence": "origin/degraded-views uploads.json (SHA-256 matched; superseded before scoring)"
+  },
+  {
+    "id": "swav-final",
+    "track": "SwAV",
+    "role": "final",
+    "architecture": "ResNet-9",
+    "epochs": 800,
+    "seed": 0,
+    "onnx": "${SWAV_ROOT}/b128-e800-degrade0.3-mask0.3-dview3-s0-zoom.onnx",
+    "onnx_sha256": "c791bf5bf31faf4d2df57b698542fa81d54146d5817421b2695d5383fda9ac24",
+    "native_dim": 1024,
+    "readout": "trained FC (export)",
+    "tta": "original and 2 center zooms with flips",
+    "leaderboard": 71.87,
+    "upload_evidence": "origin/degraded-views uploads.json / b029ef1",
+    "source_commit": "5733277 (recipe evidence; launch commit unverified)"
+  },
+  {
+    "id": "dino-initial",
+    "track": "DINO",
+    "role": "initial",
+    "architecture": "ViT-Tiny/8 depth 10 (original source default)",
+    "epochs": 100,
+    "seed": 42,
+    "needs": "Chris: author-confirmed first full pre-ablation run (original default ViT-Tiny/8, 100 epochs, seed 42), its EMA last.ckpt or standalone teacher state, matching model.onnx, run config, and artifact digests.",
+    "native_dim": 192,
+    "readout": "cls",
+    "tta": "none",
+    "source_commit": "afd0265 (first published recipe; exact run unverified)"
+  },
+  {
+    "id": "dino-final",
+    "track": "DINO",
+    "role": "final",
+    "architecture": "compact ResNet-18",
+    "epochs": 500,
+    "seed": 42,
+    "leaderboard": 69.53,
+    "needs": "Chris: Oscar full-data job 10098916 last.ckpt (or standalone EMA teacher state), its exact average-max model.onnx, original run config, and SHA-256/upload receipt.",
+    "native_dim": 640,
+    "backbone_parameters": 4365480,
+    "readout": "avgmax",
+    "tta": "none",
+    "source_commit": "1e87d5216bc9ac36443e36db010197b11c61f730c (reproduction package)",
+    "oscar_job": 10098916,
+    "wandb_run": "8ddnpjry"
+  },
+  {
+    "id": "lejepa-initial",
+    "track": "LeJEPA",
+    "role": "initial",
+    "architecture": "resnet9",
+    "epochs": 200,
+    "seed": 42,
+    "spec": {
+      "name": "original-200-seed42",
+      "backbone": "resnet9",
+      "seed": 42,
+      "checkpoint": "experiment_outputs/lejepa-resnet9-seed42-retry/checkpoints/last.ckpt"
+    },
+    "checkpoint_sha256": "b15490d2d4e7529ede352e58e568cee35080c1ab9da9472f44eb2c3ec28470d6",
+    "readout": "max2",
+    "native_dim": 1024,
+    "tta": "none",
+    "archive": "green",
+    "historical_leaderboard": 62.6,
+    "upload_evidence": "experiments/lejepa/SUBMISSIONS.md",
+    "source_commit": "ce0e7cea34d5bcccdf44dd9c9785f849161ccaea",
+    "onnx": "experiment_outputs/lejepa-resnet9-seed42-retry/analysis/model.onnx",
+    "onnx_sha256": "2774779347458a6fcec271a68a00c768c2b4723b7eeca87e6a6bc7e3d0738931",
+    "backbone_parameters": 2437696
+  },
+  {
+    "id": "lejepa-final",
+    "track": "LeJEPA",
+    "role": "final",
+    "architecture": "resnet18",
+    "epochs": 500,
+    "seed": 42,
+    "spec": {
+      "name": "distill-high",
+      "backbone": "resnet18",
+      "seed": 42,
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/dec04/distill-high/checkpoints/epoch=99-step=5800.ckpt"
+    },
+    "checkpoint_sha256": "e13b580a32d362250e84c3ff3afd3f1c53af9bea008f29149f5638a090ac4ecf",
+    "readout": "last_two_avgmax",
+    "native_dim": 960,
+    "tta": "raw flip mean",
+    "onnx": "experiment_outputs/dec04-tta/distill-high/flip-raw.onnx",
+    "onnx_sha256": "cd419ee72623706e1c93e06d72394cd89414c7ed4ca12f5be4b029ebd70ce9d1",
+    "leaderboard": 72.17,
+    "upload_evidence": "final-code-submission/PROVENANCE.md",
+    "source_commit": "3ea48cfd0cc2d2ca2567991453f999d933abea07",
+    "teacher": "hyb-w03-e1600",
+    "backbone_parameters": 4365480
+  },
+  {
+    "id": "mae-initial",
+    "track": "MAE+SIGReg",
+    "role": "initial",
+    "architecture": "ViT-Tiny/8 depth 10",
+    "epochs": 400,
+    "seed": 0,
+    "spec": {
+      "name": "mae-e400",
+      "backbone": "vit-tiny-p8",
+      "seed": 0,
+      "checkpoint": "/nbu/people/averma59/ssl-encoders-handoff/mae-e400/encoder.pt",
+      "loader": "experiments.lejepa.cnn_round.handoff:load_encoder",
+      "spatial_adapter": "experiments.lejepa.vit_locale.downstream:vit_maps",
+      "layer_info": {
+        "mid": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        },
+        "final": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        }
+      }
+    },
+    "checkpoint_sha256": "b509d339c3e3ce3dcadaa7e2106020c65ea1a7e4186992eedbdc994cfe3eab31",
+    "onnx": "/nbu/people/averma59/ssl-encoders-handoff/mae-e400/model.onnx",
+    "onnx_sha256": "a3f158ee09a6f794509709f1babf378694d2c78cdadb88fe62fc9d3de02522a2",
+    "native_dim": 192,
+    "readout": "gap",
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-e400",
+    "source_commit": "edfc81ef40f1d1a74c382281e087a23202b8736e",
+    "backbone_parameters": 4514112
+  },
+  {
+    "id": "mae-final",
+    "track": "MAE+SIGReg",
+    "role": "final",
+    "architecture": "ViT-Tiny/8 depth 10",
+    "epochs": 1600,
+    "seed": 0,
+    "spec": {
+      "name": "hyb-w03-e1600",
+      "backbone": "vit-tiny-p8",
+      "seed": 0,
+      "checkpoint": "/nbu/people/averma59/ssl-encoders-handoff/hyb-w03-e1600/encoder.pt",
+      "loader": "experiments.lejepa.cnn_round.handoff:load_encoder",
+      "spatial_adapter": "experiments.lejepa.vit_locale.downstream:vit_maps",
+      "layer_info": {
+        "mid": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        },
+        "final": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        }
+      }
+    },
+    "checkpoint_sha256": "9f7810853db05de32b2f8e8660c93a522e6f46c445f7f104ee52357622a42553",
+    "onnx": "/nbu/people/averma59/ssl-encoders-handoff/hyb-w03-e1600/model.onnx",
+    "onnx_sha256": "0560428d6f88c9ded5a4e6cd25d2e868d15b9318cccda35eaf44ed827ea42077",
+    "native_dim": 192,
+    "readout": "gap",
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-e1600",
+    "source_commit": "edfc81ef40f1d1a74c382281e087a23202b8736e",
+    "leaderboard": 70.43,
+    "upload_evidence": "Table 1 architecture, duration and readout match; upload linkage unverified",
+    "backbone_parameters": 4514112
+  },
+  {
+    "id": "mae-long",
+    "track": "MAE+SIGReg",
+    "role": "additional",
+    "architecture": "ViT-Tiny/8 depth 10",
+    "epochs": 1600,
+    "seed": 0,
+    "spec": {
+      "name": "mae-dec4-e1600",
+      "backbone": "vit-tiny-p8",
+      "seed": 0,
+      "checkpoint": "/nbu/people/averma59/ssl-encoders-handoff/mae-dec4-e1600/encoder.pt",
+      "loader": "experiments.lejepa.cnn_round.handoff:load_encoder",
+      "spatial_adapter": "experiments.lejepa.vit_locale.downstream:vit_maps",
+      "layer_info": {
+        "mid": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        },
+        "final": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        }
+      }
+    },
+    "checkpoint_sha256": "48a430d5745de8c3cb0fdc63625191a3683c850e016e355331cc7ab683e5e9cc",
+    "onnx": "/nbu/people/averma59/ssl-encoders-handoff/mae-dec4-e1600/model.onnx",
+    "onnx_sha256": "a6de67f5634b2d638255a04dc8cceaaf1132558e7c55a13fc1ca2f5ccfac7c17",
+    "native_dim": 192,
+    "readout": "gap",
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600",
+    "source_commit": "edfc81ef40f1d1a74c382281e087a23202b8736e",
+    "backbone_parameters": 4514112
+  },
+  {
+    "id": "mae-fin-dl",
+    "track": "MAE+SIGReg",
+    "role": "additional",
+    "architecture": "ViT-Tiny/8 depth 10",
+    "epochs": 1200,
+    "seed": 0,
+    "spec": {
+      "name": "fin-dl-s0",
+      "backbone": "vit-tiny-p8",
+      "seed": 0,
+      "checkpoint": "/nbu/people/averma59/ssl-encoders-handoff/fin-dl-s0/encoder.pt",
+      "loader": "experiments.lejepa.cnn_round.handoff:load_encoder",
+      "spatial_adapter": "experiments.lejepa.vit_locale.downstream:vit_maps",
+      "layer_info": {
+        "mid": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        },
+        "final": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        }
+      }
+    },
+    "checkpoint_sha256": "438c89b692c5ecf159c1bcc23fdd4600c9ab3fefedf08c646970e751d39841e6",
+    "onnx": "/nbu/people/averma59/ssl-encoders-handoff/fin-dl-s0/model.onnx",
+    "onnx_sha256": "9a8adde4fe1a8cfd0d5499edcbd605e6b9f97cff563b94fe1f1ec675587b4c62",
+    "native_dim": 192,
+    "readout": "gap",
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/fin-dl-s0",
+    "source_commit": "fc7168b31e1f5c989272d001be6301a01bebdb8d",
+    "backbone_parameters": 4514112
+  },
+  {
+    "id": "lejepa-clean-r18",
+    "track": "LeJEPA",
+    "role": "additional",
+    "architecture": "resnet18",
+    "epochs": 400,
+    "seed": 42,
+    "spec": {
+      "name": "tuned-control",
+      "backbone": "resnet18",
+      "seed": 42,
+      "checkpoint": "experiment_outputs/next-round/training/resnet18-tuned-400/checkpoints/retained-epoch-399-step-23200.ckpt"
+    },
+    "checkpoint_sha256": "2f6c8109898abb4c1d76f8a2133d32622e0a8c56ddd5ec3392305dfdd7657923",
+    "readout": "gap",
+    "native_dim": 320,
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/resnet18-degradation-400/evaluation/tuned-control",
+    "source_commit": "123926b31d2605d8fdd15a5201c3c555d6a2eabc",
+    "backbone_parameters": 4365480
+  },
+  {
+    "id": "lejepa-degraded-r18",
+    "track": "LeJEPA",
+    "role": "additional",
+    "architecture": "resnet18",
+    "epochs": 400,
+    "seed": 42,
+    "spec": {
+      "name": "degradation",
+      "backbone": "resnet18",
+      "seed": 42,
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/dec04/baseline/retained-epoch-399-step-23200.ckpt"
+    },
+    "checkpoint_sha256": "b1f77e1ea48295b8c7f6684f02d24d49dfb183d576c54de166974a6a9602e7d0",
+    "readout": "gap",
+    "native_dim": 320,
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/resnet18-degradation-400/evaluation/degradation",
+    "source_commit": "b84accb4db9acded1cfb128dab5c4b563a7dac12",
+    "backbone_parameters": 4365480
+  },
+  {
+    "id": "lejepa-continuation",
+    "track": "LeJEPA",
+    "role": "additional",
+    "architecture": "resnet18",
+    "epochs": 500,
+    "seed": 42,
+    "spec": {
+      "name": "distill-control",
+      "backbone": "resnet18",
+      "seed": 42,
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/dec04/distill-control/checkpoints/epoch=99-step=5800.ckpt"
+    },
+    "checkpoint_sha256": "3f0136c7feb7c31c87a006eb61b1d50f08f1663316076da28666cd4f84c17395",
+    "readout": "gap",
+    "native_dim": 320,
+    "tta": "none",
+    "source_commit": "8b5790d7b938f6e9e76525c4b76e21755994817f",
+    "backbone_parameters": 4365480
+  },
+  {
+    "id": "lejepa-post-deadline",
+    "track": "LeJEPA",
+    "role": "additional",
+    "architecture": "resnet18",
+    "epochs": 500,
+    "seed": 42,
+    "spec": {
+      "name": "student-fin-dl-s0",
+      "backbone": "resnet18",
+      "seed": 42,
+      "checkpoint": "experiment_outputs/post-deadline-fin-dl-s0/training/checkpoints/epoch=99-step=5800.ckpt"
+    },
+    "checkpoint_sha256": "20a58bb90222f601e10a14aeba9f1f72e9f62c2bfb4afc8951269a7048be7faf",
+    "readout": "last_two_avgmax",
+    "native_dim": 960,
+    "tta": "none",
+    "teacher": "fin-dl-s0",
+    "source_commit": "d14307b42f4ce4dd302795b9769d5373035281c0",
+    "onnx": "experiment_outputs/post-deadline-fin-dl-s0/evaluation/fin-dl-s0/single.onnx",
+    "onnx_sha256": "199ed3a40dd8c34669fbcd08d4b62b3462050a6e398696c9040c972f69fa444a",
+    "backbone_parameters": 4365480
+  },
+  {
+    "id": "random-resnet9",
+    "track": "LeJEPA",
+    "role": "control",
+    "architecture": "resnet9",
+    "epochs": 0,
+    "seed": 42,
+    "spec": {
+      "name": "random-resnet9",
+      "backbone": "resnet9",
+      "seed": 42
+    },
+    "checkpoint_sha256": null,
+    "readout": "max2",
+    "native_dim": 1024,
+    "tta": "none",
+    "archive": "green",
+    "backbone_parameters": 2437696
+  },
+  {
+    "id": "random-resnet18",
+    "track": "LeJEPA",
+    "role": "control",
+    "architecture": "resnet18",
+    "epochs": 0,
+    "seed": 42,
+    "spec": {
+      "name": "random-resnet18",
+      "backbone": "resnet18",
+      "seed": 42
+    },
+    "checkpoint_sha256": null,
+    "readout": "gap",
+    "native_dim": 320,
+    "tta": "none",
+    "archive": "green",
+    "backbone_parameters": 4365480
+  },
+  {
+    "id": "random-vit",
+    "track": "MAE+SIGReg",
+    "role": "control",
+    "architecture": "ViT-Tiny/8 depth 10",
+    "epochs": 0,
+    "seed": 42,
+    "spec": {
+      "name": "random-vit-tiny-p8",
+      "backbone": "vit-tiny-p8",
+      "seed": 42,
+      "spatial_adapter": "experiments.lejepa.vit_locale.downstream:vit_maps",
+      "layer_info": {
+        "mid": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        },
+        "final": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        }
+      }
+    },
+    "native_dim": 192,
+    "readout": "gap",
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/vit-locale/downstream/random-vit-tiny-p8",
+    "backbone_parameters": 4514112
+  },
+  {
+    "id": "patrick-joint-1600",
+    "track": "MAE+SIGReg",
+    "role": "additional",
+    "architecture": "ViT-Tiny/8 depth 10",
+    "epochs": 1600,
+    "seed": 0,
+    "spec": {
+      "name": "lejepa-only-e1600",
+      "backbone": "vit-tiny-p8",
+      "seed": 0,
+      "checkpoint": "/nbu/people/averma59/ssl-encoders-handoff/lejepa-only-e1600/encoder.pt",
+      "loader": "experiments.lejepa.cnn_round.handoff:load_encoder",
+      "spatial_adapter": "experiments.lejepa.vit_locale.downstream:vit_maps",
+      "layer_info": {
+        "mid": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        },
+        "final": {
+          "stride": 8,
+          "center": 4.0,
+          "rf": 8
+        }
+      }
+    },
+    "checkpoint_sha256": "ce0b2d7a0e27d90cd1bdd9d53abc6bd8aa5f15dcd925d41256e363551b39fa07",
+    "onnx": "/nbu/people/averma59/ssl-encoders-handoff/lejepa-only-e1600/model.onnx",
+    "onnx_sha256": "8b76a0b52f1062a315656c98a6a88ff166b4d73d4581b0c964874787e25eea7e",
+    "native_dim": 192,
+    "readout": "gap",
+    "tta": "none",
+    "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only-e1600",
+    "source_commit": "edfc81ef40f1d1a74c382281e087a23202b8736e",
+    "backbone_parameters": 4514112
+  }
+]

@@ -36,6 +36,7 @@ class Encoder:
         self.identities = {}
         self.model = None
         self.session = None
+        self.export_parity_verified = False
         if self.spec:
             self.spec = dict(self.spec)
             if "checkpoint" in self.spec:
@@ -96,7 +97,9 @@ class Encoder:
     def embed(self, x, settings):
         values = {}
         if "native" in settings:
-            values["native"] = self.onnx(x) if self.session else self.single(x).cpu().numpy()
+            verified_torch = self.row.get("native_execution") == "verified_torch" and self.export_parity_verified
+            values["native"] = (self.onnx(x) if self.session and not verified_torch
+                                else self.single(x).cpu().numpy())
         if "single" in settings:
             values["single"] = self.single(x).cpu().numpy()
         if "common" in settings:
@@ -134,4 +137,5 @@ class Encoder:
                 expected = expected.cpu().numpy()
                 np.testing.assert_allclose(actual, expected, atol=1e-4, rtol=1e-5)
                 details["onnx_parity_max_abs"] = float(np.max(np.abs(actual - expected)))
+                self.export_parity_verified = True
         return details

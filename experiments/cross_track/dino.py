@@ -18,3 +18,26 @@ def load_ema(spec):
                if key.startswith(prefix)}
     encoder.load_state_dict(teacher, strict=True)
     return encoder
+
+
+def load_handoff(spec):
+    """Load the tensor-only EMA extract and bind it to the documented Oscar run."""
+    from experiments.lejepa.model import make_encoder
+
+    saved = torch.load(spec["checkpoint"], map_location="cpu", weights_only=True)
+    readouts = {"gap": "average", "avgmax": "average-max"}
+    if (saved["source_branch"] != "backbone.teacher"
+            or str(saved["job_id"]) != str(spec["oscar_job"])
+            or saved["width"] != spec["stage_widths"][0]
+            or saved["readout"] != readouts[spec["readout"]]):
+        raise ValueError("DINO handoff run, EMA branch, width, or readout differs from registry")
+    model = make_encoder(spec)
+    model.load_state_dict(saved["encoder_state_dict"], strict=True)
+    return model
+
+
+def random_backbone(spec):
+    """Initialize the width-matched compact CNN configured in the registry."""
+    from experiments.lejepa.model import make_encoder
+
+    return make_encoder(spec)

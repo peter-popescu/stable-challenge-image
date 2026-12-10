@@ -191,6 +191,11 @@ def main():
     models = {}
     failed = False
     device = "cpu" if args.smoke else "cuda"
+    if device == "cuda":
+        # Match precision of the original RTX 2080 Ti evaluation allocation.
+        # Ampere's default TF32 convolutions fail strict ONNX FP32 parity.
+        torch.backends.cudnn.allow_tf32 = False
+        torch.set_float32_matmul_precision("highest")
     images = common.normalize(common.rgb_images(load_training_data("data/sample.parquet"), [0, 1, 2]))
     for row in rows:
         name = row["id"]
@@ -211,7 +216,7 @@ def main():
             failed = True
     if args.smoke:
         return int(failed)
-    sources = [HERE / path for path in ("run.py", "adapters.py", "legacy.py", "swav.py")]
+    sources = [HERE / path for path in ("run.py", "adapters.py", "legacy.py", "swav.py", "dino.py")]
     sources += sorted(Path("experiments/lejepa/downstream").glob("*.py"))
     sources += [Path(module.__file__) for module in (suite, external_probe, frozen)]
     sources += [Path("evaluate.py"), DATA, FOLDS]

@@ -201,6 +201,7 @@ def write_csv(path, rows, default_fields=()):
 def control_for(model, row, registry, index):
     control = ("random-resnet9" if model["track"] == "SwAV" and model.get("spec") else
                RANDOM.get(model["architecture"]) if model["track"] in ("LeJEPA", "MAE+SIGReg") else None)
+    control = model.get("random_control", control)
     if not control or control == model["id"]:
         return None
     setting = row["setting"]
@@ -391,7 +392,7 @@ def coverage(root, registry, rows, dest, previous=None):
     write_md(dest / "coverage.md", ["Model", *PHASES], [list(r.values()) for r in out])
 
 
-def paragraph(dest, table):
+def paragraph(dest, table, registry):
     statements = []
     for track in TRACKS:
         def score(task, setting):
@@ -424,7 +425,9 @@ def paragraph(dest, table):
                      *statements, "Each comparison uses one encoder per endpoint and reflects changes in the complete training and inference pipeline.",
                      "The measurements describe access to the sampled task properties."]
         if not any(key[0] == "DINO" for key in table):
-            sentences.insert(-2, "The DINO artifacts were unavailable.")
+            dino_status = ("The DINO artifacts were unavailable." if registry["dino-final"].get("needs")
+                           else "The DINO downstream comparison is pending.")
+            sentences.insert(-2, dino_status)
     else:
         sentences = ["Cross-track estimates are pending completion of the frozen evaluation."]
     (dest / "section5.md").write_text(" ".join(sentences) + "\n")
@@ -456,7 +459,7 @@ def generate(args):
     write_csv(args.paper / "comparisons.csv", compared, ("pair", "task", "initial", "final", "delta"))
     table = paper_tables(args.paper, compared, rows, registry)
     figure(args.paper, table)
-    paragraph(args.paper, table)
+    paragraph(args.paper, table, registry)
 
 
 def watch(args):

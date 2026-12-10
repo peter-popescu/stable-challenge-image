@@ -56,31 +56,75 @@
     "id": "dino-initial",
     "track": "DINO",
     "role": "initial",
-    "architecture": "ViT-Tiny/8 depth 10 (original source default)",
-    "epochs": 100,
+    "architecture": "compact ResNet-18 width 32",
+    "epochs": 300,
     "seed": 42,
-    "needs": "Chris: author-confirmed first full pre-ablation run (original default ViT-Tiny/8, 100 epochs, seed 42), its EMA last.ckpt or standalone teacher state, matching model.onnx, run config, and artifact digests.",
-    "native_dim": 192,
-    "readout": "cls",
+    "native_dim": 256,
+    "readout": "gap",
     "tta": "none",
-    "source_commit": "afd0265 (first published recipe; exact run unverified)"
+    "source_commit": "5e7933f7c8f926e84412ecd52c95506555b5d663",
+    "native_execution": "verified_torch",
+    "backbone_parameters": 2795040,
+    "oscar_job": 8792228,
+    "wandb_run": "o80u52q2",
+    "original_checkpoint_sha256": "6f402b70c059151a9117626eed36b53c30a09580cb6a96a8fe0c29126e9a6c70",
+    "checkpoint_sha256": "fadfa6eea257494bae8d333655316bf978694516bf8d6613f07ea8211a34601b",
+    "onnx_sha256": "0a9abf53d724d55c3e90a99d568ddd194533999869cf3f22676b270812c0a0f2",
+    "onnx": "/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track/dino-handoff/initial/model.onnx",
+    "random_control": "random-dino32",
+    "spec": {
+      "name": "dino-initial",
+      "backbone": "resnet18",
+      "seed": 42,
+      "stage_widths": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "readout": "gap",
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track/dino-handoff/initial/ema_backbone.pt",
+      "oscar_job": 8792228,
+      "loader": "experiments.cross_track.dino:load_handoff"
+    }
   },
   {
     "id": "dino-final",
     "track": "DINO",
     "role": "final",
-    "architecture": "compact ResNet-18",
+    "architecture": "compact ResNet-18 width 40",
     "epochs": 500,
     "seed": 42,
     "leaderboard": 69.53,
-    "needs": "Chris: Oscar full-data job 10098916 last.ckpt (or standalone EMA teacher state), its exact average-max model.onnx, original run config, and SHA-256/upload receipt.",
     "native_dim": 640,
     "backbone_parameters": 4365480,
     "readout": "avgmax",
     "tta": "none",
-    "source_commit": "1e87d5216bc9ac36443e36db010197b11c61f730c (reproduction package)",
+    "source_commit": "1e87d5216bc9ac36443e36db010197b11c61f730c (reproduction source; handoff binds the original Oscar run)",
     "oscar_job": 10098916,
-    "wandb_run": "8ddnpjry"
+    "wandb_run": "8ddnpjry",
+    "native_execution": "verified_torch",
+    "original_checkpoint_sha256": "fa920650342f203d4d58125c0431b7469725a35aec58505cfa34809bc82c5d72",
+    "checkpoint_sha256": "2a12cea32d4822bf9226d17ba2ee9481ff91a8712cfd8753c32401cfb0f91e4f",
+    "onnx_sha256": "8428f3aaed0f5a82a80d9dd856f0fcf39b1ec5d47037464f91e7438db2d1ea22",
+    "onnx": "/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track/dino-handoff/final/model.onnx",
+    "random_control": "random-resnet18",
+    "spec": {
+      "name": "dino-final",
+      "backbone": "resnet18",
+      "seed": 42,
+      "stage_widths": [
+        40,
+        80,
+        160,
+        320
+      ],
+      "readout": "avgmax",
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/cross-track/dino-handoff/final/ema_backbone.pt",
+      "oscar_job": 10098916,
+      "loader": "experiments.cross_track.dino:load_handoff"
+    },
+    "upload_evidence": "Chris's handoff confirms the final ONNX matches his retained upload file; score author-reported"
   },
   {
     "id": "lejepa-initial",
@@ -472,5 +516,29 @@
     "archive": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only-e1600",
     "source_commit": "edfc81ef40f1d1a74c382281e087a23202b8736e",
     "backbone_parameters": 4514112
+  },
+  {
+    "id": "random-dino32",
+    "track": "DINO",
+    "role": "control",
+    "architecture": "compact ResNet-18 width 32",
+    "epochs": 0,
+    "seed": 42,
+    "native_dim": 256,
+    "readout": "gap",
+    "tta": "none",
+    "backbone_parameters": 2795040,
+    "spec": {
+      "name": "random-dino32",
+      "backbone": "resnet18",
+      "seed": 42,
+      "stage_widths": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "loader": "experiments.cross_track.dino:random_backbone"
+    }
   }
 ]

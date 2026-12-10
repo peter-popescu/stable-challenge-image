@@ -1,0 +1,183 @@
+{
+  "path": "flip-raw.onnx",
+  "sha256": "cd419ee72623706e1c93e06d72394cd89414c7ed4ca12f5be4b029ebd70ce9d1",
+  "bytes": 17469799,
+  "official_checks": true,
+  "parity_batches": [
+    1,
+    3,
+    4
+  ],
+  "plan": {
+    "checkpoints": [
+      {
+        "path": "epoch=99-step=5800.ckpt",
+        "sha256": "e13b580a32d362250e84c3ff3afd3f1c53af9bea008f29149f5638a090ac4ecf"
+      }
+    ],
+    "readout": "last_two_avgmax",
+    "recipes": {
+      "original": [
+        "original"
+      ],
+      "flip": [
+        "original",
+        "original_flip"
+      ],
+      "center90": [
+        "original",
+        "center90"
+      ],
+      "center84": [
+        "original",
+        "center84"
+      ],
+      "center78": [
+        "original",
+        "center78"
+      ],
+      "center90_flip": [
+        "original",
+        "center90",
+        "original_flip",
+        "center90_flip"
+      ],
+      "center84_flip": [
+        "original",
+        "center84",
+        "original_flip",
+        "center84_flip"
+      ],
+      "center78_flip": [
+        "original",
+        "center78",
+        "original_flip",
+        "center78_flip"
+      ],
+      "zoom_out": [
+        "original",
+        "out84"
+      ],
+      "five_crop": [
+        "center84",
+        "top_left",
+        "top_right",
+        "bottom_left",
+        "bottom_right"
+      ],
+      "five_crop_flip": [
+        "center84",
+        "top_left",
+        "top_right",
+        "bottom_left",
+        "bottom_right",
+        "center84_flip",
+        "top_left_flip",
+        "top_right_flip",
+        "bottom_left_flip",
+        "bottom_right_flip"
+      ]
+    },
+    "crops": {
+      "center90": [
+        3,
+        3,
+        90
+      ],
+      "center84": [
+        6,
+        6,
+        84
+      ],
+      "center78": [
+        9,
+        9,
+        78
+      ],
+      "top_left": [
+        0,
+        0,
+        84
+      ],
+      "top_right": [
+        0,
+        12,
+        84
+      ],
+      "bottom_left": [
+        12,
+        0,
+        84
+      ],
+      "bottom_right": [
+        12,
+        12,
+        84
+      ]
+    },
+    "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+    "folds_sha256": "7ca078f5a0c8938979aa689628b3a39efa72735e32ed81eb4e62d1dab45876cb",
+    "source_sha256": "6abd21da9e0a3da1a29d51dd3af0b98eece80bb16ab3584ab8ae1a0162792dba"
+  },
+  "scores": {
+    "recipe": "flip",
+    "mode": "raw",
+    "views": [
+      "original",
+      "original_flip"
+    ],
+    "loo": 0.7773333333333333,
+    "five_fold": {
+      "accuracy": 0.7746666666666666,
+      "macro_accuracy": 0.738512694267843
+    },
+    "corruptions": {
+      "resize_1": {
+        "severity": 0.65,
+        "accuracy": 0.7706666666666667,
+        "macro_accuracy": 0.7338063854486913
+      },
+      "resize_2": {
+        "severity": 0.4,
+        "accuracy": 0.7653333333333333,
+        "macro_accuracy": 0.7299097649415978
+      },
+      "blur_1": {
+        "severity": 0.75,
+        "accuracy": 0.772,
+        "macro_accuracy": 0.7359376737006692
+      },
+      "blur_2": {
+        "severity": 1.5,
+        "accuracy": 0.768,
+        "macro_accuracy": 0.7318449608579564
+      },
+      "noise_1": {
+        "severity": 0.04,
+        "accuracy": 0.7773333333333333,
+        "macro_accuracy": 0.741962619997024
+      },
+      "noise_2": {
+        "severity": 0.08,
+        "accuracy": 0.7533333333333333,
+        "macro_accuracy": 0.7201207363093215
+      },
+      "jpeg_1": {
+        "severity": 55,
+        "accuracy": 0.78,
+        "macro_accuracy": 0.7417401791939542
+      },
+      "jpeg_2": {
+        "severity": 30,
+        "accuracy": 0.7666666666666667,
+        "macro_accuracy": 0.7326153095252758
+      }
+    },
+    "corruption_mean": 0.7691666666666667
+  },
+  "ms_per_image": {
+    "1": 354.69186305999756,
+    "32": 354.3920250085648,
+    "256": 359.08678274608974
+  }
+}

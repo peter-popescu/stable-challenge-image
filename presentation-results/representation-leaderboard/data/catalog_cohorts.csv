@@ -1,0 +1,53 @@
+panel,run_id,checkpoint_epoch,readout,architecture
+trained_native,baseline-200-seed43,200,max2,resnet9
+trained_native,baseline-200-seed44,200,max2,resnet9
+trained_native,continued-lr-0.001_lambda-0.005,200,max2,resnet9
+trained_native,crop-200-seed42,200,max2,resnet9
+trained_native,jitter-200-seed42,200,max2,resnet9
+trained_native,lejepa-only,400,gap,ViT-Tiny (Patrick control)
+trained_native,lejepa-only-e1600,1600,gap,ViT-Tiny (Patrick control)
+trained_native,original-200-seed42,200,max2,resnet9
+trained_native,resnet18-degradation-400,400,gap,resnet18
+trained_native,resnet18-tuned-1600,1600,gap,resnet18
+trained_native,resnet18-tuned-200-seed42,200,gap,resnet18
+trained_native,resnet18-tuned-400-seed42,400,gap,resnet18
+trained_native,resnet9-full-resolution-200,200,max2,resnet9
+trained_native,resnet9-localereg-200,200,max2,resnet9
+trained_native,resnet9-more-views-200-seed42,200,max2,resnet9
+trained_native,resnet9-no-photometric-200,200,max2,resnet9
+trained_native,resnet9-original-400-seed42,400,max2,resnet9
+trained_native,resnet9-reconstruction-200,200,max2,resnet9
+trained_native,resnet9-sigreg-matched-200,200,max2,resnet9
+trained_native,statpool-200-seed42,200,avgmaxstd,resnet9
+trained_native,tuned-200-seed42,200,max2,resnet9
+trained_native,tuned-400-seed43,400,max2,resnet9
+trained_native,vit-moderate,400,gap,ViT-Tiny p8 (Patrick recipe)
+trained_native,vit-multicrop,400,gap,ViT-Tiny p8 (Patrick recipe)
+trained_native,vit-multicrop-1600,1600,gap,ViT-Tiny p8 (Patrick recipe)
+trained_native,vit-multicrop-moderate,400,gap,ViT-Tiny p8 (Patrick recipe)
+trained_native,vit-tiny-p8-localereg-200,200,cls,vit-tiny-p8
+trained_native,vit-tiny-p8-sigreg-200,200,cls,vit-tiny-p8
+trained_native,winner-200-seed43,200,max2,resnet9
+trained_native,winner-200-seed44,200,max2,resnet9
+resnet9_max2,baseline-200-seed43,200,max2,resnet9
+resnet9_max2,baseline-200-seed44,200,max2,resnet9
+resnet9_max2,continued-lr-0.001_lambda-0.005,200,max2,resnet9
+resnet9_max2,crop-200-seed42,200,max2,resnet9
+resnet9_max2,jitter-200-seed42,200,max2,resnet9
+resnet9_max2,original-200-seed42,200,max2,resnet9
+resnet9_max2,resnet9-full-resolution-200,200,max2,resnet9
+resnet9_max2,resnet9-localereg-200,200,max2,resnet9
+resnet9_max2,resnet9-more-views-200-seed42,200,max2,resnet9
+resnet9_max2,resnet9-no-photometric-200,200,max2,resnet9
+resnet9_max2,resnet9-original-400-seed42,400,max2,resnet9
+resnet9_max2,resnet9-reconstruction-200,200,max2,resnet9
+resnet9_max2,resnet9-sigreg-matched-200,200,max2,resnet9
+resnet9_max2,statpool-200-seed42,200,max2,resnet9
+resnet9_max2,tuned-200-seed42,200,max2,resnet9
+resnet9_max2,tuned-400-seed43,400,max2,resnet9
+resnet9_max2,winner-200-seed43,200,max2,resnet9
+resnet9_max2,winner-200-seed44,200,max2,resnet9
+resnet18_avgmaxstd,resnet18-degradation-400,400,avgmaxstd,resnet18
+resnet18_avgmaxstd,resnet18-tuned-1600,1600,avgmaxstd,resnet18
+resnet18_avgmaxstd,resnet18-tuned-200-seed42,200,avgmaxstd,resnet18
+resnet18_avgmaxstd,resnet18-tuned-400-seed42,400,avgmaxstd,resnet18

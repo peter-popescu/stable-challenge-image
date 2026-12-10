@@ -575,7 +575,9 @@ for label, IDs in tracks.items():
 write("data/training.csv", curve)
 
 progression = [("R9 original", BASE), ("R9 tuned", TUNE), ("R9 tuned 400", ("tuned-400-seed43",400,"max2")),
-               ("R18 GAP 200", ("resnet18-tuned-200-seed42",200,"gap")), ("R18 GAP 400", R18), ("R18 multiscale 400", SELECT),
+               ("R9 strong jitter", ("jitter-200-seed42",200,"max2")),
+               ("R18 GAP 200", ("resnet18-tuned-200-seed42",200,"gap")), ("R18 GAP 400", R18),
+               ("R18 final stats 400", ("resnet18-tuned-400-seed42",400,"avgmaxstd")), ("R18 multiscale 400", SELECT),
                ("R18 multiscale 800¹", ("resnet18-tuned-1600",800,"last_two_avgmax"))]
 write("data/progression.csv", [dict(label=label, run_id=k[0], checkpoint=k[1], readout=k[2],
                                     loo=rows[k]["loo"], fivefold=rows[k]["fivefold"],

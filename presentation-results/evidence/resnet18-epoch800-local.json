@@ -1,0 +1,63 @@
+{
+  "scope": "Retained local checkpoint and export. The upload readout is unresolved.",
+  "run": "resnet18-tuned-1600",
+  "seed": 42,
+  "planned_epochs": 1600,
+  "checkpoint_path": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/resnet18-tuned-1600/epoch800/encoder.ckpt",
+  "local_readouts": {
+    "epoch": 800,
+    "checkpoint_sha256": "fc1bfb18046fa4a877b107a6756b7a1dd92dfe46d9d4b7f9be899d25e221532e",
+    "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+    "folds_sha256": "7ca078f5a0c8938979aa689628b3a39efa72735e32ed81eb4e62d1dab45876cb",
+    "scores": {
+      "gap": {
+        "accuracy": 0.7653333333333333,
+        "macro_accuracy": 0.7341706865556784,
+        "official_local_loo_accuracy": 0.756
+      },
+      "avgmax": {
+        "accuracy": 0.7626666666666667,
+        "macro_accuracy": 0.7349388438332451,
+        "official_local_loo_accuracy": 0.768
+      },
+      "avgmaxstd": {
+        "accuracy": 0.7626666666666667,
+        "macro_accuracy": 0.7340553570052307,
+        "official_local_loo_accuracy": 0.768
+      },
+      "all_means": {
+        "accuracy": 0.7626666666666667,
+        "macro_accuracy": 0.7324433834361436,
+        "official_local_loo_accuracy": 0.7613333333333333
+      },
+      "last_two_avgmax": {
+        "accuracy": 0.7693333333333333,
+        "macro_accuracy": 0.7396277158088685,
+        "official_local_loo_accuracy": 0.7706666666666667
+      },
+      "all_means_final_max": {
+        "accuracy": 0.7653333333333333,
+        "macro_accuracy": 0.7347886628640987,
+        "official_local_loo_accuracy": 0.768
+      }
+    },
+    "best": "last_two_avgmax",
+    "promising_threshold": 0.7626666666666667
+  },
+  "readout_record": {
+    "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/vit-transfer/resnet18-milestones/epoch800/readouts.json",
+    "sha256": "18a4c6cfe29943eefd9ed7b15dd15c5da41370a7a16a34c7b86eb559ba64e638"
+  },
+  "onnx": {
+    "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/vit-transfer/resnet18-milestones/epoch800/last_two_avgmax.onnx",
+    "sha256": "bec385055c316f34ca3348fa3fbd707db5d232fe215b0d0c68b01b52906cfe9e",
+    "byte_size": 17466171,
+    "readout": "last_two_avgmax",
+    "official_checks": true,
+    "sidecar": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/vit-transfer/resnet18-milestones/epoch800/last_two_avgmax.json",
+      "sha256": "8073f6ab0e9890372000ce7461e62806a89782135e00fd7ff6abcc0e5e216a80"
+    }
+  },
+  "leaderboard_record": "leaderboard-history.json"
+}

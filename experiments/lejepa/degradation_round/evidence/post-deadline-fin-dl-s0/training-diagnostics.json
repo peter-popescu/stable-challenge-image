@@ -1,0 +1,86 @@
+{
+  "hyb-w03-e1600": {
+    "1": {
+      "ssl": 0.04242727532982826,
+      "matching": 0.8761759996414185,
+      "cosine_similarity": 0.12382400035858154,
+      "weighted_matching": 0.12386455632983824,
+      "weighted_matching_over_ssl": 2.9194558304043614,
+      "total": 0.16629184782505035
+    },
+    "25": {
+      "ssl": 0.04321661964058876,
+      "matching": 0.10114749521017075,
+      "cosine_similarity": 0.8988525047898293,
+      "weighted_matching": 0.014299170056255429,
+      "weighted_matching_over_ssl": 0.33087201579333486,
+      "total": 0.05751580372452736
+    },
+    "50": {
+      "ssl": 0.042904965579509735,
+      "matching": 0.08707014471292496,
+      "cosine_similarity": 0.912929855287075,
+      "weighted_matching": 0.012309062162002912,
+      "weighted_matching_over_ssl": 0.2868913188892381,
+      "total": 0.05521401762962341
+    },
+    "75": {
+      "ssl": 0.04194233566522598,
+      "matching": 0.08195957541465759,
+      "cosine_similarity": 0.9180404245853424,
+      "weighted_matching": 0.011586583574388269,
+      "weighted_matching_over_ssl": 0.27625031821951207,
+      "total": 0.05352891981601715
+    },
+    "100": {
+      "ssl": 0.04210790991783142,
+      "matching": 0.08115505427122116,
+      "cosine_similarity": 0.9188449457287788,
+      "weighted_matching": 0.011472848828708736,
+      "weighted_matching_over_ssl": 0.2724630325061642,
+      "total": 0.05358075723052025
+    }
+  },
+  "fin-dl-s0": {
+    "1": {
+      "ssl": 0.04242545738816261,
+      "matching": 0.8627635836601257,
+      "cosine_similarity": 0.13723641633987427,
+      "weighted_matching": 0.12196844989059091,
+      "weighted_matching_over_ssl": 2.8748882722622593,
+      "total": 0.16439391672611237
+    },
+    "25": {
+      "ssl": 0.043138518929481506,
+      "matching": 0.057321563363075256,
+      "cosine_similarity": 0.9426784366369247,
+      "weighted_matching": 0.008103520316700983,
+      "weighted_matching_over_ssl": 0.18784883018232032,
+      "total": 0.05124204605817795
+    },
+    "50": {
+      "ssl": 0.04285047948360443,
+      "matching": 0.04986213147640228,
+      "cosine_similarity": 0.9501378685235977,
+      "weighted_matching": 0.007048984217226067,
+      "weighted_matching_over_ssl": 0.16450187494222018,
+      "total": 0.04989946633577347
+    },
+    "75": {
+      "ssl": 0.04178860783576965,
+      "matching": 0.04719178378582001,
+      "cosine_similarity": 0.95280821621418,
+      "weighted_matching": 0.006671478519654177,
+      "weighted_matching_over_ssl": 0.1596482597810692,
+      "total": 0.048460084944963455
+    },
+    "100": {
+      "ssl": 0.04197922348976135,
+      "matching": 0.04677692800760269,
+      "cosine_similarity": 0.9532230719923973,
+      "weighted_matching": 0.006612830568864852,
+      "weighted_matching_over_ssl": 0.15752627178722609,
+      "total": 0.04859204962849617
+    }
+  }
+}

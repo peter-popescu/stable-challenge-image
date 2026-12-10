@@ -1,0 +1,50 @@
+{
+  "run": "hyb-w03-e1600",
+  "objective": "hybrid",
+  "objective_detail": "MAE + 0.3 x LeJEPA (recon_weight=1, sigreg_weight=0.3, sigreg_lambda=0.02)",
+  "epochs": 1600,
+  "seed": 0,
+  "augmentation": {
+    "crop_min": 0.2,
+    "hflip": true,
+    "color_jitter_p": 0.8,
+    "grayscale_p": 0.2
+  },
+  "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+  "reported_score": {
+    "score": 0.7926,
+    "in_domain": 0.8023,
+    "few_shot": 0.7829
+  },
+  "reported_score_per_domain": {
+    "eurosat": {
+      "in_domain": 0.9218,
+      "few_shot": 0.9017
+    },
+    "galaxy10": {
+      "in_domain": 0.6976,
+      "few_shot": 0.6679
+    },
+    "imagenette": {
+      "in_domain": 0.7876,
+      "few_shot": 0.7789
+    }
+  },
+  "score_source": "runs/step7_scores.txt (challenge_score.py on model.onnx)",
+  "training_log_final_probe_loo_acc_all_750": 0.796,
+  "files": {
+    "encoder.pt": "9f7810853db05de32b2f8e8660c93a522e6f46c445f7f104ee52357622a42553",
+    "model.onnx": "0560428d6f88c9ded5a4e6cd25d2e868d15b9318cccda35eaf44ed827ea42077"
+  },
+  "encoder_pt_vs_onnx_max_abs_err": 2.2798776626586914e-06,
+  "final_training_log_row": {
+    "epoch": 1600,
+    "loss": 0.3170584080548122,
+    "recon": 0.3028357594177641,
+    "inv": 0.013778246810723996,
+    "sigreg": 1.681528535382501,
+    "lr": 1.0000001193520159e-05,
+    "sec": 5.3,
+    "probe": 0.796
+  }
+}

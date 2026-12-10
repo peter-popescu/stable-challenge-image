@@ -31,4 +31,4 @@ Tuning the learning rate and SIGReg weight added about three points across three
 
 Readout changes helped expose features already in the backbone. On the same 400-epoch ResNet-18 weights, multiscale pooling lifted LOO from 74.3 to 76.1. The long ResNet-18 was already near its native plateau by 400 epochs. The multicrop ViT improved through 600 to 800 epochs, then gave back some of that gain.
 
-Degradation training traded a small clean loss for a 24-point gain on fixed corruptions. And the three historical ResNet-9 leaderboard results stayed near 62 percent as development improved. That makes hidden transfer an open question for the ResNet-18 export.
+Degradation training traded a small clean loss for a 24-point gain on fixed corruptions. Across the reported ResNet-9 submissions, leaderboard scores stayed between 60.6 and 62.6 percent as development improved. The two reported ResNet-18 submissions reached 64.7 and 65.6 percent. We still need the submitted ONNX files to verify those exact export matches.

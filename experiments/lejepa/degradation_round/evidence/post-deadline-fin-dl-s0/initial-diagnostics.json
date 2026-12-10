@@ -1,0 +1,123 @@
+{
+  "fixed_coefficient": 0.14136949240852378,
+  "batches_new_teacher": [
+    {
+      "ssl": 0.044478096067905426,
+      "matching": 1.0271751880645752,
+      "ssl_grad_norm": 0.012074938043951988,
+      "matching_grad_norm": 0.059088923037052155
+    },
+    {
+      "ssl": 0.042195890098810196,
+      "matching": 1.0296701192855835,
+      "ssl_grad_norm": 0.007701675873249769,
+      "matching_grad_norm": 0.05923263356089592
+    },
+    {
+      "ssl": 0.04455335810780525,
+      "matching": 1.0308982133865356,
+      "ssl_grad_norm": 0.00971977598965168,
+      "matching_grad_norm": 0.05865824222564697
+    },
+    {
+      "ssl": 0.0475606694817543,
+      "matching": 1.0376856327056885,
+      "ssl_grad_norm": 0.011064203456044197,
+      "matching_grad_norm": 0.059723805636167526
+    },
+    {
+      "ssl": 0.038872476667165756,
+      "matching": 1.035262942314148,
+      "ssl_grad_norm": 0.006933188997209072,
+      "matching_grad_norm": 0.05925378203392029
+    },
+    {
+      "ssl": 0.04228875786066055,
+      "matching": 1.034769058227539,
+      "ssl_grad_norm": 0.009109453298151493,
+      "matching_grad_norm": 0.06241261959075928
+    },
+    {
+      "ssl": 0.041985251009464264,
+      "matching": 1.0342481136322021,
+      "ssl_grad_norm": 0.008971157483756542,
+      "matching_grad_norm": 0.05915718898177147
+    },
+    {
+      "ssl": 0.04494539648294449,
+      "matching": 1.0315401554107666,
+      "ssl_grad_norm": 0.010395894758403301,
+      "matching_grad_norm": 0.05969531089067459
+    }
+  ],
+  "batches_original_teacher": [
+    {
+      "ssl": 0.044478096067905426,
+      "matching": 1.0607450008392334,
+      "ssl_grad_norm": 0.012074938043951988,
+      "matching_grad_norm": 0.05012087523937225
+    },
+    {
+      "ssl": 0.042195890098810196,
+      "matching": 1.0541924238204956,
+      "ssl_grad_norm": 0.007701675873249769,
+      "matching_grad_norm": 0.05059712380170822
+    },
+    {
+      "ssl": 0.04455335810780525,
+      "matching": 1.052529215812683,
+      "ssl_grad_norm": 0.00971977598965168,
+      "matching_grad_norm": 0.04961887001991272
+    },
+    {
+      "ssl": 0.0475606694817543,
+      "matching": 1.0556968450546265,
+      "ssl_grad_norm": 0.011064203456044197,
+      "matching_grad_norm": 0.05039018765091896
+    },
+    {
+      "ssl": 0.038872476667165756,
+      "matching": 1.0503153800964355,
+      "ssl_grad_norm": 0.006933188997209072,
+      "matching_grad_norm": 0.050008103251457214
+    },
+    {
+      "ssl": 0.04228875786066055,
+      "matching": 1.040863275527954,
+      "ssl_grad_norm": 0.009109453298151493,
+      "matching_grad_norm": 0.052433621138334274
+    },
+    {
+      "ssl": 0.041985251009464264,
+      "matching": 1.051817774772644,
+      "ssl_grad_norm": 0.008971157483756542,
+      "matching_grad_norm": 0.049537964165210724
+    },
+    {
+      "ssl": 0.04494539648294449,
+      "matching": 1.0471837520599365,
+      "ssl_grad_norm": 0.010395894758403301,
+      "matching_grad_norm": 0.05053916946053505
+    }
+  ],
+  "new_teacher": {
+    "ssl": 0.04338342696428299,
+    "matching": 1.0328941345214844,
+    "ssl_grad_norm": 0.009414614643901587,
+    "matching_grad_norm": 0.059243207797408104,
+    "cosine_similarity": -0.032894134521484375,
+    "weighted_matching": 0.14601971950904372,
+    "weighted_matching_over_ssl": 3.3603987774550657,
+    "weighted_matching_grad_over_ssl": 0.8926840996184635
+  },
+  "original_teacher": {
+    "ssl": 0.04338342696428299,
+    "matching": 1.0521734952926636,
+    "ssl_grad_norm": 0.009414614643901587,
+    "matching_grad_norm": 0.05025553144514561,
+    "cosine_similarity": -0.052173495292663574,
+    "weighted_matching": 0.14874523295522613,
+    "weighted_matching_over_ssl": 3.4255201781296956,
+    "weighted_matching_grad_over_ssl": 0.7511564865028398
+  }
+}

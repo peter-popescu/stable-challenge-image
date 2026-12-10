@@ -85,15 +85,20 @@ progress("optimizer_steps", "Optimizer steps (thousands)", "training_steps", 100
 
 progression = read("data/progression.csv")
 history = read("leaderboard.csv")
-fig, ax = plt.subplots(figsize=(10.3, 4.9), layout="constrained")
+fig, ax = plt.subplots(figsize=(10.3, 5.6), layout="constrained")
 fig.get_layout_engine().set(rect=(0, .13, 1, .87))
+labels = [p["label"].removesuffix("¹") for p in progression]
 for i, p in enumerate(progression):
     x = 100*float(p["loo"])
     cv = 100*float(p["fivefold"])
     ax.scatter(x, i, s=50, color=BLUE, zorder=4, label="Development LOO" if i == 0 else None)
     ax.scatter(cv, i, s=52, marker="s", facecolor="white", edgecolor=GREEN, zorder=4,
                label="Development five-fold" if i == 0 else None)
-    matches = [h for h in history if h["score_pct"] and all(p[k] == h[k] for k in ("run_id","checkpoint","readout"))]
+    matches = [
+        h for h in history
+        if h["score_pct"] and all(p[k] == h[k] for k in ("run_id", "checkpoint"))
+        and (h["readout"] or h.get("local_candidate_readout")) == p["readout"]
+    ]
     for h in matches:
         candidates = [e.get("sha256") for e in json.loads(p["exports"] or "[]")]
         if p["local_onnx_sha256"]:
@@ -102,15 +107,19 @@ for i, p in enumerate(progression):
         score = float(h["score_pct"])
         if verified:
             ax.plot([score, x], [i,i], color="#adb8c1", lw=1)
-        ax.scatter(score, i, s=60, facecolor=ORANGE if verified else "white", edgecolor=ORANGE,
+        row = i
+        if not h["readout"]:
+            row = len(labels)
+            labels.append(f'R18 epoch {h["checkpoint"]} submission¹')
+        ax.scatter(score, row, s=60, facecolor=ORANGE if verified else "white", edgecolor=ORANGE,
                    marker="D", label="Reported leaderboard" if i == 0 else None)
-        ax.text(score-.28, i, f'{score:.2f}', ha="right", va="center", fontsize=9)
-ax.set(yticks=range(len(progression)), yticklabels=[p["label"] for p in progression], xlim=(58.5,80), xlabel="Accuracy (%)")
+        ax.text(score-.28, row, f'{score:.2f}', ha="right", va="center", fontsize=9)
+ax.set(yticks=range(len(labels)), yticklabels=labels, xlim=(58.5,80), xlabel="Accuracy (%)")
 ax.invert_yaxis()
 ax.grid(axis="x", alpha=.23)
-ax.legend(loc="upper center", bbox_to_anchor=(.5, -0.20), ncol=3, frameon=False, fontsize=10)
+ax.legend(loc="upper center", bbox_to_anchor=(.5, -0.18), ncol=3, frameon=False, fontsize=10)
 ax.set_title("Development gains and reported leaderboard history", loc="left", fontsize=17, weight="bold")
-footer(fig, "Hollow diamonds indicate unverified ONNX identity. ¹ Epoch 800 is a milestone of the 1600-epoch run.")
+footer(fig, "Hollow diamonds are public scores with unverified upload bytes.\n¹ Submitted epoch-800 pooling and development scores are unknown.")
 save(fig, "progression_leaderboard")
 
 data = read("data/downstream.csv")

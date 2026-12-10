@@ -1,0 +1,73 @@
+aggregate,run_id,label,family,score,weight
+aggregate,original-200-seed42,Original R9,Limited-label classification,0.0,0.16666666666666666
+aggregate,original-200-seed42,Original R9,Semantic organization,0.0,0.16666666666666666
+aggregate,original-200-seed42,Original R9,External classification,0.5,0.16666666666666666
+aggregate,original-200-seed42,Original R9,Dense segmentation,1.0,0.16666666666666666
+aggregate,original-200-seed42,Original R9,Correspondence,0.29116519521494816,0.16666666666666666
+aggregate,original-200-seed42,Original R9,Synthetic reasoning,0.0,0.16666666666666666
+aggregate,tuned-200-seed42,Tuned R9,Limited-label classification,0.4278882182228402,0.16666666666666666
+aggregate,tuned-200-seed42,Tuned R9,Semantic organization,0.29429357434231695,0.16666666666666666
+aggregate,tuned-200-seed42,Tuned R9,External classification,0.5708047945205481,0.16666666666666666
+aggregate,tuned-200-seed42,Tuned R9,Dense segmentation,0.7292587567815534,0.16666666666666666
+aggregate,tuned-200-seed42,Tuned R9,Correspondence,0.3037327244821488,0.16666666666666666
+aggregate,tuned-200-seed42,Tuned R9,Synthetic reasoning,0.4342105263157906,0.16666666666666666
+aggregate,tuned-400-seed43,R9/400,Limited-label classification,0.8394436556305463,0.16666666666666666
+aggregate,tuned-400-seed43,R9/400,Semantic organization,0.6381916870352318,0.16666666666666666
+aggregate,tuned-400-seed43,R9/400,External classification,0.5238085045662118,0.16666666666666666
+aggregate,tuned-400-seed43,R9/400,Dense segmentation,0.7028565702861764,0.16666666666666666
+aggregate,tuned-400-seed43,R9/400,Correspondence,0.4544366905715133,0.16666666666666666
+aggregate,tuned-400-seed43,R9/400,Synthetic reasoning,0.9473684210526314,0.16666666666666666
+aggregate,jitter-200-seed42,Jitter R9,Limited-label classification,0.5858818849396802,0.16666666666666666
+aggregate,jitter-200-seed42,Jitter R9,Semantic organization,0.5957351583168954,0.16666666666666666
+aggregate,jitter-200-seed42,Jitter R9,External classification,0.8712328767123292,0.16666666666666666
+aggregate,jitter-200-seed42,Jitter R9,Dense segmentation,0.5961327843143661,0.16666666666666666
+aggregate,jitter-200-seed42,Jitter R9,Correspondence,0.9113176711876397,0.16666666666666666
+aggregate,jitter-200-seed42,Jitter R9,Synthetic reasoning,1.0,0.16666666666666666
+aggregate,resnet18-tuned-400-seed42,R18/400,Limited-label classification,1.0,0.16666666666666666
+aggregate,resnet18-tuned-400-seed42,R18/400,Semantic organization,1.0,0.16666666666666666
+aggregate,resnet18-tuned-400-seed42,R18/400,External classification,0.4192708333333339,0.16666666666666666
+aggregate,resnet18-tuned-400-seed42,R18/400,Dense segmentation,0.0,0.16666666666666666
+aggregate,resnet18-tuned-400-seed42,R18/400,Correspondence,0.060930790726676606,0.16666666666666666
+aggregate,resnet18-tuned-400-seed42,R18/400,Synthetic reasoning,0.6140350877192986,0.16666666666666666
+aggregate,resnet18-tuned-1600,R18/800,Limited-label classification,,0.16666666666666666
+aggregate,resnet18-tuned-1600,R18/800,Semantic organization,,0.16666666666666666
+aggregate,resnet18-tuned-1600,R18/800,External classification,,0.16666666666666666
+aggregate,resnet18-tuned-1600,R18/800,Dense segmentation,,0.16666666666666666
+aggregate,resnet18-tuned-1600,R18/800,Correspondence,,0.16666666666666666
+aggregate,resnet18-tuned-1600,R18/800,Synthetic reasoning,,0.16666666666666666
+aggregate_both_layers,original-200-seed42,Original R9,Limited-label classification,0.0,0.16666666666666666
+aggregate_both_layers,original-200-seed42,Original R9,Semantic organization,0.0,0.16666666666666666
+aggregate_both_layers,original-200-seed42,Original R9,External classification,0.5,0.16666666666666666
+aggregate_both_layers,original-200-seed42,Original R9,Dense segmentation,1.0,0.16666666666666666
+aggregate_both_layers,original-200-seed42,Original R9,Correspondence,0.27866498193803896,0.16666666666666666
+aggregate_both_layers,original-200-seed42,Original R9,Synthetic reasoning,0.0,0.16666666666666666
+aggregate_both_layers,tuned-200-seed42,Tuned R9,Limited-label classification,0.4278882182228402,0.16666666666666666
+aggregate_both_layers,tuned-200-seed42,Tuned R9,Semantic organization,0.29429357434231695,0.16666666666666666
+aggregate_both_layers,tuned-200-seed42,Tuned R9,External classification,0.5708047945205481,0.16666666666666666
+aggregate_both_layers,tuned-200-seed42,Tuned R9,Dense segmentation,0.6372137788356814,0.16666666666666666
+aggregate_both_layers,tuned-200-seed42,Tuned R9,Correspondence,0.3675809087984125,0.16666666666666666
+aggregate_both_layers,tuned-200-seed42,Tuned R9,Synthetic reasoning,0.4342105263157906,0.16666666666666666
+aggregate_both_layers,tuned-400-seed43,R9/400,Limited-label classification,0.8394436556305463,0.16666666666666666
+aggregate_both_layers,tuned-400-seed43,R9/400,Semantic organization,0.6381916870352318,0.16666666666666666
+aggregate_both_layers,tuned-400-seed43,R9/400,External classification,0.5238085045662118,0.16666666666666666
+aggregate_both_layers,tuned-400-seed43,R9/400,Dense segmentation,0.6480245824063688,0.16666666666666666
+aggregate_both_layers,tuned-400-seed43,R9/400,Correspondence,0.49002618856556207,0.16666666666666666
+aggregate_both_layers,tuned-400-seed43,R9/400,Synthetic reasoning,0.9473684210526314,0.16666666666666666
+aggregate_both_layers,jitter-200-seed42,Jitter R9,Limited-label classification,0.5858818849396802,0.16666666666666666
+aggregate_both_layers,jitter-200-seed42,Jitter R9,Semantic organization,0.5957351583168954,0.16666666666666666
+aggregate_both_layers,jitter-200-seed42,Jitter R9,External classification,0.8712328767123292,0.16666666666666666
+aggregate_both_layers,jitter-200-seed42,Jitter R9,Dense segmentation,0.29806639215718306,0.16666666666666666
+aggregate_both_layers,jitter-200-seed42,Jitter R9,Correspondence,0.7889921689271532,0.16666666666666666
+aggregate_both_layers,jitter-200-seed42,Jitter R9,Synthetic reasoning,1.0,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-400-seed42,R18/400,Limited-label classification,1.0,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-400-seed42,R18/400,Semantic organization,1.0,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-400-seed42,R18/400,External classification,0.4192708333333339,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-400-seed42,R18/400,Dense segmentation,0.4991034581700769,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-400-seed42,R18/400,Correspondence,0.19713206203000497,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-400-seed42,R18/400,Synthetic reasoning,0.6140350877192986,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-1600,R18/800,Limited-label classification,,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-1600,R18/800,Semantic organization,,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-1600,R18/800,External classification,,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-1600,R18/800,Dense segmentation,,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-1600,R18/800,Correspondence,,0.16666666666666666
+aggregate_both_layers,resnet18-tuned-1600,R18/800,Synthetic reasoning,,0.16666666666666666

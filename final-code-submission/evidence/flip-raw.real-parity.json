@@ -1,0 +1,14 @@
+{
+  "rows": [
+    2,
+    25,
+    38,
+    45,
+    56,
+    60,
+    69,
+    89
+  ],
+  "sha256": "cd419ee72623706e1c93e06d72394cd89414c7ed4ca12f5be4b029ebd70ce9d1",
+  "maximum_absolute_difference": 8.58306884765625e-06
+}

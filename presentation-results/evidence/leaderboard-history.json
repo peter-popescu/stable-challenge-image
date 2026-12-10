@@ -1,0 +1,95 @@
+{
+  "schema_note": "Public leaderboard submission_id identifies an entry. It does not attest to ONNX bytes. Snapshot timestamps are publication times.",
+  "entries": [
+    {
+      "snapshot_commit": "d1e40143993e48704c8f6e8283e2eb082c594482",
+      "snapshot_updated_at": "2026-11-09T19:43:43.422Z",
+      "source": "https://raw.githubusercontent.com/galilai-group/stable-challenge-image/d1e40143993e48704c8f6e8283e2eb082c594482/docs/leaderboard.json",
+      "row": {
+        "submission_id": "869f65b3caa341222b2518b3666bccf764d8365e24646192e6d303e59d7c7405",
+        "participant_id": "b85015f252a3f917",
+        "score": 0.626,
+        "status": "succeeded",
+        "submitted_at": "2026-11-07T08:28:54.539Z",
+        "metrics": {
+          "score": 0.626
+        }
+      }
+    },
+    {
+      "snapshot_commit": "8e1472b4cd2110bd7501617cf89e98411f0fbd27",
+      "snapshot_updated_at": "2026-11-13T03:30:46.624Z",
+      "source": "https://raw.githubusercontent.com/galilai-group/stable-challenge-image/8e1472b4cd2110bd7501617cf89e98411f0fbd27/docs/leaderboard.json",
+      "row": {
+        "submission_id": "93ac0d2c9ef9425b4899b3c9af51d7d378322ee721ce756c61489cd6247fb296",
+        "participant_id": "b85015f252a3f917",
+        "score": 0.6137,
+        "status": "succeeded",
+        "submitted_at": "2026-11-11T16:09:47.605Z",
+        "metrics": {
+          "score": 0.6137
+        }
+      }
+    },
+    {
+      "snapshot_commit": "a33cffeebeabdcbac9a1ed23cf696e723eba6beb",
+      "snapshot_updated_at": "2026-11-14T03:13:59.004Z",
+      "source": "https://raw.githubusercontent.com/galilai-group/stable-challenge-image/a33cffeebeabdcbac9a1ed23cf696e723eba6beb/docs/leaderboard.json",
+      "row": {
+        "submission_id": "c5a48edfc111f2bfe73a593ece4b52c44c4325cb67ee3554b8f8a53b4bf20fc2",
+        "participant_id": "b85015f252a3f917",
+        "score": 0.6253,
+        "status": "succeeded",
+        "submitted_at": "2026-11-13T06:23:15.030Z",
+        "metrics": {
+          "score": 0.6253
+        }
+      }
+    },
+    {
+      "snapshot_commit": "fb2e23922ffa5928c35115d4cec7725b41c7f6af",
+      "snapshot_updated_at": "2026-11-18T03:53:03.422Z",
+      "source": "https://raw.githubusercontent.com/galilai-group/stable-challenge-image/fb2e23922ffa5928c35115d4cec7725b41c7f6af/docs/leaderboard.json",
+      "row": {
+        "submission_id": "e4aabae75e86e4075e6e1c249a703e1a8034031017a53dc3c2b75ac0cad2f5e9",
+        "participant_id": "b85015f252a3f917",
+        "score": 0.6063,
+        "status": "succeeded",
+        "submitted_at": "2026-11-17T04:38:10.067Z",
+        "metrics": {
+          "score": 0.6063
+        }
+      }
+    },
+    {
+      "snapshot_commit": "94c28c88092e98944cb36987c83b43da027ed475",
+      "snapshot_updated_at": "2026-11-20T03:25:00.418Z",
+      "source": "https://raw.githubusercontent.com/galilai-group/stable-challenge-image/94c28c88092e98944cb36987c83b43da027ed475/docs/leaderboard.json",
+      "row": {
+        "submission_id": "c5ace1b9b7ecc0a663bbee116c2faf4fa0b28dde95e734faac91ccfb62a661af",
+        "participant_id": "b85015f252a3f917",
+        "score": 0.6473,
+        "status": "succeeded",
+        "submitted_at": "2026-11-19T04:46:12.798Z",
+        "metrics": {
+          "score": 0.6473
+        }
+      }
+    },
+    {
+      "snapshot_commit": "708e38600cd1f418f85f30c0adadd85884f3b60e",
+      "snapshot_updated_at": "2026-11-22T03:23:46.525Z",
+      "source": "https://raw.githubusercontent.com/galilai-group/stable-challenge-image/708e38600cd1f418f85f30c0adadd85884f3b60e/docs/leaderboard.json",
+      "row": {
+        "submission_id": "d2366083ce329160baad2b11fd490d6e542ed0b7d72a7a8125adc6d2d342520f",
+        "participant_id": "b85015f252a3f917",
+        "score": 0.6563,
+        "status": "succeeded",
+        "submitted_at": "2026-11-21T18:29:45.792Z",
+        "metrics": {
+          "score": 0.6563
+        }
+      }
+    }
+  ]
+}

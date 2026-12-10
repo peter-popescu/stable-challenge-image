@@ -1,0 +1,316 @@
+{
+  "initial": {
+    "single": {
+      "loo": 0.748,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.7493333333333333,
+        "macro_accuracy": 0.7121195089091403
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.7506666666666667,
+          "macro_accuracy": 0.7122103775648075
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7453333333333333,
+          "macro_accuracy": 0.7071172692626505
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.7493333333333333,
+          "macro_accuracy": 0.7106515525434394
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.7413333333333333,
+          "macro_accuracy": 0.7020934049321894
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.7426666666666667,
+          "macro_accuracy": 0.7066096953141957
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.732,
+          "macro_accuracy": 0.698320796154942
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.7493333333333333,
+          "macro_accuracy": 0.7109395363370697
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.7453333333333333,
+          "macro_accuracy": 0.7088834534847075
+        }
+      },
+      "corruption_mean": 0.7444999999999999
+    }
+  },
+  "control": {
+    "single": {
+      "loo": 0.7386666666666667,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.744,
+        "macro_accuracy": 0.7053810570476616
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.7466666666666667,
+          "macro_accuracy": 0.707917137280188
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7413333333333333,
+          "macro_accuracy": 0.7035897941834512
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.7426666666666667,
+          "macro_accuracy": 0.7026906859633626
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.748,
+          "macro_accuracy": 0.7102675447955129
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.7493333333333333,
+          "macro_accuracy": 0.712340449442626
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.7333333333333333,
+          "macro_accuracy": 0.6988406253143988
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.7453333333333333,
+          "macro_accuracy": 0.7073294251838551
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.7453333333333333,
+          "macro_accuracy": 0.7078553239160784
+        }
+      },
+      "corruption_mean": 0.744
+    }
+  },
+  "hyb-w03-e1600": {
+    "single": {
+      "loo": 0.7626666666666667,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.7653333333333333,
+        "macro_accuracy": 0.7298577955267374
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.7666666666666667,
+          "macro_accuracy": 0.7299939406894501
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7586666666666667,
+          "macro_accuracy": 0.7214399507576296
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7264423845805235
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7272702514594089
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7288554226468841
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.74,
+          "macro_accuracy": 0.7079825344108026
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7263083838535933
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.7573333333333333,
+          "macro_accuracy": 0.7199823870497105
+        }
+      },
+      "corruption_mean": 0.7598333333333334
+    },
+    "flip-raw": {
+      "loo": 0.7773333333333333,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.7746666666666666,
+        "macro_accuracy": 0.738512694267843
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.7706666666666667,
+          "macro_accuracy": 0.7338063854486913
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7653333333333333,
+          "macro_accuracy": 0.7299097649415978
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.772,
+          "macro_accuracy": 0.7359376737006692
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.768,
+          "macro_accuracy": 0.7318449608579564
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.7773333333333333,
+          "macro_accuracy": 0.741962619997024
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.7533333333333333,
+          "macro_accuracy": 0.7201207363093215
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.78,
+          "macro_accuracy": 0.7417401791939542
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.7666666666666667,
+          "macro_accuracy": 0.7326153095252758
+        }
+      },
+      "corruption_mean": 0.7691666666666667
+    }
+  },
+  "fin-dl-s0": {
+    "single": {
+      "loo": 0.752,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.76,
+        "macro_accuracy": 0.7219607152386834
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.7586666666666667,
+          "macro_accuracy": 0.721205626513205
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7453333333333333,
+          "macro_accuracy": 0.7079075677291108
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.7546666666666667,
+          "macro_accuracy": 0.7146460466455816
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.7546666666666667,
+          "macro_accuracy": 0.716752644981629
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.76,
+          "macro_accuracy": 0.725263661503769
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.7413333333333333,
+          "macro_accuracy": 0.7085686182485829
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.756,
+          "macro_accuracy": 0.720318746130189
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.752,
+          "macro_accuracy": 0.7160425114433373
+        }
+      },
+      "corruption_mean": 0.7528333333333334
+    },
+    "flip-raw": {
+      "loo": 0.7626666666666667,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.7586666666666667,
+        "macro_accuracy": 0.7227922439187879
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7280148310379266
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7493333333333333,
+          "macro_accuracy": 0.7127388563482753
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.756,
+          "macro_accuracy": 0.7193549933418241
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.752,
+          "macro_accuracy": 0.715529487547827
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7295371381862347
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.748,
+          "macro_accuracy": 0.7142942222575451
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.7626666666666667,
+          "macro_accuracy": 0.7242913134179738
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.7586666666666667,
+          "macro_accuracy": 0.7234994630032657
+        }
+      },
+      "corruption_mean": 0.7568333333333334
+    }
+  }
+}

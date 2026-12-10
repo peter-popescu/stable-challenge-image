@@ -1,0 +1,152 @@
+{
+  "single": {
+    "path": "experiment_outputs/post-deadline-fin-dl-s0/evaluation/fin-dl-s0/single.onnx",
+    "sha256": "199ed3a40dd8c34669fbcd08d4b62b3462050a6e398696c9040c972f69fa444a",
+    "bytes": 17469220,
+    "official_checks": true,
+    "parity_batches": [
+      1,
+      3,
+      4
+    ],
+    "plan": {
+      "checkpoint": "/cs/home/ppopescu/classes/csci2952x/stable-challenge-image/experiment_outputs/post-deadline-fin-dl-s0/training/checkpoints/epoch=99-step=5800.ckpt",
+      "checkpoint_sha256": "20a58bb90222f601e10a14aeba9f1f72e9f62c2bfb4afc8951269a7048be7faf",
+      "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+      "folds_sha256": "7ca078f5a0c8938979aa689628b3a39efa72735e32ed81eb4e62d1dab45876cb",
+      "readout": "last_two_avgmax",
+      "source_sha256": "d3926eb5af4a00d0318f999f7a3ea5ec20b8bc30ef7293375a0354b2950beed3",
+      "variants": [
+        "single",
+        "flip-raw"
+      ]
+    },
+    "scores": {
+      "loo": 0.752,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.76,
+        "macro_accuracy": 0.7219607152386834
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.7586666666666667,
+          "macro_accuracy": 0.721205626513205
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7453333333333333,
+          "macro_accuracy": 0.7079075677291108
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.7546666666666667,
+          "macro_accuracy": 0.7146460466455816
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.7546666666666667,
+          "macro_accuracy": 0.716752644981629
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.76,
+          "macro_accuracy": 0.725263661503769
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.7413333333333333,
+          "macro_accuracy": 0.7085686182485829
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.756,
+          "macro_accuracy": 0.720318746130189
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.752,
+          "macro_accuracy": 0.7160425114433373
+        }
+      },
+      "corruption_mean": 0.7528333333333334
+    },
+    "real_images_max_abs_error": 6.67572021484375e-06
+  },
+  "flip-raw": {
+    "path": "experiment_outputs/post-deadline-fin-dl-s0/evaluation/fin-dl-s0/flip-raw.onnx",
+    "sha256": "b7f1f7cf5826a26cf9c8b5c95d5e9111ae615cedb72431495f2497b6b0d8c276",
+    "bytes": 17469799,
+    "official_checks": true,
+    "parity_batches": [
+      1,
+      3,
+      4
+    ],
+    "plan": {
+      "checkpoint": "/cs/home/ppopescu/classes/csci2952x/stable-challenge-image/experiment_outputs/post-deadline-fin-dl-s0/training/checkpoints/epoch=99-step=5800.ckpt",
+      "checkpoint_sha256": "20a58bb90222f601e10a14aeba9f1f72e9f62c2bfb4afc8951269a7048be7faf",
+      "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+      "folds_sha256": "7ca078f5a0c8938979aa689628b3a39efa72735e32ed81eb4e62d1dab45876cb",
+      "readout": "last_two_avgmax",
+      "source_sha256": "d3926eb5af4a00d0318f999f7a3ea5ec20b8bc30ef7293375a0354b2950beed3",
+      "variants": [
+        "single",
+        "flip-raw"
+      ]
+    },
+    "scores": {
+      "loo": 0.7626666666666667,
+      "dimensions": 960,
+      "five_fold": {
+        "accuracy": 0.7586666666666667,
+        "macro_accuracy": 0.7227922439187879
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7280148310379266
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "accuracy": 0.7493333333333333,
+          "macro_accuracy": 0.7127388563482753
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "accuracy": 0.756,
+          "macro_accuracy": 0.7193549933418241
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "accuracy": 0.752,
+          "macro_accuracy": 0.715529487547827
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "accuracy": 0.764,
+          "macro_accuracy": 0.7295371381862347
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "accuracy": 0.748,
+          "macro_accuracy": 0.7142942222575451
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "accuracy": 0.7626666666666667,
+          "macro_accuracy": 0.7242913134179738
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "accuracy": 0.7586666666666667,
+          "macro_accuracy": 0.7234994630032657
+        }
+      },
+      "corruption_mean": 0.7568333333333334
+    },
+    "real_images_max_abs_error": 3.814697265625e-06
+  }
+}

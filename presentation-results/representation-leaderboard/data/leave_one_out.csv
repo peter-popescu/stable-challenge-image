@@ -1,0 +1,541 @@
+panel,metric,eligible,n,matched,missing,spearman,kendall_tau_b,pearson,status,omitted
+all,loo,5,5,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.9999999999999999,0.9999999999999999,0.993867480404977,descriptive,original-200-seed42
+all,fivefold,5,5,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.8999999999999998,0.7999999999999999,0.8931705341200888,descriptive,original-200-seed42
+all,macro,5,5,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.9999999999999999,0.9999999999999999,0.9301200151832386,descriptive,original-200-seed42
+all,disjoint_accuracy,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.8010213485407391,descriptive,original-200-seed42
+all,disjoint_macro,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.8847737322933983,descriptive,original-200-seed42
+all,fewshot5,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9085331966524152,descriptive,original-200-seed42
+all,knn5,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.6652137420707102,descriptive,original-200-seed42
+all,retrieval_map,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9216839361002929,descriptive,original-200-seed42
+all,ari,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.77289788437044,descriptive,original-200-seed42
+all,nmi,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7858107216445152,descriptive,original-200-seed42
+all,knn1,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.8849703233443466,descriptive,original-200-seed42
+all,knn10,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7969788941683174,descriptive,original-200-seed42
+all,retrieval_macro_map,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9418885375327761,descriptive,original-200-seed42
+all,fewshot1,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.946373182598141,descriptive,original-200-seed42
+all,fewshot10,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9455943788717036,descriptive,original-200-seed42
+all,fewshot15,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.893215577073455,descriptive,original-200-seed42
+all,fewshot1_macro,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9584146145273196,descriptive,original-200-seed42
+all,fewshot5_macro,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9385648107989039,descriptive,original-200-seed42
+all,fewshot10_macro,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.969106734462577,descriptive,original-200-seed42
+all,fewshot15_macro,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9290929492280389,descriptive,original-200-seed42
+all,dtd,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,0.008080978871448763,descriptive,original-200-seed42
+all,cifar100,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.9428672147094126,descriptive,original-200-seed42
+all,count,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,0.3153674948530937,descriptive,original-200-seed42
+all,distance,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.632455532033676,-0.5477225575051662,-0.7372846210953405,descriptive,original-200-seed42
+all,final_pet,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.83775698825491,descriptive,original-200-seed42
+all,mid_pet,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9189468040383593,descriptive,original-200-seed42
+all,mid_translation_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.8871726776981383,descriptive,original-200-seed42
+all,mid_rotation_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9646066131495764,descriptive,original-200-seed42
+all,mid_flip_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9380802439659833,descriptive,original-200-seed42
+all,mid_crop_resize_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.938138433084369,descriptive,original-200-seed42
+all,mid_photometric_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.9425550651653373,descriptive,original-200-seed42
+all,mid_translation_photo_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.9370969826311704,descriptive,original-200-seed42
+all,mid_geometric_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9501907607128874,descriptive,original-200-seed42
+all,final_translation_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7674392034685407,descriptive,original-200-seed42
+all,final_rotation_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.7567331046787243,descriptive,original-200-seed42
+all,final_flip_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9807547462248564,descriptive,original-200-seed42
+all,final_crop_resize_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.9248041527647148,descriptive,original-200-seed42
+all,final_photometric_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.6448232761730472,descriptive,original-200-seed42
+all,final_translation_photo_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.5347996291555075,descriptive,original-200-seed42
+all,final_geometric_pck,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,-0.7667728778640096,descriptive,original-200-seed42
+all,clean_to_corrupted,5,1,resnet18-tuned-400-seed42,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,original-200-seed42
+all,corrupted_to_corrupted,5,1,resnet18-tuned-400-seed42,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,original-200-seed42
+all,clean_to_corrupted_drop,5,1,resnet18-tuned-400-seed42,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,original-200-seed42
+all,singular_rank,5,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-400-seed42 | resnet18-tuned-1600,-0.5,-0.33333333333333337,-0.19795971675291119,descriptive,original-200-seed42
+all,covariance_rank,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,tuned-400-seed43 | resnet18-tuned-1600,-0.5,-0.33333333333333337,-0.5202193609778268,descriptive,original-200-seed42
+all,normalized_rank,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,tuned-400-seed43 | resnet18-tuned-1600,-0.5,-0.33333333333333337,-0.5202193609778276,descriptive,original-200-seed42
+all,excitation,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,tuned-400-seed43 | resnet18-tuned-1600,-0.5,-0.33333333333333337,0.03628522018013727,descriptive,original-200-seed42
+all,sadl_centered_fraction,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,tuned-400-seed43 | resnet18-tuned-1600,1.0,1.0,0.9856124070878983,descriptive,original-200-seed42
+all,centered_energy,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9724257907123357,descriptive,original-200-seed42
+all,between_energy,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9538695911913426,descriptive,original-200-seed42
+all,within_energy,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9942605470567314,descriptive,original-200-seed42
+all,between_to_within,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.4568210554641831,descriptive,original-200-seed42
+all,aggregate,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.42756008692268876,descriptive,original-200-seed42
+all,aggregate_both_layers,5,4,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,0.09360262937124386,descriptive,original-200-seed42
+resnet9_only,loo,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9787474369757396,descriptive,original-200-seed42
+resnet9_only,fivefold,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9487639149794198,descriptive,original-200-seed42
+resnet9_only,macro,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9831908208392665,descriptive,original-200-seed42
+resnet9_only,disjoint_accuracy,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.7695759452558879,descriptive,original-200-seed42
+resnet9_only,disjoint_macro,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.8290767000285719,descriptive,original-200-seed42
+resnet9_only,fewshot5,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.5980199467526421,descriptive,original-200-seed42
+resnet9_only,knn5,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.46092193731886194,descriptive,original-200-seed42
+resnet9_only,retrieval_map,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.4981164111437654,descriptive,original-200-seed42
+resnet9_only,ari,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.02928866761837895,descriptive,original-200-seed42
+resnet9_only,nmi,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.0643550911308014,descriptive,original-200-seed42
+resnet9_only,knn1,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.6591657511593154,descriptive,original-200-seed42
+resnet9_only,knn10,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,0.04463139515790304,descriptive,original-200-seed42
+resnet9_only,retrieval_macro_map,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.6405378720340463,descriptive,original-200-seed42
+resnet9_only,fewshot1,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.6761669006337079,descriptive,original-200-seed42
+resnet9_only,fewshot10,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.7380434280408296,descriptive,original-200-seed42
+resnet9_only,fewshot15,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.5837783632262403,descriptive,original-200-seed42
+resnet9_only,fewshot1_macro,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.772245882606094,descriptive,original-200-seed42
+resnet9_only,fewshot5_macro,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.7287908355822657,descriptive,original-200-seed42
+resnet9_only,fewshot10_macro,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.842687796015038,descriptive,original-200-seed42
+resnet9_only,fewshot15_macro,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.7142238343848542,descriptive,original-200-seed42
+resnet9_only,dtd,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.8274632117471209,descriptive,original-200-seed42
+resnet9_only,cifar100,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.9999282688253958,descriptive,original-200-seed42
+resnet9_only,count,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.005516001456825292,descriptive,original-200-seed42
+resnet9_only,distance,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.0,0.0,0.1265979415858795,descriptive,original-200-seed42
+resnet9_only,final_pet,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.6682540666348549,descriptive,original-200-seed42
+resnet9_only,mid_pet,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.837776949835456,descriptive,original-200-seed42
+resnet9_only,mid_translation_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.565952873408549,descriptive,original-200-seed42
+resnet9_only,mid_rotation_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9615015452660729,descriptive,original-200-seed42
+resnet9_only,mid_flip_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.862727794319888,descriptive,original-200-seed42
+resnet9_only,mid_crop_resize_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.6605692198880114,descriptive,original-200-seed42
+resnet9_only,mid_photometric_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.654478663551183,descriptive,original-200-seed42
+resnet9_only,mid_translation_photo_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.6449707575446773,descriptive,original-200-seed42
+resnet9_only,mid_geometric_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9839429571176697,descriptive,original-200-seed42
+resnet9_only,final_translation_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.504769390763061,descriptive,original-200-seed42
+resnet9_only,final_rotation_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.7663648241544664,descriptive,original-200-seed42
+resnet9_only,final_flip_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9776071921264444,descriptive,original-200-seed42
+resnet9_only,final_crop_resize_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.6824613690415393,descriptive,original-200-seed42
+resnet9_only,final_photometric_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.6987863519768809,descriptive,original-200-seed42
+resnet9_only,final_translation_photo_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.6923945395677672,descriptive,original-200-seed42
+resnet9_only,final_geometric_pck,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9938859141862761,descriptive,original-200-seed42
+resnet9_only,clean_to_corrupted,3,0,,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,original-200-seed42
+resnet9_only,corrupted_to_corrupted,3,0,,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,original-200-seed42
+resnet9_only,clean_to_corrupted_drop,3,0,,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,original-200-seed42
+resnet9_only,singular_rank,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.19795971675291119,descriptive,original-200-seed42
+resnet9_only,covariance_rank,3,2,tuned-200-seed42 | jitter-200-seed42,tuned-400-seed43,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),original-200-seed42
+resnet9_only,normalized_rank,3,2,tuned-200-seed42 | jitter-200-seed42,tuned-400-seed43,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),original-200-seed42
+resnet9_only,excitation,3,2,tuned-200-seed42 | jitter-200-seed42,tuned-400-seed43,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),original-200-seed42
+resnet9_only,sadl_centered_fraction,3,2,tuned-200-seed42 | jitter-200-seed42,tuned-400-seed43,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),original-200-seed42
+resnet9_only,centered_energy,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.859573694532001,descriptive,original-200-seed42
+resnet9_only,between_energy,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.7309315394954907,descriptive,original-200-seed42
+resnet9_only,within_energy,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9749923475039692,descriptive,original-200-seed42
+resnet9_only,between_to_within,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.5536159083906964,descriptive,original-200-seed42
+resnet9_only,aggregate,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.11782004834731902,descriptive,original-200-seed42
+resnet9_only,aggregate_both_layers,3,3,tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,0.09355846909187054,descriptive,original-200-seed42
+all,loo,5,5,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.7,0.6,0.7075171004702683,descriptive,tuned-200-seed42
+all,fivefold,5,5,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.49999999999999994,0.39999999999999997,0.6145839711428147,descriptive,tuned-200-seed42
+all,macro,5,5,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.7,0.6,0.6937323700480971,descriptive,tuned-200-seed42
+all,disjoint_accuracy,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.31985509653576744,descriptive,tuned-200-seed42
+all,disjoint_macro,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.42496045280429523,descriptive,tuned-200-seed42
+all,fewshot5,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.46254207112767676,descriptive,tuned-200-seed42
+all,knn5,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.24005803290479577,descriptive,tuned-200-seed42
+all,retrieval_map,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.550789867355731,descriptive,tuned-200-seed42
+all,ari,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.4311266536894144,descriptive,tuned-200-seed42
+all,nmi,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.419721855962104,descriptive,tuned-200-seed42
+all,knn1,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.40643940880052354,descriptive,tuned-200-seed42
+all,knn10,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.42820306904169897,descriptive,tuned-200-seed42
+all,retrieval_macro_map,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.5821004227684161,descriptive,tuned-200-seed42
+all,fewshot1,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6226509333302956,descriptive,tuned-200-seed42
+all,fewshot10,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.4809943330844574,descriptive,tuned-200-seed42
+all,fewshot15,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.4167589112533707,descriptive,tuned-200-seed42
+all,fewshot1_macro,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6460415801965884,descriptive,tuned-200-seed42
+all,fewshot5_macro,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.5064487492230332,descriptive,tuned-200-seed42
+all,fewshot10_macro,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.5666912452952396,descriptive,tuned-200-seed42
+all,fewshot15_macro,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.47407614157122024,descriptive,tuned-200-seed42
+all,dtd,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.11575947113897939,descriptive,tuned-200-seed42
+all,cifar100,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.7307048896349909,descriptive,tuned-200-seed42
+all,count,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.017339118857848862,descriptive,tuned-200-seed42
+all,distance,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7378647873726218,-0.5477225575051662,-0.5938157947342351,descriptive,tuned-200-seed42
+all,final_pet,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,-0.6047933351599345,descriptive,tuned-200-seed42
+all,mid_pet,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.8534536543797829,descriptive,tuned-200-seed42
+all,mid_translation_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.316227766016838,0.18257418583505539,0.8186823524694925,descriptive,tuned-200-seed42
+all,mid_rotation_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9586777308852654,descriptive,tuned-200-seed42
+all,mid_flip_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9126156798157732,descriptive,tuned-200-seed42
+all,mid_crop_resize_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9180614058607484,descriptive,tuned-200-seed42
+all,mid_photometric_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.9337441935929514,descriptive,tuned-200-seed42
+all,mid_translation_photo_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.914373691594068,descriptive,tuned-200-seed42
+all,mid_geometric_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9306092754959676,descriptive,tuned-200-seed42
+all,final_translation_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.6427174892714178,descriptive,tuned-200-seed42
+all,final_rotation_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,-0.6225958430192753,descriptive,tuned-200-seed42
+all,final_flip_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9819829348606972,descriptive,tuned-200-seed42
+all,final_crop_resize_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.8981649513823309,descriptive,tuned-200-seed42
+all,final_photometric_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.8238176957191361,descriptive,tuned-200-seed42
+all,final_translation_photo_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.7404536730323382,descriptive,tuned-200-seed42
+all,final_geometric_pck,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.6993454132238729,descriptive,tuned-200-seed42
+all,clean_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,tuned-200-seed42
+all,corrupted_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,tuned-200-seed42
+all,clean_to_corrupted_drop,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,tuned-200-seed42
+all,singular_rank,5,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-400-seed42 | resnet18-tuned-1600,0.5,0.33333333333333337,-0.30476257489451086,descriptive,tuned-200-seed42
+all,covariance_rank,5,2,jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),tuned-200-seed42
+all,normalized_rank,5,2,jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),tuned-200-seed42
+all,excitation,5,2,jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),tuned-200-seed42
+all,sadl_centered_fraction,5,2,jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),tuned-200-seed42
+all,centered_energy,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.75232797465418,descriptive,tuned-200-seed42
+all,between_energy,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6190608413688166,descriptive,tuned-200-seed42
+all,within_energy,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.989949653123281,descriptive,tuned-200-seed42
+all,between_to_within,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.13710523018697274,descriptive,tuned-200-seed42
+all,aggregate,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.4835779970733197,descriptive,tuned-200-seed42
+all,aggregate_both_layers,5,4,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.14353822981263797,descriptive,tuned-200-seed42
+resnet9_only,loo,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.2938698612277348,descriptive,tuned-200-seed42
+resnet9_only,fivefold,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,0.007152125976405729,descriptive,tuned-200-seed42
+resnet9_only,macro,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,0.10382052270443087,descriptive,tuned-200-seed42
+resnet9_only,disjoint_accuracy,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.20068863200104126,descriptive,tuned-200-seed42
+resnet9_only,disjoint_macro,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.14058754729671252,descriptive,tuned-200-seed42
+resnet9_only,fewshot5,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.32335962123644435,descriptive,tuned-200-seed42
+resnet9_only,knn5,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.3385102474267332,descriptive,tuned-200-seed42
+resnet9_only,retrieval_map,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.3935076891112119,descriptive,tuned-200-seed42
+resnet9_only,ari,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.6048249849896388,descriptive,tuned-200-seed42
+resnet9_only,nmi,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.6069897043436961,descriptive,tuned-200-seed42
+resnet9_only,knn1,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.2821523333647812,descriptive,tuned-200-seed42
+resnet9_only,knn10,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.5640646090972472,descriptive,tuned-200-seed42
+resnet9_only,retrieval_macro_map,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.3334492639432882,descriptive,tuned-200-seed42
+resnet9_only,fewshot1,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.3109821486303573,descriptive,tuned-200-seed42
+resnet9_only,fewshot10,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.2855659243227283,descriptive,tuned-200-seed42
+resnet9_only,fewshot15,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.3383442076023425,descriptive,tuned-200-seed42
+resnet9_only,fewshot1_macro,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.2557214039481339,descriptive,tuned-200-seed42
+resnet9_only,fewshot5_macro,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.24858105829694005,descriptive,tuned-200-seed42
+resnet9_only,fewshot10_macro,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.1878771112643433,descriptive,tuned-200-seed42
+resnet9_only,fewshot15_macro,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.26392781314409175,descriptive,tuned-200-seed42
+resnet9_only,dtd,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.9292176937743915,descriptive,tuned-200-seed42
+resnet9_only,cifar100,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.28545918000928105,descriptive,tuned-200-seed42
+resnet9_only,count,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.6058607175029542,descriptive,tuned-200-seed42
+resnet9_only,distance,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.8660254037844387,-0.816496580927726,-0.5268732802618997,descriptive,tuned-200-seed42
+resnet9_only,final_pet,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.7261743245257399,descriptive,tuned-200-seed42
+resnet9_only,mid_pet,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9267672956657553,descriptive,tuned-200-seed42
+resnet9_only,mid_translation_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.8660254037844387,-0.816496580927726,-0.9995096052027213,descriptive,tuned-200-seed42
+resnet9_only,mid_rotation_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9316442313924467,descriptive,tuned-200-seed42
+resnet9_only,mid_flip_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9697741310560601,descriptive,tuned-200-seed42
+resnet9_only,mid_crop_resize_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9630408166351329,descriptive,tuned-200-seed42
+resnet9_only,mid_photometric_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.8234923970128032,descriptive,tuned-200-seed42
+resnet9_only,mid_translation_photo_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.8211061643059877,descriptive,tuned-200-seed42
+resnet9_only,mid_geometric_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9515628874014684,descriptive,tuned-200-seed42
+resnet9_only,final_translation_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.9874166849122585,descriptive,tuned-200-seed42
+resnet9_only,final_rotation_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,1.0,1.0,0.9925768734647644,descriptive,tuned-200-seed42
+resnet9_only,final_flip_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.9540207070131319,descriptive,tuned-200-seed42
+resnet9_only,final_crop_resize_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.9241550044748421,descriptive,tuned-200-seed42
+resnet9_only,final_photometric_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.989984161288038,descriptive,tuned-200-seed42
+resnet9_only,final_translation_photo_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.9904396890413659,descriptive,tuned-200-seed42
+resnet9_only,final_geometric_pck,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.8645053260693658,descriptive,tuned-200-seed42
+resnet9_only,clean_to_corrupted,3,0,,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,tuned-200-seed42
+resnet9_only,corrupted_to_corrupted,3,0,,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,tuned-200-seed42
+resnet9_only,clean_to_corrupted_drop,3,0,,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,tuned-200-seed42
+resnet9_only,singular_rank,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,-0.30476257489451086,descriptive,tuned-200-seed42
+resnet9_only,covariance_rank,3,1,jitter-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,tuned-200-seed42
+resnet9_only,normalized_rank,3,1,jitter-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,tuned-200-seed42
+resnet9_only,excitation,3,1,jitter-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,tuned-200-seed42
+resnet9_only,sadl_centered_fraction,3,1,jitter-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,tuned-200-seed42
+resnet9_only,centered_energy,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.007994989861122155,descriptive,tuned-200-seed42
+resnet9_only,between_energy,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.2673262320193246,descriptive,tuned-200-seed42
+resnet9_only,within_energy,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,0.5,0.33333333333333337,0.9912265177174912,descriptive,tuned-200-seed42
+resnet9_only,between_to_within,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.5888539422758392,descriptive,tuned-200-seed42
+resnet9_only,aggregate,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.6506468321927424,descriptive,tuned-200-seed42
+resnet9_only,aggregate_both_layers,3,3,original-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,-1.0,-1.0,-0.5434918444383089,descriptive,tuned-200-seed42
+all,loo,5,5,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.7,0.6,0.7049090452489332,descriptive,tuned-400-seed43
+all,fivefold,5,5,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.7,0.6,0.7166076674118611,descriptive,tuned-400-seed43
+all,macro,5,5,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.7,0.6,0.7731939899314206,descriptive,tuned-400-seed43
+all,disjoint_accuracy,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.37907019535360875,descriptive,tuned-400-seed43
+all,disjoint_macro,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.48459630504180196,descriptive,tuned-400-seed43
+all,fewshot5,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5070350249303696,descriptive,tuned-400-seed43
+all,knn5,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.342232868624448,descriptive,tuned-400-seed43
+all,retrieval_map,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5795293866829448,descriptive,tuned-400-seed43
+all,ari,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5027595556568765,descriptive,tuned-400-seed43
+all,nmi,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.47993778253567715,descriptive,tuned-400-seed43
+all,knn1,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.4587491707700749,descriptive,tuned-400-seed43
+all,knn10,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.4920675618414868,descriptive,tuned-400-seed43
+all,retrieval_macro_map,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.605958362242992,descriptive,tuned-400-seed43
+all,fewshot1,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.6445479116177307,descriptive,tuned-400-seed43
+all,fewshot10,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5077804858795867,descriptive,tuned-400-seed43
+all,fewshot15,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.46103799561176373,descriptive,tuned-400-seed43
+all,fewshot1_macro,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.6642090482075206,descriptive,tuned-400-seed43
+all,fewshot5_macro,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5459335728800123,descriptive,tuned-400-seed43
+all,fewshot10_macro,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5924108043737448,descriptive,tuned-400-seed43
+all,fewshot15_macro,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5144768285671223,descriptive,tuned-400-seed43
+all,dtd,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.047074589118762,descriptive,tuned-400-seed43
+all,cifar100,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.7265517688998114,descriptive,tuned-400-seed43
+all,count,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,0.13214647618189268,descriptive,tuned-400-seed43
+all,distance,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.7099688904339919,descriptive,tuned-400-seed43
+all,final_pet,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,-0.6378462468191457,descriptive,tuned-400-seed43
+all,mid_pet,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.8362646132252103,descriptive,tuned-400-seed43
+all,mid_translation_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.8789454652494063,descriptive,tuned-400-seed43
+all,mid_rotation_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9845826800513386,descriptive,tuned-400-seed43
+all,mid_flip_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9485556972756477,descriptive,tuned-400-seed43
+all,mid_crop_resize_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.946559294200188,descriptive,tuned-400-seed43
+all,mid_photometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.9705766504503736,descriptive,tuned-400-seed43
+all,mid_translation_photo_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.9460925543517587,descriptive,tuned-400-seed43
+all,mid_geometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9660656904393945,descriptive,tuned-400-seed43
+all,final_translation_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7344939622376929,descriptive,tuned-400-seed43
+all,final_rotation_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,-0.7199407231602084,descriptive,tuned-400-seed43
+all,final_flip_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9779225300556288,descriptive,tuned-400-seed43
+all,final_crop_resize_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.9406374778556335,descriptive,tuned-400-seed43
+all,final_photometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.6328679960241799,descriptive,tuned-400-seed43
+all,final_translation_photo_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.5240585910749083,descriptive,tuned-400-seed43
+all,final_geometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,-0.8240252348471131,descriptive,tuned-400-seed43
+all,clean_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,tuned-400-seed43
+all,corrupted_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,tuned-400-seed43
+all,clean_to_corrupted_drop,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,tuned-400-seed43
+all,singular_rank,5,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,resnet18-tuned-400-seed42 | resnet18-tuned-1600,0.5,0.33333333333333337,0.20606078927005134,descriptive,tuned-400-seed43
+all,covariance_rank,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | resnet18-tuned-1600,-0.5,-0.33333333333333337,-0.5202193609778268,descriptive,tuned-400-seed43
+all,normalized_rank,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | resnet18-tuned-1600,-0.5,-0.33333333333333337,-0.5202193609778276,descriptive,tuned-400-seed43
+all,excitation,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | resnet18-tuned-1600,-0.5,-0.33333333333333337,0.03628522018013727,descriptive,tuned-400-seed43
+all,sadl_centered_fraction,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | resnet18-tuned-1600,1.0,1.0,0.9856124070878983,descriptive,tuned-400-seed43
+all,centered_energy,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6964142620933813,descriptive,tuned-400-seed43
+all,between_energy,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.536969725375816,descriptive,tuned-400-seed43
+all,within_energy,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9852136368997388,descriptive,tuned-400-seed43
+all,between_to_within,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.002577016224993345,descriptive,tuned-400-seed43
+all,aggregate,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.40869086825759043,descriptive,tuned-400-seed43
+all,aggregate_both_layers,5,4,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.04574500468933296,descriptive,tuned-400-seed43
+resnet9_only,loo,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.9044856880080947,descriptive,tuned-400-seed43
+resnet9_only,fivefold,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.8962581595302724,descriptive,tuned-400-seed43
+resnet9_only,macro,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.8028293915632069,descriptive,tuned-400-seed43
+resnet9_only,disjoint_accuracy,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9874223752064348,descriptive,tuned-400-seed43
+resnet9_only,disjoint_macro,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.977040491730707,descriptive,tuned-400-seed43
+resnet9_only,fewshot5,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9977593764793631,descriptive,tuned-400-seed43
+resnet9_only,knn5,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9862998914871517,descriptive,tuned-400-seed43
+resnet9_only,retrieval_map,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9967361226256449,descriptive,tuned-400-seed43
+resnet9_only,ari,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9599573083619024,descriptive,tuned-400-seed43
+resnet9_only,nmi,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9842052693205297,descriptive,tuned-400-seed43
+resnet9_only,knn1,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9961924657825488,descriptive,tuned-400-seed43
+resnet9_only,knn10,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9800067789104276,descriptive,tuned-400-seed43
+resnet9_only,retrieval_macro_map,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9899943329109093,descriptive,tuned-400-seed43
+resnet9_only,fewshot1,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9884083376713424,descriptive,tuned-400-seed43
+resnet9_only,fewshot10,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9806678877908641,descriptive,tuned-400-seed43
+resnet9_only,fewshot15,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9971444692565501,descriptive,tuned-400-seed43
+resnet9_only,fewshot1_macro,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.977662917234293,descriptive,tuned-400-seed43
+resnet9_only,fewshot5_macro,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.989391540337106,descriptive,tuned-400-seed43
+resnet9_only,fewshot10_macro,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9652276595497413,descriptive,tuned-400-seed43
+resnet9_only,fewshot15_macro,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9898217644312729,descriptive,tuned-400-seed43
+resnet9_only,dtd,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9770459681158034,descriptive,tuned-400-seed43
+resnet9_only,cifar100,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,0.5,0.33333333333333337,0.8773713160911931,descriptive,tuned-400-seed43
+resnet9_only,count,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9172866097124281,descriptive,tuned-400-seed43
+resnet9_only,distance,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9997650919679122,descriptive,tuned-400-seed43
+resnet9_only,final_pet,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.9986680764785787,descriptive,tuned-400-seed43
+resnet9_only,mid_pet,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.9810982108630777,descriptive,tuned-400-seed43
+resnet9_only,mid_translation_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.552947317630279,descriptive,tuned-400-seed43
+resnet9_only,mid_rotation_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.9519934948463182,descriptive,tuned-400-seed43
+resnet9_only,mid_flip_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.95983021749744,descriptive,tuned-400-seed43
+resnet9_only,mid_crop_resize_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,0.5,0.33333333333333337,0.7422860669120144,descriptive,tuned-400-seed43
+resnet9_only,mid_photometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9872916398371732,descriptive,tuned-400-seed43
+resnet9_only,mid_translation_photo_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9866976813012158,descriptive,tuned-400-seed43
+resnet9_only,mid_geometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.9706586820194358,descriptive,tuned-400-seed43
+resnet9_only,final_translation_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.6306404337804111,descriptive,tuned-400-seed43
+resnet9_only,final_rotation_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.8477540918135095,descriptive,tuned-400-seed43
+resnet9_only,final_flip_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.891013304054727,descriptive,tuned-400-seed43
+resnet9_only,final_crop_resize_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9261891131596427,descriptive,tuned-400-seed43
+resnet9_only,final_photometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.8027510795501084,descriptive,tuned-400-seed43
+resnet9_only,final_translation_photo_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.795197179404356,descriptive,tuned-400-seed43
+resnet9_only,final_geometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.8252692518245653,descriptive,tuned-400-seed43
+resnet9_only,clean_to_corrupted,3,0,,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,,,insufficient pairs,tuned-400-seed43
+resnet9_only,corrupted_to_corrupted,3,0,,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,,,insufficient pairs,tuned-400-seed43
+resnet9_only,clean_to_corrupted_drop,3,0,,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,,,insufficient pairs,tuned-400-seed43
+resnet9_only,singular_rank,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,0.5,0.33333333333333337,0.20606078927005134,descriptive,tuned-400-seed43
+resnet9_only,covariance_rank,3,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),tuned-400-seed43
+resnet9_only,normalized_rank,3,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),tuned-400-seed43
+resnet9_only,excitation,3,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),tuned-400-seed43
+resnet9_only,sadl_centered_fraction,3,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),tuned-400-seed43
+resnet9_only,centered_energy,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.6296978978817913,descriptive,tuned-400-seed43
+resnet9_only,between_energy,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.7698593214826237,descriptive,tuned-400-seed43
+resnet9_only,within_energy,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,1.0,1.0,0.9485267209896927,descriptive,tuned-400-seed43
+resnet9_only,between_to_within,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-0.5,-0.33333333333333337,-0.8933803013893415,descriptive,tuned-400-seed43
+resnet9_only,aggregate,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.9510427749150765,descriptive,tuned-400-seed43
+resnet9_only,aggregate_both_layers,3,3,original-200-seed42 | tuned-200-seed42 | jitter-200-seed42,,-1.0,-1.0,-0.968083785260955,descriptive,tuned-400-seed43
+all,loo,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.7,0.6,0.7425101405418022,descriptive,jitter-200-seed42
+all,fivefold,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.49999999999999994,0.39999999999999997,0.6197400366988479,descriptive,jitter-200-seed42
+all,macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42 | resnet18-tuned-1600,,0.7,0.6,0.6626804202663972,descriptive,jitter-200-seed42
+all,disjoint_accuracy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.47573984229562444,descriptive,jitter-200-seed42
+all,disjoint_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.5417365392998926,descriptive,jitter-200-seed42
+all,fewshot5,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6637761891730898,descriptive,jitter-200-seed42
+all,knn5,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.5708681839214849,descriptive,jitter-200-seed42
+all,retrieval_map,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7395419525059334,descriptive,jitter-200-seed42
+all,ari,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.8018590704731261,descriptive,jitter-200-seed42
+all,nmi,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7686539069091238,descriptive,jitter-200-seed42
+all,knn1,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6015166079161862,descriptive,jitter-200-seed42
+all,knn10,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7703320867249649,descriptive,jitter-200-seed42
+all,retrieval_macro_map,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.739552589069226,descriptive,jitter-200-seed42
+all,fewshot1,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.766307620178132,descriptive,jitter-200-seed42
+all,fewshot10,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6305848764881161,descriptive,jitter-200-seed42
+all,fewshot15,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6277759030545573,descriptive,jitter-200-seed42
+all,fewshot1_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.7669584087902931,descriptive,jitter-200-seed42
+all,fewshot5_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6616904941068968,descriptive,jitter-200-seed42
+all,fewshot10_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6728454534811963,descriptive,jitter-200-seed42
+all,fewshot15_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6376259883585426,descriptive,jitter-200-seed42
+all,dtd,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.605713709130466,descriptive,jitter-200-seed42
+all,cifar100,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.7905769166637131,descriptive,jitter-200-seed42
+all,count,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6168238489593046,descriptive,jitter-200-seed42
+all,distance,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.6000000000000001,-0.3333333333333334,-0.35263035855620484,descriptive,jitter-200-seed42
+all,final_pet,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.8087937030676571,descriptive,jitter-200-seed42
+all,mid_pet,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.7297104708286849,descriptive,jitter-200-seed42
+all,mid_translation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.9486832980505139,0.912870929175277,0.9217861406561259,descriptive,jitter-200-seed42
+all,mid_rotation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9854321475582556,descriptive,jitter-200-seed42
+all,mid_flip_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9322617673899802,descriptive,jitter-200-seed42
+all,mid_crop_resize_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9883057866711455,descriptive,jitter-200-seed42
+all,mid_photometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.8609807863900776,descriptive,jitter-200-seed42
+all,mid_translation_photo_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.820231753087155,descriptive,jitter-200-seed42
+all,mid_geometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,1.0,1.0,0.9692583186291279,descriptive,jitter-200-seed42
+all,final_translation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9535038090384721,descriptive,jitter-200-seed42
+all,final_rotation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.9087283589539943,descriptive,jitter-200-seed42
+all,final_flip_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9600374038124533,descriptive,jitter-200-seed42
+all,final_crop_resize_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.9199060111931586,descriptive,jitter-200-seed42
+all,final_photometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.6000000000000001,-0.3333333333333334,-0.13103111137025641,descriptive,jitter-200-seed42
+all,final_translation_photo_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.0,0.0,0.5813506845990666,descriptive,jitter-200-seed42
+all,final_geometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.8788896244559713,descriptive,jitter-200-seed42
+all,clean_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,,,,insufficient pairs,jitter-200-seed42
+all,corrupted_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,,,,insufficient pairs,jitter-200-seed42
+all,clean_to_corrupted_drop,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,,,,insufficient pairs,jitter-200-seed42
+all,singular_rank,5,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,resnet18-tuned-400-seed42 | resnet18-tuned-1600,1.0,1.0,0.9459958501990976,descriptive,jitter-200-seed42
+all,covariance_rank,5,2,tuned-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),jitter-200-seed42
+all,normalized_rank,5,2,tuned-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),jitter-200-seed42
+all,excitation,5,2,tuned-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),jitter-200-seed42
+all,sadl_centered_fraction,5,2,tuned-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),jitter-200-seed42
+all,centered_energy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.6834599754007707,descriptive,jitter-200-seed42
+all,between_energy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.5598036897908972,descriptive,jitter-200-seed42
+all,within_energy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9748662666570336,descriptive,jitter-200-seed42
+all,between_to_within,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.16868374667421104,descriptive,jitter-200-seed42
+all,aggregate,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.0,0.0,0.11710768169160873,descriptive,jitter-200-seed42
+all,aggregate_both_layers,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | resnet18-tuned-400-seed42,resnet18-tuned-1600,0.0,0.0,0.3978488172108728,descriptive,jitter-200-seed42
+resnet9_only,loo,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.36465873344828503,descriptive,jitter-200-seed42
+resnet9_only,fivefold,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.06347267646001087,descriptive,jitter-200-seed42
+resnet9_only,macro,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.07290300878086231,descriptive,jitter-200-seed42
+resnet9_only,disjoint_accuracy,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.05005568271282951,descriptive,jitter-200-seed42
+resnet9_only,disjoint_macro,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.039393577161666804,descriptive,jitter-200-seed42
+resnet9_only,fewshot5,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.07839911807218208,descriptive,jitter-200-seed42
+resnet9_only,knn5,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,0.09252895343101292,descriptive,jitter-200-seed42
+resnet9_only,retrieval_map,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.14755129440388962,descriptive,jitter-200-seed42
+resnet9_only,ari,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,0.040863394274254145,descriptive,jitter-200-seed42
+resnet9_only,nmi,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.08000875659046008,descriptive,jitter-200-seed42
+resnet9_only,knn1,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.06196645579485738,descriptive,jitter-200-seed42
+resnet9_only,knn10,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.020307166676103383,descriptive,jitter-200-seed42
+resnet9_only,retrieval_macro_map,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.1472976665890161,descriptive,jitter-200-seed42
+resnet9_only,fewshot1,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.13683693974723637,descriptive,jitter-200-seed42
+resnet9_only,fewshot10,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.15063862484927118,descriptive,jitter-200-seed42
+resnet9_only,fewshot15,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.09730987311990008,descriptive,jitter-200-seed42
+resnet9_only,fewshot1_macro,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.13612306065079285,descriptive,jitter-200-seed42
+resnet9_only,fewshot5_macro,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.07944970498014181,descriptive,jitter-200-seed42
+resnet9_only,fewshot10_macro,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.11613238823332755,descriptive,jitter-200-seed42
+resnet9_only,fewshot15_macro,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.08976199242018545,descriptive,jitter-200-seed42
+resnet9_only,dtd,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-1.0,-1.0,-0.6047480937117728,descriptive,jitter-200-seed42
+resnet9_only,cifar100,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.5,0.33333333333333337,0.40958600157555236,descriptive,jitter-200-seed42
+resnet9_only,count,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,0.18169883564979772,descriptive,jitter-200-seed42
+resnet9_only,distance,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.17079865282023798,descriptive,jitter-200-seed42
+resnet9_only,final_pet,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.5,0.33333333333333337,0.47409108587730786,descriptive,jitter-200-seed42
+resnet9_only,mid_pet,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,1.0,1.0,0.6213960095818007,descriptive,jitter-200-seed42
+resnet9_only,mid_translation_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.8660254037844387,0.816496580927726,0.9987157360650697,descriptive,jitter-200-seed42
+resnet9_only,mid_rotation_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,1.0,1.0,0.9247023687967392,descriptive,jitter-200-seed42
+resnet9_only,mid_flip_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,1.0,1.0,0.728112094276292,descriptive,jitter-200-seed42
+resnet9_only,mid_crop_resize_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,1.0,1.0,0.9904311536089668,descriptive,jitter-200-seed42
+resnet9_only,mid_photometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.3876615780751294,descriptive,jitter-200-seed42
+resnet9_only,mid_translation_photo_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.3778919553452972,descriptive,jitter-200-seed42
+resnet9_only,mid_geometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,1.0,1.0,0.9356473509887567,descriptive,jitter-200-seed42
+resnet9_only,final_translation_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.5,0.33333333333333337,0.8963524342627975,descriptive,jitter-200-seed42
+resnet9_only,final_rotation_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.5,0.33333333333333337,0.2890649498771173,descriptive,jitter-200-seed42
+resnet9_only,final_flip_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.5,0.33333333333333337,0.7320140216886168,descriptive,jitter-200-seed42
+resnet9_only,final_crop_resize_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.2623271413019127,descriptive,jitter-200-seed42
+resnet9_only,final_photometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,0.3087063373187975,descriptive,jitter-200-seed42
+resnet9_only,final_translation_photo_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,0.3781491357097479,descriptive,jitter-200-seed42
+resnet9_only,final_geometric_pck,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.5,0.33333333333333337,0.5144851286642397,descriptive,jitter-200-seed42
+resnet9_only,clean_to_corrupted,3,0,,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,,,insufficient pairs,jitter-200-seed42
+resnet9_only,corrupted_to_corrupted,3,0,,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,,,insufficient pairs,jitter-200-seed42
+resnet9_only,clean_to_corrupted_drop,3,0,,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,,,insufficient pairs,jitter-200-seed42
+resnet9_only,singular_rank,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,1.0,1.0,0.9459958501990976,descriptive,jitter-200-seed42
+resnet9_only,covariance_rank,3,1,tuned-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,jitter-200-seed42
+resnet9_only,normalized_rank,3,1,tuned-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,jitter-200-seed42
+resnet9_only,excitation,3,1,tuned-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,jitter-200-seed42
+resnet9_only,sadl_centered_fraction,3,1,tuned-200-seed42,original-200-seed42 | tuned-400-seed43,,,,insufficient pairs,jitter-200-seed42
+resnet9_only,centered_energy,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,-0.4938673392909293,descriptive,jitter-200-seed42
+resnet9_only,between_energy,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-1.0,-1.0,-0.5684907277243546,descriptive,jitter-200-seed42
+resnet9_only,within_energy,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,0.5,0.33333333333333337,0.9520074958708286,descriptive,jitter-200-seed42
+resnet9_only,between_to_within,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-1.0,-1.0,-0.6688704165625536,descriptive,jitter-200-seed42
+resnet9_only,aggregate,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,0.04302318364072891,descriptive,jitter-200-seed42
+resnet9_only,aggregate_both_layers,3,3,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43,,-0.5,-0.33333333333333337,0.049396536629882526,descriptive,jitter-200-seed42
+all,loo,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,0.39999999999999997,0.39999999999999997,0.6186085536820999,descriptive,resnet18-tuned-400-seed42
+all,fivefold,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,0.39999999999999997,0.39999999999999997,0.5776807957812475,descriptive,resnet18-tuned-400-seed42
+all,macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,0.39999999999999997,0.39999999999999997,0.6447404939507045,descriptive,resnet18-tuned-400-seed42
+all,disjoint_accuracy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.17431725959385147,descriptive,resnet18-tuned-400-seed42
+all,disjoint_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.11985228951880997,descriptive,resnet18-tuned-400-seed42
+all,fewshot5,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.28697633567820013,descriptive,resnet18-tuned-400-seed42
+all,knn5,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.24283747729389984,descriptive,resnet18-tuned-400-seed42
+all,retrieval_map,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.3672423608067466,descriptive,resnet18-tuned-400-seed42
+all,ari,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.4781404444347806,descriptive,resnet18-tuned-400-seed42
+all,nmi,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.5207521382483793,descriptive,resnet18-tuned-400-seed42
+all,knn1,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.2470632353360158,descriptive,resnet18-tuned-400-seed42
+all,knn10,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.46647429791945505,descriptive,resnet18-tuned-400-seed42
+all,retrieval_macro_map,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.3166849929298361,descriptive,resnet18-tuned-400-seed42
+all,fewshot1,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.29456007399811435,descriptive,resnet18-tuned-400-seed42
+all,fewshot10,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.2771878938729129,descriptive,resnet18-tuned-400-seed42
+all,fewshot15,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.30550607763341975,descriptive,resnet18-tuned-400-seed42
+all,fewshot1_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.24751414668659988,descriptive,resnet18-tuned-400-seed42
+all,fewshot5_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.22412720144527715,descriptive,resnet18-tuned-400-seed42
+all,fewshot10_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.18374045880540418,descriptive,resnet18-tuned-400-seed42
+all,fewshot15_macro,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.24033180400327958,descriptive,resnet18-tuned-400-seed42
+all,dtd,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-1.0,-1.0,-0.8787742137018988,descriptive,resnet18-tuned-400-seed42
+all,cifar100,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.19999999999999998,0.0,0.34632315640150024,descriptive,resnet18-tuned-400-seed42
+all,count,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.42704222959610627,descriptive,resnet18-tuned-400-seed42
+all,distance,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.632455532033676,-0.5477225575051662,-0.4846503639147929,descriptive,resnet18-tuned-400-seed42
+all,final_pet,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.7223523928387772,descriptive,resnet18-tuned-400-seed42
+all,mid_pet,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,1.0,1.0,0.882270633690137,descriptive,resnet18-tuned-400-seed42
+all,mid_translation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.316227766016838,-0.18257418583505539,-0.5410128696217016,descriptive,resnet18-tuned-400-seed42
+all,mid_rotation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,1.0,1.0,0.9198283479124447,descriptive,resnet18-tuned-400-seed42
+all,mid_flip_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,1.0,1.0,0.90930993333237,descriptive,resnet18-tuned-400-seed42
+all,mid_crop_resize_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.7864784166854739,descriptive,resnet18-tuned-400-seed42
+all,mid_photometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.7707626304625754,descriptive,resnet18-tuned-400-seed42
+all,mid_translation_photo_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.76669330162242,descriptive,resnet18-tuned-400-seed42
+all,mid_geometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,1.0,1.0,0.9454872614873742,descriptive,resnet18-tuned-400-seed42
+all,final_translation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.5530116958836921,descriptive,resnet18-tuned-400-seed42
+all,final_rotation_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.8226503772369244,descriptive,resnet18-tuned-400-seed42
+all,final_flip_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9134506046829214,descriptive,resnet18-tuned-400-seed42
+all,final_crop_resize_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.7988876684570263,descriptive,resnet18-tuned-400-seed42
+all,final_photometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.7633212549929409,descriptive,resnet18-tuned-400-seed42
+all,final_translation_photo_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.7558829294928506,descriptive,resnet18-tuned-400-seed42
+all,final_geometric_pck,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.8353029723138433,descriptive,resnet18-tuned-400-seed42
+all,clean_to_corrupted,5,0,,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,resnet18-tuned-400-seed42
+all,corrupted_to_corrupted,5,0,,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,resnet18-tuned-400-seed42
+all,clean_to_corrupted_drop,5,0,,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-1600,,,,insufficient pairs,resnet18-tuned-400-seed42
+all,singular_rank,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.39999999999999997,0.3333333333333334,0.16525184440927676,descriptive,resnet18-tuned-400-seed42
+all,covariance_rank,5,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),resnet18-tuned-400-seed42
+all,normalized_rank,5,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),resnet18-tuned-400-seed42
+all,excitation,5,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,-0.9999999999999999,-1.0,-1.0,two pairs (rank coefficients degenerate),resnet18-tuned-400-seed42
+all,sadl_centered_fraction,5,2,tuned-200-seed42 | jitter-200-seed42,original-200-seed42 | tuned-400-seed43 | resnet18-tuned-1600,0.9999999999999999,1.0,1.0,two pairs (rank coefficients degenerate),resnet18-tuned-400-seed42
+all,centered_energy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.19999999999999998,0.0,-0.144085396239398,descriptive,resnet18-tuned-400-seed42
+all,between_energy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.39999999999999997,-0.3333333333333334,-0.36367522769603994,descriptive,resnet18-tuned-400-seed42
+all,within_energy,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,0.7999999999999999,0.6666666666666669,0.9624465389258601,descriptive,resnet18-tuned-400-seed42
+all,between_to_within,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.6333458665870402,descriptive,resnet18-tuned-400-seed42
+all,aggregate,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.5141242836594875,descriptive,resnet18-tuned-400-seed42
+all,aggregate_both_layers,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-1600,-0.7999999999999999,-0.6666666666666669,-0.42565332156870084,descriptive,resnet18-tuned-400-seed42
+all,loo,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.39999999999999997,0.39999999999999997,0.49148183392966616,descriptive,resnet18-tuned-1600
+all,fivefold,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.19999999999999998,0.19999999999999998,0.4261997835974987,descriptive,resnet18-tuned-1600
+all,macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.39999999999999997,0.39999999999999997,0.5225833450842906,descriptive,resnet18-tuned-1600
+all,disjoint_accuracy,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.35812107176890295,descriptive,resnet18-tuned-1600
+all,disjoint_macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.45739462608748516,descriptive,resnet18-tuned-1600
+all,fewshot5,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.5028641092424614,descriptive,resnet18-tuned-1600
+all,knn5,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.33146469074361373,descriptive,resnet18-tuned-1600
+all,retrieval_map,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.5810824721800631,descriptive,resnet18-tuned-1600
+all,ari,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.09999999999999999,0.0,0.5049840657884335,descriptive,resnet18-tuned-1600
+all,nmi,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.09999999999999999,0.0,0.482117854056133,descriptive,resnet18-tuned-1600
+all,knn1,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.4487928437272153,descriptive,resnet18-tuned-1600
+all,knn10,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.09999999999999999,0.0,0.49454462951815276,descriptive,resnet18-tuned-1600
+all,retrieval_macro_map,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.6069794935326535,descriptive,resnet18-tuned-1600
+all,fewshot1,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.6458133279936329,descriptive,resnet18-tuned-1600
+all,fewshot10,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.5033900323458989,descriptive,resnet18-tuned-1600
+all,fewshot15,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.456787739076853,descriptive,resnet18-tuned-1600
+all,fewshot1_macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.6651657895495059,descriptive,resnet18-tuned-1600
+all,fewshot5_macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.5385841322007695,descriptive,resnet18-tuned-1600
+all,fewshot10_macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.5856177462457944,descriptive,resnet18-tuned-1600
+all,fewshot15_macro,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.506725949875844,descriptive,resnet18-tuned-1600
+all,dtd,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.39999999999999997,-0.39999999999999997,-0.05695579865755285,descriptive,resnet18-tuned-1600
+all,cifar100,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.39999999999999997,-0.39999999999999997,-0.7223479535923816,descriptive,resnet18-tuned-1600
+all,count,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.3,-0.19999999999999998,0.1432564388208042,descriptive,resnet18-tuned-1600
+all,distance,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.7181848464596079,-0.5270462766947299,-0.5678363432005655,descriptive,resnet18-tuned-1600
+all,final_pet,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.09999999999999999,0.0,-0.6215617049857175,descriptive,resnet18-tuned-1600
+all,mid_pet,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.8999999999999998,0.7999999999999999,0.8313870294184016,descriptive,resnet18-tuned-1600
+all,mid_translation_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.35909242322980395,0.31622776601683794,0.8337610358811635,descriptive,resnet18-tuned-1600
+all,mid_rotation_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.9999999999999999,0.9999999999999999,0.9638320378555059,descriptive,resnet18-tuned-1600
+all,mid_flip_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.9999999999999999,0.9999999999999999,0.9125851344764526,descriptive,resnet18-tuned-1600
+all,mid_crop_resize_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.8999999999999998,0.7999999999999999,0.9273313896472006,descriptive,resnet18-tuned-1600
+all,mid_photometric_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.8999999999999998,-0.7999999999999999,-0.9177326508445041,descriptive,resnet18-tuned-1600
+all,mid_translation_photo_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.8999999999999998,-0.7999999999999999,-0.8950195480071452,descriptive,resnet18-tuned-1600
+all,mid_geometric_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.9999999999999999,0.9999999999999999,0.9388482342492595,descriptive,resnet18-tuned-1600
+all,final_translation_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.6970571952969549,descriptive,resnet18-tuned-1600
+all,final_rotation_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.09999999999999999,0.0,-0.6667253923735313,descriptive,resnet18-tuned-1600
+all,final_flip_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.8999999999999998,0.7999999999999999,0.9698048075389835,descriptive,resnet18-tuned-1600
+all,final_crop_resize_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.8999999999999998,-0.7999999999999999,-0.8964580493233151,descriptive,resnet18-tuned-1600
+all,final_photometric_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.7999999999999999,-0.6,-0.6343868180138664,descriptive,resnet18-tuned-1600
+all,final_translation_photo_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.49999999999999994,-0.39999999999999997,-0.5262324559475212,descriptive,resnet18-tuned-1600
+all,final_geometric_pck,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.09999999999999999,0.0,-0.7191286172559392,descriptive,resnet18-tuned-1600
+all,clean_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,resnet18-tuned-1600
+all,corrupted_to_corrupted,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,resnet18-tuned-1600
+all,clean_to_corrupted_drop,5,1,resnet18-tuned-400-seed42,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,,,,insufficient pairs,resnet18-tuned-1600
+all,singular_rank,5,4,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42,resnet18-tuned-400-seed42,0.39999999999999997,0.3333333333333334,0.16525184440927676,descriptive,resnet18-tuned-1600
+all,covariance_rank,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43,-0.5,-0.33333333333333337,-0.5202193609778268,descriptive,resnet18-tuned-1600
+all,normalized_rank,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43,-0.5,-0.33333333333333337,-0.5202193609778276,descriptive,resnet18-tuned-1600
+all,excitation,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43,-0.5,-0.33333333333333337,0.03628522018013727,descriptive,resnet18-tuned-1600
+all,sadl_centered_fraction,5,3,tuned-200-seed42 | jitter-200-seed42 | resnet18-tuned-400-seed42,original-200-seed42 | tuned-400-seed43,1.0,1.0,0.9856124070878983,descriptive,resnet18-tuned-1600
+all,centered_energy,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.39999999999999997,0.39999999999999997,0.6973943668862251,descriptive,resnet18-tuned-1600
+all,between_energy,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.3,0.19999999999999998,0.5387542118755316,descriptive,resnet18-tuned-1600
+all,within_energy,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.8999999999999998,0.7999999999999999,0.983901274495953,descriptive,resnet18-tuned-1600
+all,between_to_within,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,0.09999999999999999,0.0,0.008012898892955755,descriptive,resnet18-tuned-1600
+all,aggregate,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.49999999999999994,-0.39999999999999997,-0.3442870946537829,descriptive,resnet18-tuned-1600
+all,aggregate_both_layers,5,5,original-200-seed42 | tuned-200-seed42 | tuned-400-seed43 | jitter-200-seed42 | resnet18-tuned-400-seed42,,-0.49999999999999994,-0.39999999999999997,-0.016366168602084535,descriptive,resnet18-tuned-1600

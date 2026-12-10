@@ -1,0 +1,55 @@
+metric,label,scope,protocol
+loo,Local LOO,pooled readout,Fixed 750-image challenge split and official linear ridge protocol
+fivefold,Local five-fold,pooled readout,Fixed 750-image challenge split and official linear ridge protocol
+macro,Local macro accuracy,pooled readout,Fixed 750-image challenge split and official linear ridge protocol
+disjoint_accuracy,Class-disjoint accuracy,pooled readout,Mean of 24 independently probed 15-class sides over 12 fixed partitions
+disjoint_macro,Class-disjoint macro,pooled readout,Mean of 24 independently probed 15-class sides over 12 fixed partitions
+fewshot5,5-shot accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+knn5,5-NN accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+retrieval_map,Retrieval mAP,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+ari,Clustering ARI,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+nmi,Clustering NMI,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+knn1,1-NN accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+knn10,10-NN accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+retrieval_macro_map,Class-macro retrieval mAP,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+fewshot1,1-shot accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+fewshot10,10-shot accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+fewshot15,15-shot accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+fewshot1_macro,1-shot macro accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+fewshot5_macro,5-shot macro accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+fewshot10_macro,10-shot macro accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+fewshot15_macro,15-shot macro accuracy,pooled readout,"750 challenge images, fixed episodes, normalized cosine and KMeans"
+dtd,DTD accuracy,pooled readout,"Official DTD splits 1–3, mean test accuracy after train+val refit"
+cifar100,CIFAR-100 accuracy,pooled readout,"Official CIFAR-100 10k test, final refit on 50k train"
+count,CLEVR counting,pooled readout,"CLEVR-light, 1000 train / 500 val / 2000 test, 1500 refit"
+distance,CLEVR distance,pooled readout,"CLEVR-light, 1000 train / 500 val / 2000 test, 1500 refit"
+final_pet,Final Pet mIoU,encoder spatial map,"Oxford-IIIT Pet frozen linear trimap probe, official test"
+mid_pet,Mid Pet mIoU,encoder spatial map,"Oxford-IIIT Pet frozen linear trimap probe, official test"
+mid_translation_pck,Mid translation PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+mid_rotation_pck,Mid rotation PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+mid_flip_pck,Mid flip PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+mid_crop_resize_pck,Mid crop resize PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+mid_photometric_pck,Mid photometric PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+mid_translation_photo_pck,Mid translation photo PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+mid_geometric_pck,Mid geometric PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+final_translation_pck,Final translation PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+final_rotation_pck,Final rotation PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+final_flip_pck,Final flip PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+final_crop_resize_pck,Final crop resize PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+final_photometric_pck,Final photometric PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+final_translation_photo_pck,Final translation photo PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+final_geometric_pck,Final geometric PCK,encoder spatial map,CNN PCK@8px on 32 images at 192px with fixed transforms and RF filtering
+clean_to_corrupted,Clean → corrupted accuracy,pooled readout,"Fixed challenge folds, mean over 8 resize/blur/noise/JPEG conditions"
+corrupted_to_corrupted,Corrupted → corrupted accuracy,pooled readout,"Fixed challenge folds, mean over 8 resize/blur/noise/JPEG conditions"
+clean_to_corrupted_drop,Clean-to-corrupted accuracy drop,pooled readout,"Fixed challenge folds, mean over 8 resize/blur/noise/JPEG conditions"
+singular_rank,Pooled singular-value effective rank,pooled readout,Centered singular-value entropy effective rank on 750 challenge embeddings
+covariance_rank,SADL covariance effective rank,native encoder readout diagnostic,"Common input, encoder eval, three fixed 256-image batches, native readout"
+normalized_rank,SADL normalized covariance rank,native encoder readout diagnostic,"Common input, encoder eval, three fixed 256-image batches, native readout"
+excitation,SADL excitation,native encoder readout diagnostic,"Common input, encoder eval, three fixed 256-image batches, native readout"
+sadl_centered_fraction,SADL centered energy fraction,native encoder readout diagnostic,"Common input, encoder eval, three fixed 256-image batches, native readout"
+centered_energy,Centered energy,pooled readout,"750 challenge embeddings, no feature standardization, all classes"
+between_energy,Between-class energy,pooled readout,"750 challenge embeddings, no feature standardization, all classes"
+within_energy,Within-class energy,pooled readout,"750 challenge embeddings, no feature standardization, all classes"
+between_to_within,Between/within energy,pooled readout,"750 challenge embeddings, no feature standardization, all classes"
+aggregate,Balanced downstream score,mixed,"Six equally weighted families, min-max over complete matched cohort"
+aggregate_both_layers,"Balanced score, both layers",mixed,"Six equally weighted families, min-max over complete matched cohort"

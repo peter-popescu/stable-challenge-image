@@ -1,0 +1,10 @@
+{
+  "teacher": "encoder.pt",
+  "teacher_sha256": "9f7810853db05de32b2f8e8660c93a522e6f46c445f7f104ee52357622a42553",
+  "manifest_sha256": "cf26246f6c74e23d74b4415ad692d98dd5b838f0941e59bb06c57a6b6fca8327",
+  "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+  "readout": "normalized final patch mean",
+  "rows": 7500,
+  "order": "source row order",
+  "targets_sha256": "5f32ba0df15ff91fb0d501781043c3df3ecb17483a73b169ae5905e8c5a4a2e0"
+}

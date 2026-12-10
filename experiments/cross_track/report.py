@@ -393,6 +393,36 @@ def coverage(root, registry, rows, dest, previous=None):
 
 
 def paragraph(dest, table, registry):
+    def changes(task, mode):
+        return [table[track, task, mode]["delta"] for track in TRACKS]
+
+    required = [("local-loo", "native"), ("cifar100", "native"), ("cifar100", "common"),
+                ("dtd", "native"), ("dtd", "common"), ("pet-miou", "final"),
+                ("translation_photo-pck8", "final")]
+    if all((track, task, mode) in table for track in TRACKS for task, mode in required):
+        loo = changes("local-loo", "native")
+        native_cifar = changes("cifar100", "native")
+        gap_cifar = changes("cifar100", "common")
+        native_dtd = changes("dtd", "native")
+        gap_dtd = changes("dtd", "common")
+        pet = changes("pet-miou", "final")
+        geometry = changes("translation_photo-pck8", "final")
+        text = (
+            f"Across the four tracks, the final pipelines improved challenge-development LOO accuracy "
+            f"by {min(loo):.2f}–{max(loo):.2f} percentage points and native CIFAR-100 accuracy by "
+            f"{min(native_cifar):.2f}–{max(native_cifar):.2f} points. Under common single-view "
+            f"average pooling, all CIFAR-100 gains persisted ({min(gap_cifar):.2f}–{max(gap_cifar):.2f} "
+            f"points), while DTD changes ranged from {min(gap_dtd):+.2f} to {max(gap_dtd):+.2f} points "
+            f"despite gains in every native pipeline ({min(native_dtd):.2f}–{max(native_dtd):.2f} points). "
+            f"Final-map Pet mIoU changes ranged from {min(pet):+.2f} to {max(pet):+.2f} points. "
+            f"For MAE+SIGReg, final-map PCK@8 under combined translation and photometric change "
+            f"fell {abs(geometry[3]):.2f} points. Challenge improvements therefore coincided with "
+            f"broader access to some semantic information and reduced access to some spatial "
+            f"information. These are single-seed comparisons of complete pipelines on the sampled tasks."
+        )
+        (dest / "section5.md").write_text(text + "\n")
+        return
+
     statements = []
     for track in TRACKS:
         def score(task, setting):

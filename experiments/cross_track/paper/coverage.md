@@ -1,9 +1,9 @@
 | Model | dtd | clevr | cifar100 | challenge | spatial | pet |
 | --- | --- | --- | --- | --- | --- | --- |
-| swav-initial | measured; common pooling pending | measured; common pooling pending | measured; common pooling pending | measured; extended probes pending | Missing | Missing |
-| swav-final | measured; common pooling pending | measured; common pooling pending | measured; common pooling pending | recovered clean stage; extended probes pending | Missing | Missing |
-| dino-initial | Missing | Missing | Missing | Missing | Missing | Missing |
-| dino-final | Missing | Missing | Missing | Missing | Missing | Missing |
+| swav-initial | measured | measured | measured | measured | measured | measured |
+| swav-final | measured | measured | measured | measured | measured | measured |
+| dino-initial | measured | measured | measured | measured | measured | measured |
+| dino-final | measured | measured | measured | measured | measured | measured |
 | lejepa-initial | measured, reused | measured, reused | measured, reused | measured | reused | reused |
 | lejepa-final | measured | measured | measured | measured | measured | measured |
 | mae-initial | reused | reused | reused | measured | reused | reused |
@@ -18,4 +18,4 @@
 | random-resnet18 | reused | reused | reused | measured | reused | reused |
 | random-vit | measured | measured | measured | measured | reused | reused |
 | patrick-joint-1600 | reused archive | reused archive | reused archive | reused archive; extended probes pending | reused archive | reused archive |
-| random-dino32 | Missing | Missing | Missing | Missing | Missing | Missing |
+| random-dino32 | measured | measured | measured | measured | measured | measured |

@@ -3,19 +3,19 @@
 \begin{tabular}{llcccc}
 Task & Readout / layer & SwAV & DINO & LeJEPA & MAE+SIGReg \\
 \hline
-CIFAR-100 & native & \shortstack{40.62 $\to$ 49.46\\(+8.84)} & -- & \shortstack{41.65 $\to$ 46.01\\(+4.36)} & \shortstack{28.29 $\to$ 31.83\\(+3.54)} \\
-DTD & native & \shortstack{38.19 $\to$ 44.86\\(+6.67)} & -- & \shortstack{37.94 $\to$ 41.54\\(+3.60)} & \shortstack{31.81 $\to$ 39.57\\(+7.77)} \\
-CIFAR-100 & common & -- & -- & \shortstack{34.15 $\to$ 34.96\\(+0.81)} & \shortstack{28.29 $\to$ 31.83\\(+3.54)} \\
-DTD & common & -- & -- & \shortstack{37.82 $\to$ 34.49\\(-3.33)} & \shortstack{31.81 $\to$ 39.57\\(+7.77)} \\
-Pet mIoU & mid & -- & -- & \shortstack{51.75 $\to$ 50.59\\(-1.16)} & \shortstack{44.52 $\to$ 51.55\\(+7.03)} \\
-Pet mIoU & final & -- & -- & \shortstack{51.66 $\to$ 47.99\\(-3.68)} & \shortstack{46.88 $\to$ 54.06\\(+7.18)} \\
-CLEVR count & common & -- & -- & \shortstack{33.75 $\to$ 33.80\\(+0.05)} & \shortstack{32.90 $\to$ 36.05\\(+3.15)} \\
-CLEVR distance & common & -- & -- & \shortstack{51.55 $\to$ 48.50\\(-3.05)} & \shortstack{36.65 $\to$ 39.25\\(+2.60)} \\
-Rotation PCK@8 & final & -- & -- & \shortstack{86.94 $\to$ 78.12\\(-8.82)} & \shortstack{36.17 $\to$ 19.78\\(-16.39)} \\
-Photometric PCK@8 & final & -- & -- & \shortstack{76.90 $\to$ 78.82\\(+1.92)} & \shortstack{97.84 $\to$ 97.38\\(-0.46)} \\
-Translation + photo PCK@8 & final & -- & -- & \shortstack{79.29 $\to$ 82.15\\(+2.87)} & \shortstack{96.21 $\to$ 45.78\\(-50.43)} \\
-RGB accessibility & common & -- & -- & \shortstack{0.925 $\to$ 0.900\\(-0.025)} & \shortstack{0.938 $\to$ 0.866\\(-0.072)} \\
-Official LOO & native & \shortstack{64.67 $\to$ 80.40\\(+15.73)} & -- & \shortstack{68.40 $\to$ 77.73\\(+9.33)} & \shortstack{54.13 $\to$ 79.60\\(+25.47)} \\
-Fixed corruptions & native & -- & -- & \shortstack{50.57 $\to$ 76.92\\(+26.35)} & \shortstack{32.13 $\to$ 55.97\\(+23.83)} \\
+CIFAR-100 & native & \shortstack{40.62 $\to$ 49.46\\(+8.84)} & \shortstack{34.98 $\to$ 42.93\\(+7.95)} & \shortstack{41.65 $\to$ 46.01\\(+4.36)} & \shortstack{28.29 $\to$ 31.83\\(+3.54)} \\
+DTD & native & \shortstack{38.19 $\to$ 44.86\\(+6.67)} & \shortstack{41.74 $\to$ 45.41\\(+3.67)} & \shortstack{37.94 $\to$ 41.54\\(+3.60)} & \shortstack{31.81 $\to$ 39.57\\(+7.77)} \\
+CIFAR-100 & common & \shortstack{34.37 $\to$ 37.13\\(+2.76)} & \shortstack{34.98 $\to$ 38.99\\(+4.01)} & \shortstack{34.15 $\to$ 34.96\\(+0.81)} & \shortstack{28.29 $\to$ 31.83\\(+3.54)} \\
+DTD & common & \shortstack{41.35 $\to$ 41.37\\(+0.02)} & \shortstack{41.74 $\to$ 42.23\\(+0.50)} & \shortstack{37.82 $\to$ 34.49\\(-3.33)} & \shortstack{31.81 $\to$ 39.57\\(+7.77)} \\
+Pet mIoU & mid & \shortstack{45.64 $\to$ 46.74\\(+1.09)} & \shortstack{46.30 $\to$ 49.57\\(+3.27)} & \shortstack{51.75 $\to$ 50.59\\(-1.16)} & \shortstack{44.52 $\to$ 51.55\\(+7.03)} \\
+Pet mIoU & final & \shortstack{50.53 $\to$ 52.08\\(+1.55)} & \shortstack{51.66 $\to$ 50.69\\(-0.97)} & \shortstack{51.66 $\to$ 47.99\\(-3.68)} & \shortstack{46.88 $\to$ 54.06\\(+7.18)} \\
+CLEVR count & common & \shortstack{35.00 $\to$ 34.45\\(-0.55)} & \shortstack{36.15 $\to$ 35.55\\(-0.60)} & \shortstack{33.75 $\to$ 33.80\\(+0.05)} & \shortstack{32.90 $\to$ 36.05\\(+3.15)} \\
+CLEVR distance & common & \shortstack{48.30 $\to$ 48.20\\(-0.10)} & \shortstack{49.30 $\to$ 48.25\\(-1.05)} & \shortstack{51.55 $\to$ 48.50\\(-3.05)} & \shortstack{36.65 $\to$ 39.25\\(+2.60)} \\
+Rotation PCK@8 & final & \shortstack{84.93 $\to$ 87.97\\(+3.04)} & \shortstack{87.63 $\to$ 82.51\\(-5.12)} & \shortstack{86.94 $\to$ 78.12\\(-8.82)} & \shortstack{36.17 $\to$ 19.78\\(-16.39)} \\
+Photometric PCK@8 & final & \shortstack{98.16 $\to$ 98.22\\(+0.06)} & \shortstack{98.24 $\to$ 90.37\\(-7.88)} & \shortstack{76.90 $\to$ 78.82\\(+1.92)} & \shortstack{97.84 $\to$ 97.38\\(-0.46)} \\
+Translation + photo PCK@8 & final & \shortstack{98.27 $\to$ 98.47\\(+0.19)} & \shortstack{98.82 $\to$ 92.60\\(-6.22)} & \shortstack{79.29 $\to$ 82.15\\(+2.87)} & \shortstack{96.21 $\to$ 45.78\\(-50.43)} \\
+RGB accessibility & common & \shortstack{0.898 $\to$ 0.882\\(-0.016)} & \shortstack{0.877 $\to$ 0.886\\(+0.009)} & \shortstack{0.925 $\to$ 0.900\\(-0.025)} & \shortstack{0.938 $\to$ 0.866\\(-0.072)} \\
+Official LOO & native & \shortstack{64.67 $\to$ 80.40\\(+15.73)} & \shortstack{64.80 $\to$ 76.67\\(+11.87)} & \shortstack{68.40 $\to$ 77.73\\(+9.33)} & \shortstack{54.13 $\to$ 79.60\\(+25.47)} \\
+Fixed corruptions & native & \shortstack{47.03 $\to$ 77.02\\(+29.98)} & \shortstack{52.32 $\to$ 71.27\\(+18.95)} & \shortstack{50.57 $\to$ 76.92\\(+26.35)} & \shortstack{32.13 $\to$ 55.97\\(+23.83)} \\
 \end{tabular}%
 }

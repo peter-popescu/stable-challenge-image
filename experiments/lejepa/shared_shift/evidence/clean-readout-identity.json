@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": {
+    "gap": "2f6c8109898abb4c1d76f8a2133d32622e0a8c56ddd5ec3392305dfdd7657923",
+    "last_two_avgmax": "aa3b8212c837156968539453bd137775b8d743f676584b1f0b7049c7ddeb4187"
+  },
+  "global_steps": {
+    "gap": 23200,
+    "last_two_avgmax": 23200
+  },
+  "identical_backbone_state_entries": 120
+}

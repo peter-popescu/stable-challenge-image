@@ -1,0 +1,16 @@
+id	path	sha256
+lejepa-clean-gap	{repo}/experiment_outputs/next-round/training/resnet18-tuned-400/epoch400/model.onnx	9f63b1f924a2fcf856cec41307b52086bbc9d49226d44bcce7ef7a19526353c0
+lejepa-degraded-gap	{storage}/resnet18-degradation-400/evaluation/degradation/gap.onnx	c22d92395e8359e19a8a27396912fda249638e161b637255b4539e2354b56ff5
+lejepa-final-flip-raw	{repo}/experiment_outputs/dec04-tta/distill-high/flip-raw.onnx	cd419ee72623706e1c93e06d72394cd89414c7ed4ca12f5be4b029ebd70ce9d1
+mae-fin-dl-zoom-flip	{handoff}/fin-dl-s0/model_zoom-flip.onnx	8ffed909e43b32901031c6beb5d60f50535053adf42e452513e77bf44cdf480f
+lejepa-clean-multiscale	{repo}/experiment_outputs/next-round/final-frozen/exports/resnet18-tuned-400-seed42__last_two_avgmax.onnx	56ea4ea609a0121decb929e28ca95aea79450129962f2e168f5ba5537570653d
+lejepa-degraded-multiscale	{storage}/dec04/frozen-r18/last_two_avgmax.onnx	1908d2faf8731c028e8a7750e4f8cc0b32c33655a88b14c880617034001e279a
+lejepa-continuation-multiscale	{storage}/dec04/eval-distill-control/last_two_avgmax.onnx	853e349b5dd5c019ceacca9bd73b6395cbf3b6065e325ccb2c83dbfee56389d6
+lejepa-final-single	{storage}/dec04/eval-distill-high/last_two_avgmax.onnx	36224f66122c49ca3e610902db52b570cbb9f53640387f431e1db852d811ef43
+lejepa-post-flip-raw	{repo}/experiment_outputs/post-deadline-fin-dl-s0/evaluation/fin-dl-s0/flip-raw.onnx	b7f1f7cf5826a26cf9c8b5c95d5e9111ae615cedb72431495f2497b6b0d8c276
+lejepa-post-single	{repo}/experiment_outputs/post-deadline-fin-dl-s0/evaluation/fin-dl-s0/single.onnx	199ed3a40dd8c34669fbcd08d4b62b3462050a6e398696c9040c972f69fa444a
+mae-hyb1600-single	{handoff}/hyb-w03-e1600/model.onnx	0560428d6f88c9ded5a4e6cd25d2e868d15b9318cccda35eaf44ed827ea42077
+mae-fin-dl-single	{handoff}/fin-dl-s0/model.onnx	9a8adde4fe1a8cfd0d5499edcbd605e6b9f97cff563b94fe1f1ec675587b4c62
+mae-hyb1600-flip-raw	{output}/exports/mae-hyb1600-flip-raw.onnx	derived
+mae-fin-dl-flip-raw	{output}/exports/mae-fin-dl-flip-raw.onnx	derived
+mae-hyb1600-avgmaxstd	{output}/exports/mae-hyb1600-avgmaxstd.onnx	derived

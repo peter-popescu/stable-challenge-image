@@ -1,0 +1,2405 @@
+{
+  "evaluator_commit": "b029ef19c123f6ff3a8aca855fcba0335ff6744e",
+  "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+  "software": {
+    "python": "3.12.3",
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "datasets": "5.0.1",
+    "onnx": "1.23.1",
+    "onnxruntime": "1.30.0",
+    "torch": "2.14.1",
+    "torchvision": "0.29.1",
+    "stable-pretraining": "0.1.8",
+    "pyarrow": "25.0.1"
+  },
+  "slurm_job_id": "348268",
+  "missing": [],
+  "models": {
+    "lejepa-clean-gap": {
+      "path": "/home/ppopescu/classes/csci2952x/stable-challenge-image/experiment_outputs/next-round/training/resnet18-tuned-400/epoch400/model.onnx",
+      "sha256": "9f63b1f924a2fcf856cec41307b52086bbc9d49226d44bcce7ef7a19526353c0",
+      "result": {
+        "clean": {
+          "in_domain": 0.7525400891589662,
+          "few_shot": 0.7188649924498981,
+          "score": 0.7357025408044322,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8683127572016461,
+              "few_shot": 0.8374125874125875
+            },
+            "galaxy10": {
+              "in_domain": 0.6209677419354839,
+              "few_shot": 0.5669811320754717
+            },
+            "imagenette": {
+              "in_domain": 0.7683397683397684,
+              "few_shot": 0.7522012578616352
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.656439849988237,
+          "few_shot": 0.6070347891102608,
+          "score": 0.6317373195492488,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.6666666666666666,
+              "few_shot": 0.6003496503496504
+            },
+            "galaxy10": {
+              "in_domain": 0.5806451612903226,
+              "few_shot": 0.5292452830188679
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.691509433962264
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.5673224854825811,
+          "few_shot": 0.5170119188987115,
+          "score": 0.5421672021906463,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.5596707818930041,
+              "few_shot": 0.5321678321678323
+            },
+            "galaxy10": {
+              "in_domain": 0.532258064516129,
+              "few_shot": 0.4462264150943397
+            },
+            "imagenette": {
+              "in_domain": 0.61003861003861,
+              "few_shot": 0.5726415094339623
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7477051637744588,
+          "few_shot": 0.7072063156968816,
+          "score": 0.7274557397356702,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8724279835390947,
+              "few_shot": 0.8367132867132867
+            },
+            "galaxy10": {
+              "in_domain": 0.6370967741935484,
+              "few_shot": 0.5757861635220126
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.7091194968553458
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.631897962991153,
+          "few_shot": 0.5599324155927929,
+          "score": 0.595915189291973,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7901234567901234,
+              "few_shot": 0.7398601398601398
+            },
+            "galaxy10": {
+              "in_domain": 0.5766129032258065,
+              "few_shot": 0.4836477987421384
+            },
+            "imagenette": {
+              "in_domain": 0.528957528957529,
+              "few_shot": 0.4562893081761006
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7095623742875835,
+          "few_shot": 0.6705494714928676,
+          "score": 0.6900559228902255,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8353909465020576,
+              "few_shot": 0.8188811188811187
+            },
+            "galaxy10": {
+              "in_domain": 0.6330645161290323,
+              "few_shot": 0.5578616352201257
+            },
+            "imagenette": {
+              "in_domain": 0.6602316602316602,
+              "few_shot": 0.6349056603773584
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.6815425683406567,
+          "few_shot": 0.62419257890956,
+          "score": 0.6528675736251084,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8065843621399177,
+              "few_shot": 0.7587412587412589
+            },
+            "galaxy10": {
+              "in_domain": 0.6048387096774194,
+              "few_shot": 0.5292452830188679
+            },
+            "imagenette": {
+              "in_domain": 0.6332046332046332,
+              "few_shot": 0.5845911949685534
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.68641926616837,
+          "few_shot": 0.6357222442128102,
+          "score": 0.6610707551905901,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7530864197530864,
+              "few_shot": 0.7055944055944056
+            },
+            "galaxy10": {
+              "in_domain": 0.5725806451612904,
+              "few_shot": 0.4864779874213837
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.7150943396226415
+            }
+          }
+        },
+        "mean": 0.6430385289247803
+      }
+    },
+    "lejepa-degraded-gap": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/resnet18-degradation-400/evaluation/degradation/gap.onnx",
+      "sha256": "c22d92395e8359e19a8a27396912fda249638e161b637255b4539e2354b56ff5",
+      "result": {
+        "clean": {
+          "in_domain": 0.7435087417166271,
+          "few_shot": 0.7191941182507221,
+          "score": 0.7313514299836745,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8395061728395061,
+              "few_shot": 0.8003496503496506
+            },
+            "galaxy10": {
+              "in_domain": 0.6612903225806451,
+              "few_shot": 0.64937106918239
+            },
+            "imagenette": {
+              "in_domain": 0.7297297297297297,
+              "few_shot": 0.7078616352201259
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7340465999366835,
+          "few_shot": 0.7055614197123631,
+          "score": 0.7198040098245233,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.823045267489712,
+              "few_shot": 0.7751748251748254
+            },
+            "galaxy10": {
+              "in_domain": 0.6532258064516129,
+              "few_shot": 0.6487421383647799
+            },
+            "imagenette": {
+              "in_domain": 0.7258687258687259,
+              "few_shot": 0.6927672955974842
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.721870402575301,
+          "few_shot": 0.6966354400316663,
+          "score": 0.7092529213034837,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7942386831275721,
+              "few_shot": 0.7559440559440558
+            },
+            "galaxy10": {
+              "in_domain": 0.6532258064516129,
+              "few_shot": 0.6402515723270439
+            },
+            "imagenette": {
+              "in_domain": 0.7181467181467182,
+              "few_shot": 0.6937106918238993
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7459150351922156,
+          "few_shot": 0.7126944334491506,
+          "score": 0.7293047343206831,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.823045267489712,
+              "few_shot": 0.7972027972027973
+            },
+            "galaxy10": {
+              "in_domain": 0.6733870967741935,
+              "few_shot": 0.6459119496855348
+            },
+            "imagenette": {
+              "in_domain": 0.7413127413127413,
+              "few_shot": 0.6949685534591195
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7273002862907284,
+          "few_shot": 0.6860389086804181,
+          "score": 0.7066695974855732,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8106995884773662,
+              "few_shot": 0.765034965034965
+            },
+            "galaxy10": {
+              "in_domain": 0.6491935483870968,
+              "few_shot": 0.6169811320754717
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6761006289308175
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7433686887091905,
+          "few_shot": 0.7094772104206065,
+          "score": 0.7264229495648985,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8271604938271605,
+              "few_shot": 0.7856643356643356
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6449685534591194
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.6977987421383648
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.731360200446222,
+          "few_shot": 0.6927944173227192,
+          "score": 0.7120773088844705,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8148148148148148,
+              "few_shot": 0.7664335664335665
+            },
+            "galaxy10": {
+              "in_domain": 0.657258064516129,
+              "few_shot": 0.6283018867924528
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6836477987421383
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7281947846463975,
+          "few_shot": 0.6982766709181805,
+          "score": 0.7132357277822889,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7777777777777778,
+              "few_shot": 0.7517482517482519
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6446540880503144
+            },
+            "imagenette": {
+              "in_domain": 0.7374517374517374,
+              "few_shot": 0.6984276729559749
+            }
+          }
+        },
+        "mean": 0.7166810355951316
+      }
+    },
+    "lejepa-final-flip-raw": {
+      "path": "/home/ppopescu/classes/csci2952x/stable-challenge-image/experiment_outputs/dec04-tta/distill-high/flip-raw.onnx",
+      "sha256": "cd419ee72623706e1c93e06d72394cd89414c7ed4ca12f5be4b029ebd70ce9d1",
+      "result": {
+        "clean": {
+          "in_domain": 0.7781624643930499,
+          "few_shot": 0.7493835305156059,
+          "score": 0.7637729974543279,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8724279835390947,
+              "few_shot": 0.8534965034965035
+            },
+            "galaxy10": {
+              "in_domain": 0.6975806451612904,
+              "few_shot": 0.6635220125786163
+            },
+            "imagenette": {
+              "in_domain": 0.7644787644787645,
+              "few_shot": 0.7311320754716981
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7743308891755726,
+          "few_shot": 0.7358072744865197,
+          "score": 0.7550690818310462,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8683127572016461,
+              "few_shot": 0.8206293706293707
+            },
+            "galaxy10": {
+              "in_domain": 0.7056451612903226,
+              "few_shot": 0.6654088050314465
+            },
+            "imagenette": {
+              "in_domain": 0.749034749034749,
+              "few_shot": 0.7213836477987421
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7431144662327457,
+          "few_shot": 0.7134714342261512,
+          "score": 0.7282929502294484,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8148148148148148,
+              "few_shot": 0.7828671328671328
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6449685534591194
+            },
+            "imagenette": {
+              "in_domain": 0.7451737451737451,
+              "few_shot": 0.7125786163522012
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7756749751970778,
+          "few_shot": 0.7428464617143861,
+          "score": 0.759260718455732,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8683127572016461,
+              "few_shot": 0.8398601398601399
+            },
+            "galaxy10": {
+              "in_domain": 0.7096774193548387,
+              "few_shot": 0.6650943396226414
+            },
+            "imagenette": {
+              "in_domain": 0.749034749034749,
+              "few_shot": 0.7235849056603773
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7490545674536117,
+          "few_shot": 0.7114724897743764,
+          "score": 0.730263528613994,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8477366255144033,
+              "few_shot": 0.8013986013986013
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6427672955974841
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.690251572327044
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7690392859150327,
+          "few_shot": 0.7408306578117898,
+          "score": 0.7549349718634113,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8724279835390947,
+              "few_shot": 0.836013986013986
+            },
+            "galaxy10": {
+              "in_domain": 0.6895161290322581,
+              "few_shot": 0.6672955974842767
+            },
+            "imagenette": {
+              "in_domain": 0.7451737451737451,
+              "few_shot": 0.7191823899371068
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7515161731111552,
+          "few_shot": 0.7199410652240842,
+          "score": 0.7357286191676197,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8395061728395061,
+              "few_shot": 0.806993006993007
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6522012578616352
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.70062893081761
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7510924689837474,
+          "few_shot": 0.7166160883142014,
+          "score": 0.7338542786489743,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8189300411522634,
+              "few_shot": 0.7828671328671328
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6471698113207547
+            },
+            "imagenette": {
+              "in_domain": 0.752895752895753,
+              "few_shot": 0.719811320754717
+            }
+          }
+        },
+        "mean": 0.7424863069728893
+      }
+    },
+    "mae-fin-dl-zoom-flip": {
+      "path": "/nbu/people/averma59/ssl-encoders-handoff/fin-dl-s0/model_zoom-flip.onnx",
+      "sha256": "8ffed909e43b32901031c6beb5d60f50535053adf42e452513e77bf44cdf480f",
+      "result": {
+        "clean": {
+          "in_domain": 0.8128991553424051,
+          "few_shot": 0.7862925334623448,
+          "score": 0.799595844402375,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9176954732510288,
+              "few_shot": 0.9038461538461539
+            },
+            "galaxy10": {
+              "in_domain": 0.7217741935483871,
+              "few_shot": 0.6716981132075471
+            },
+            "imagenette": {
+              "in_domain": 0.7992277992277992,
+              "few_shot": 0.7833333333333333
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.8034075849189349,
+          "few_shot": 0.77297356731319,
+          "score": 0.7881905761160625,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9053497942386831,
+              "few_shot": 0.8755244755244755
+            },
+            "galaxy10": {
+              "in_domain": 0.7056451612903226,
+              "few_shot": 0.6676100628930817
+            },
+            "imagenette": {
+              "in_domain": 0.7992277992277992,
+              "few_shot": 0.7757861635220126
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7760539383896612,
+          "few_shot": 0.7387628095175266,
+          "score": 0.757408373953594,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8436213991769548,
+              "few_shot": 0.8087412587412587
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6462264150943395
+            },
+            "imagenette": {
+              "in_domain": 0.803088803088803,
+              "few_shot": 0.7613207547169811
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.8075522398999101,
+          "few_shot": 0.7849994868862793,
+          "score": 0.7962758633930946,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9135802469135802,
+              "few_shot": 0.9027972027972029
+            },
+            "galaxy10": {
+              "in_domain": 0.7137096774193549,
+              "few_shot": 0.6738993710691824
+            },
+            "imagenette": {
+              "in_domain": 0.7953667953667953,
+              "few_shot": 0.7783018867924527
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7996036657924352,
+          "few_shot": 0.7683877966896834,
+          "score": 0.7839957312410593,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9053497942386831,
+              "few_shot": 0.8888111888111888
+            },
+            "galaxy10": {
+              "in_domain": 0.7096774193548387,
+              "few_shot": 0.6698113207547169
+            },
+            "imagenette": {
+              "in_domain": 0.7837837837837838,
+              "few_shot": 0.7465408805031447
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.8063223233474129,
+          "few_shot": 0.7841609124627994,
+          "score": 0.7952416179051062,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9135802469135802,
+              "few_shot": 0.902797202797203
+            },
+            "galaxy10": {
+              "in_domain": 0.717741935483871,
+              "few_shot": 0.6792452830188678
+            },
+            "imagenette": {
+              "in_domain": 0.7876447876447876,
+              "few_shot": 0.7704402515723271
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7971991448693957,
+          "few_shot": 0.7723255779859554,
+          "score": 0.7847623614276755,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9135802469135802,
+              "few_shot": 0.8937062937062935
+            },
+            "galaxy10": {
+              "in_domain": 0.7096774193548387,
+              "few_shot": 0.6698113207547169
+            },
+            "imagenette": {
+              "in_domain": 0.7683397683397684,
+              "few_shot": 0.7534591194968553
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7249063366148194,
+          "few_shot": 0.658737593643254,
+          "score": 0.6918219651290367,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7818930041152263,
+              "few_shot": 0.7104895104895105
+            },
+            "galaxy10": {
+              "in_domain": 0.6129032258064516,
+              "few_shot": 0.5191823899371069
+            },
+            "imagenette": {
+              "in_domain": 0.7799227799227799,
+              "few_shot": 0.7465408805031446
+            }
+          }
+        },
+        "mean": 0.7710994984522327
+      }
+    },
+    "lejepa-clean-multiscale": {
+      "path": "/home/ppopescu/classes/csci2952x/stable-challenge-image/experiment_outputs/next-round/final-frozen/exports/resnet18-tuned-400-seed42__last_two_avgmax.onnx",
+      "sha256": "56ea4ea609a0121decb929e28ca95aea79450129962f2e168f5ba5537570653d",
+      "result": {
+        "clean": {
+          "in_domain": 0.7633186608694373,
+          "few_shot": 0.7315740862910675,
+          "score": 0.7474463735802523,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8806584362139918,
+              "few_shot": 0.8475524475524475
+            },
+            "galaxy10": {
+              "in_domain": 0.6370967741935484,
+              "few_shot": 0.5893081761006289
+            },
+            "imagenette": {
+              "in_domain": 0.7722007722007722,
+              "few_shot": 0.7578616352201258
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.6603338275978659,
+          "few_shot": 0.62038820718066,
+          "score": 0.6403610173892629,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.6460905349794238,
+              "few_shot": 0.6265734265734266
+            },
+            "galaxy10": {
+              "in_domain": 0.6129032258064516,
+              "few_shot": 0.5389937106918239
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6955974842767296
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.5793880584800536,
+          "few_shot": 0.5307347788479864,
+          "score": 0.5550614186640199,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.5720164609053497,
+              "few_shot": 0.5444055944055946
+            },
+            "galaxy10": {
+              "in_domain": 0.5483870967741935,
+              "few_shot": 0.4556603773584905
+            },
+            "imagenette": {
+              "in_domain": 0.6177606177606177,
+              "few_shot": 0.5921383647798742
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7503068224394389,
+          "few_shot": 0.7081167260412543,
+          "score": 0.7292117742403466,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8765432098765432,
+              "few_shot": 0.8451048951048952
+            },
+            "galaxy10": {
+              "in_domain": 0.6330645161290323,
+              "few_shot": 0.5827044025157233
+            },
+            "imagenette": {
+              "in_domain": 0.7413127413127413,
+              "few_shot": 0.6965408805031446
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.6357589668521568,
+          "few_shot": 0.575715060620721,
+          "score": 0.6057370137364388,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7901234567901234,
+              "few_shot": 0.7447552447552448
+            },
+            "galaxy10": {
+              "in_domain": 0.5766129032258065,
+              "few_shot": 0.49716981132075466
+            },
+            "imagenette": {
+              "in_domain": 0.5405405405405406,
+              "few_shot": 0.4852201257861635
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7161650898210038,
+          "few_shot": 0.6749424579613259,
+          "score": 0.6955537738911648,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8518518518518519,
+              "few_shot": 0.8279720279720278
+            },
+            "galaxy10": {
+              "in_domain": 0.6209677419354839,
+              "few_shot": 0.5616352201257861
+            },
+            "imagenette": {
+              "in_domain": 0.6756756756756757,
+              "few_shot": 0.6352201257861636
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.669475222790635,
+          "few_shot": 0.636760932987348,
+          "score": 0.6531180778889916,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8024691358024691,
+              "few_shot": 0.7646853146853148
+            },
+            "galaxy10": {
+              "in_domain": 0.5766129032258065,
+              "few_shot": 0.5515723270440251
+            },
+            "imagenette": {
+              "in_domain": 0.6293436293436293,
+              "few_shot": 0.5940251572327043
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7009741009143639,
+          "few_shot": 0.6476711967278005,
+          "score": 0.6743226488210822,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7613168724279835,
+              "few_shot": 0.7024475524475524
+            },
+            "galaxy10": {
+              "in_domain": 0.5887096774193549,
+              "few_shot": 0.5116352201257861
+            },
+            "imagenette": {
+              "in_domain": 0.752895752895753,
+              "few_shot": 0.728930817610063
+            }
+          }
+        },
+        "mean": 0.6504808178044723
+      }
+    },
+    "lejepa-degraded-multiscale": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/dec04/frozen-r18/last_two_avgmax.onnx",
+      "sha256": "1908d2faf8731c028e8a7750e4f8cc0b32c33655a88b14c880617034001e279a",
+      "result": {
+        "clean": {
+          "in_domain": 0.7529967670349987,
+          "few_shot": 0.7267713418656815,
+          "score": 0.7398840544503401,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8683127572016461,
+              "few_shot": 0.8293706293706293
+            },
+            "galaxy10": {
+              "in_domain": 0.6532258064516129,
+              "few_shot": 0.6446540880503144
+            },
+            "imagenette": {
+              "in_domain": 0.7374517374517374,
+              "few_shot": 0.7062893081761006
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7502586004676806,
+          "few_shot": 0.7106903578601692,
+          "score": 0.7304744791639248,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8353909465020576,
+              "few_shot": 0.7937062937062938
+            },
+            "galaxy10": {
+              "in_domain": 0.6895161290322581,
+              "few_shot": 0.6462264150943396
+            },
+            "imagenette": {
+              "in_domain": 0.7258687258687259,
+              "few_shot": 0.6921383647798741
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.723243917240333,
+          "few_shot": 0.6971976660655906,
+          "score": 0.7102207916529618,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7901234567901234,
+              "few_shot": 0.7695804195804196
+            },
+            "galaxy10": {
+              "in_domain": 0.6653225806451613,
+              "few_shot": 0.6320754716981133
+            },
+            "imagenette": {
+              "in_domain": 0.7142857142857143,
+              "few_shot": 0.689937106918239
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7517409669440732,
+          "few_shot": 0.7188261424110481,
+          "score": 0.7352835546775607,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8559670781893004,
+              "few_shot": 0.8206293706293707
+            },
+            "galaxy10": {
+              "in_domain": 0.6733870967741935,
+              "few_shot": 0.6430817610062893
+            },
+            "imagenette": {
+              "in_domain": 0.7258687258687259,
+              "few_shot": 0.6927672955974843
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7276963343271587,
+          "few_shot": 0.6891505768864258,
+          "score": 0.7084234556067923,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8271604938271605,
+              "few_shot": 0.7734265734265734
+            },
+            "galaxy10": {
+              "in_domain": 0.6532258064516129,
+              "few_shot": 0.6176100628930816
+            },
+            "imagenette": {
+              "in_domain": 0.7027027027027027,
+              "few_shot": 0.6764150943396225
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7492222765520257,
+          "few_shot": 0.7138504053598393,
+          "score": 0.7315363409559326,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8641975308641975,
+              "few_shot": 0.8097902097902099
+            },
+            "galaxy10": {
+              "in_domain": 0.6653225806451613,
+              "few_shot": 0.6449685534591194
+            },
+            "imagenette": {
+              "in_domain": 0.7181467181467182,
+              "few_shot": 0.6867924528301886
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.740907083051647,
+          "few_shot": 0.6977488968055005,
+          "score": 0.7193279899285737,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8353909465020576,
+              "few_shot": 0.7860139860139861
+            },
+            "galaxy10": {
+              "in_domain": 0.6653225806451613,
+              "few_shot": 0.6276729559748426
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6795597484276727
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7407117178622554,
+          "few_shot": 0.700260221958335,
+          "score": 0.7204859699102952,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8148148148148148,
+              "few_shot": 0.7671328671328671
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6405660377358491
+            },
+            "imagenette": {
+              "in_domain": 0.7258687258687259,
+              "few_shot": 0.6930817610062892
+            }
+          }
+        },
+        "mean": 0.7222503688422917
+      }
+    },
+    "lejepa-continuation-multiscale": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/dec04/eval-distill-control/last_two_avgmax.onnx",
+      "sha256": "853e349b5dd5c019ceacca9bd73b6395cbf3b6065e325ccb2c83dbfee56389d6",
+      "result": {
+        "clean": {
+          "in_domain": 0.7516544535660424,
+          "few_shot": 0.7271671724501912,
+          "score": 0.7394108130081168,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8600823045267489,
+              "few_shot": 0.8286713286713285
+            },
+            "galaxy10": {
+              "in_domain": 0.6612903225806451,
+              "few_shot": 0.6481132075471698
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.7047169811320754
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7599178799895646,
+          "few_shot": 0.7151163302106699,
+          "score": 0.7375171051001173,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8641975308641975,
+              "few_shot": 0.7944055944055944
+            },
+            "galaxy10": {
+              "in_domain": 0.6935483870967742,
+              "few_shot": 0.6531446540880503
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6977987421383649
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7311077505223263,
+          "few_shot": 0.698805178050461,
+          "score": 0.7149564642863937,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7942386831275721,
+              "few_shot": 0.7706293706293708
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6358490566037736
+            },
+            "imagenette": {
+              "in_domain": 0.7297297297297297,
+              "few_shot": 0.689937106918239
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.756918400735605,
+          "few_shot": 0.7192564249168023,
+          "score": 0.7380874128262036,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8518518518518519,
+              "few_shot": 0.8178321678321678
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6477987421383649
+            },
+            "imagenette": {
+              "in_domain": 0.7374517374517374,
+              "few_shot": 0.6921383647798742
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7330155936786761,
+          "few_shot": 0.6881727287387664,
+          "score": 0.7105941612087212,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8271604938271605,
+              "few_shot": 0.7755244755244756
+            },
+            "galaxy10": {
+              "in_domain": 0.6653225806451613,
+              "few_shot": 0.6172955974842766
+            },
+            "imagenette": {
+              "in_domain": 0.7065637065637066,
+              "few_shot": 0.6716981132075471
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7531697937910602,
+          "few_shot": 0.716005482986615,
+          "score": 0.7345876383888377,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8600823045267489,
+              "few_shot": 0.8115384615384615
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6446540880503144
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.691823899371069
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7436523398291618,
+          "few_shot": 0.6973523332013897,
+          "score": 0.7205023365152757,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8353909465020576,
+              "few_shot": 0.7835664335664336
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6276729559748426
+            },
+            "imagenette": {
+              "in_domain": 0.7181467181467182,
+              "few_shot": 0.680817610062893
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7394247165752542,
+          "few_shot": 0.7015078213191422,
+          "score": 0.7204662689471982,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8148148148148148,
+              "few_shot": 0.7730769230769231
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6405660377358491
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6908805031446541
+            }
+          }
+        },
+        "mean": 0.7252444838961066
+      }
+    },
+    "lejepa-final-single": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/dec04/eval-distill-high/last_two_avgmax.onnx",
+      "sha256": "36224f66122c49ca3e610902db52b570cbb9f53640387f431e1db852d811ef43",
+      "result": {
+        "clean": {
+          "in_domain": 0.7649775992069898,
+          "few_shot": 0.7464243303865944,
+          "score": 0.755700964796792,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8765432098765432,
+              "few_shot": 0.8496503496503497
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6553459119496855
+            },
+            "imagenette": {
+              "in_domain": 0.749034749034749,
+              "few_shot": 0.7342767295597483
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7634952327305972,
+          "few_shot": 0.7303206227734528,
+          "score": 0.746907927752025,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8559670781893004,
+              "few_shot": 0.8164335664335663
+            },
+            "galaxy10": {
+              "in_domain": 0.6854838709677419,
+              "few_shot": 0.6534591194968551
+            },
+            "imagenette": {
+              "in_domain": 0.749034749034749,
+              "few_shot": 0.721069182389937
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7364252373212947,
+          "few_shot": 0.7086379029775256,
+          "score": 0.7225315701494102,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8024691358024691,
+              "few_shot": 0.7825174825174824
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6371069182389937
+            },
+            "imagenette": {
+              "in_domain": 0.7374517374517374,
+              "few_shot": 0.7062893081761007
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7568595434485518,
+          "few_shot": 0.7362419551098797,
+          "score": 0.7465507492792157,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8600823045267489,
+              "few_shot": 0.8367132867132867
+            },
+            "galaxy10": {
+              "in_domain": 0.6653225806451613,
+              "few_shot": 0.6534591194968553
+            },
+            "imagenette": {
+              "in_domain": 0.7451737451737451,
+              "few_shot": 0.7185534591194969
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7436799959201393,
+          "few_shot": 0.7023053466449692,
+          "score": 0.7229926712825543,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8395061728395061,
+              "few_shot": 0.7968531468531468
+            },
+            "galaxy10": {
+              "in_domain": 0.6733870967741935,
+              "few_shot": 0.6245283018867924
+            },
+            "imagenette": {
+              "in_domain": 0.7181467181467182,
+              "few_shot": 0.6855345911949684
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7649775992069898,
+          "few_shot": 0.733364853176174,
+          "score": 0.7491712261915819,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8765432098765432,
+              "few_shot": 0.8353146853146853
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6515723270440252
+            },
+            "imagenette": {
+              "in_domain": 0.749034749034749,
+              "few_shot": 0.7132075471698112
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7463093106760968,
+          "few_shot": 0.7136752136752135,
+          "score": 0.7299922621756552,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8477366255144033,
+              "few_shot": 0.8076923076923077
+            },
+            "galaxy10": {
+              "in_domain": 0.6653225806451613,
+              "few_shot": 0.6383647798742137
+            },
+            "imagenette": {
+              "in_domain": 0.7258687258687259,
+              "few_shot": 0.6949685534591195
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7566365221681828,
+          "few_shot": 0.718143701162569,
+          "score": 0.7373901116653758,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8353909465020576,
+              "few_shot": 0.7909090909090909
+            },
+            "galaxy10": {
+              "in_domain": 0.6854838709677419,
+              "few_shot": 0.6462264150943395
+            },
+            "imagenette": {
+              "in_domain": 0.749034749034749,
+              "few_shot": 0.7172955974842766
+            }
+          }
+        },
+        "mean": 0.7365052169279741
+      }
+    },
+    "lejepa-post-flip-raw": {
+      "path": "/home/ppopescu/classes/csci2952x/stable-challenge-image/experiment_outputs/post-deadline-fin-dl-s0/evaluation/fin-dl-s0/flip-raw.onnx",
+      "sha256": "b7f1f7cf5826a26cf9c8b5c95d5e9111ae615cedb72431495f2497b6b0d8c276",
+      "result": {
+        "clean": {
+          "in_domain": 0.7676381151590231,
+          "few_shot": 0.7381756608171702,
+          "score": 0.7529068879880967,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8724279835390947,
+              "few_shot": 0.8381118881118882
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.661320754716981
+            },
+            "imagenette": {
+              "in_domain": 0.749034749034749,
+              "few_shot": 0.7150943396226415
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7635264339266729,
+          "few_shot": 0.7247276832182492,
+          "score": 0.7441270585724611,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8436213991769548,
+              "few_shot": 0.805944055944056
+            },
+            "galaxy10": {
+              "in_domain": 0.7056451612903226,
+              "few_shot": 0.6619496855345911
+            },
+            "imagenette": {
+              "in_domain": 0.7413127413127413,
+              "few_shot": 0.7062893081761006
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7392828910152686,
+          "few_shot": 0.7057827916318482,
+          "score": 0.7225328413235583,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8106995884773662,
+              "few_shot": 0.7755244755244755
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6427672955974842
+            },
+            "imagenette": {
+              "in_domain": 0.7297297297297297,
+              "few_shot": 0.6990566037735849
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7622635436255507,
+          "few_shot": 0.7341557813255927,
+          "score": 0.7482096624755716,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8641975308641975,
+              "few_shot": 0.8307692307692308
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6610062893081762
+            },
+            "imagenette": {
+              "in_domain": 0.7451737451737451,
+              "few_shot": 0.7106918238993709
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.744939341116163,
+          "few_shot": 0.7037017489847678,
+          "score": 0.7243205450504654,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8353909465020576,
+              "few_shot": 0.7916083916083917
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6358490566037737
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6836477987421382
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7611460239895126,
+          "few_shot": 0.7315572268402457,
+          "score": 0.7463516254148792,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8724279835390947,
+              "few_shot": 0.8251748251748253
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6641509433962265
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.7053459119496855
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7462834271376685,
+          "few_shot": 0.7143034114732227,
+          "score": 0.7302934193054456,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8353909465020576,
+              "few_shot": 0.8045454545454545
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6446540880503144
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6937106918238993
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7403156698258252,
+          "few_shot": 0.7057006934365425,
+          "score": 0.7230081816311839,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7983539094650206,
+              "few_shot": 0.7730769230769231
+            },
+            "galaxy10": {
+              "in_domain": 0.6774193548387096,
+              "few_shot": 0.6371069182389937
+            },
+            "imagenette": {
+              "in_domain": 0.7451737451737451,
+              "few_shot": 0.7069182389937108
+            }
+          }
+        },
+        "mean": 0.7341204762533665
+      }
+    },
+    "lejepa-post-single": {
+      "path": "/home/ppopescu/classes/csci2952x/stable-challenge-image/experiment_outputs/post-deadline-fin-dl-s0/evaluation/fin-dl-s0/single.onnx",
+      "sha256": "199ed3a40dd8c34669fbcd08d4b62b3462050a6e398696c9040c972f69fa444a",
+      "result": {
+        "clean": {
+          "in_domain": 0.754171371405541,
+          "few_shot": 0.7332483030596239,
+          "score": 0.7437098372325824,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8600823045267489,
+              "few_shot": 0.834965034965035
+            },
+            "galaxy10": {
+              "in_domain": 0.657258064516129,
+              "few_shot": 0.6522012578616352
+            },
+            "imagenette": {
+              "in_domain": 0.7451737451737451,
+              "few_shot": 0.7125786163522012
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7584043123170962,
+          "few_shot": 0.7214657459940478,
+          "score": 0.739935029155572,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8559670781893004,
+              "few_shot": 0.8024475524475525
+            },
+            "galaxy10": {
+              "in_domain": 0.6895161290322581,
+              "few_shot": 0.6581761006289308
+            },
+            "imagenette": {
+              "in_domain": 0.7297297297297297,
+              "few_shot": 0.7037735849056603
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7339636316637511,
+          "few_shot": 0.7022415739396871,
+          "score": 0.7181026028017191,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8106995884773662,
+              "few_shot": 0.7730769230769231
+            },
+            "galaxy10": {
+              "in_domain": 0.6653225806451613,
+              "few_shot": 0.6367924528301887
+            },
+            "imagenette": {
+              "in_domain": 0.7258687258687259,
+              "few_shot": 0.6968553459119496
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7516544535660424,
+          "few_shot": 0.7291243347847121,
+          "score": 0.7403893941753772,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8600823045267489,
+              "few_shot": 0.8307692307692307
+            },
+            "galaxy10": {
+              "in_domain": 0.6612903225806451,
+              "few_shot": 0.6528301886792451
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.7037735849056602
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7370737352816206,
+          "few_shot": 0.6945807860902201,
+          "score": 0.7158272606859204,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8395061728395061,
+              "few_shot": 0.7853146853146853
+            },
+            "galaxy10": {
+              "in_domain": 0.6612903225806451,
+              "few_shot": 0.6226415094339621
+            },
+            "imagenette": {
+              "in_domain": 0.7104247104247104,
+              "few_shot": 0.6757861635220126
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7557143677215361,
+          "few_shot": 0.7267009719839909,
+          "score": 0.7412076698527634,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8641975308641975,
+              "few_shot": 0.8272727272727274
+            },
+            "galaxy10": {
+              "in_domain": 0.6693548387096774,
+              "few_shot": 0.6528301886792452
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.7
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.740962395233602,
+          "few_shot": 0.7017695093166791,
+          "score": 0.7213659522751406,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8436213991769548,
+              "few_shot": 0.7965034965034964
+            },
+            "galaxy10": {
+              "in_domain": 0.657258064516129,
+              "few_shot": 0.6248427672955974
+            },
+            "imagenette": {
+              "in_domain": 0.722007722007722,
+              "few_shot": 0.6839622641509433
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.7474009467737065,
+          "few_shot": 0.7104191406078199,
+          "score": 0.7289100436907632,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8271604938271605,
+              "few_shot": 0.7793706293706294
+            },
+            "galaxy10": {
+              "in_domain": 0.6814516129032258,
+              "few_shot": 0.6477987421383647
+            },
+            "imagenette": {
+              "in_domain": 0.7335907335907336,
+              "few_shot": 0.7040880503144653
+            }
+          }
+        },
+        "mean": 0.7293911360910365
+      }
+    },
+    "mae-hyb1600-single": {
+      "path": "/nbu/people/averma59/ssl-encoders-handoff/hyb-w03-e1600/model.onnx",
+      "sha256": "0560428d6f88c9ded5a4e6cd25d2e868d15b9318cccda35eaf44ed827ea42077",
+      "result": {
+        "clean": {
+          "in_domain": 0.8023453774648518,
+          "few_shot": 0.7828678658867337,
+          "score": 0.7926066216757928,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9218106995884774,
+              "few_shot": 0.9017482517482518
+            },
+            "galaxy10": {
+              "in_domain": 0.6975806451612904,
+              "few_shot": 0.6679245283018866
+            },
+            "imagenette": {
+              "in_domain": 0.7876447876447876,
+              "few_shot": 0.7789308176100629
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.6809205946004034,
+          "few_shot": 0.6483279822902465,
+          "score": 0.664624288445325,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.6584362139917695,
+              "few_shot": 0.6220279720279721
+            },
+            "galaxy10": {
+              "in_domain": 0.6854838709677419,
+              "few_shot": 0.6578616352201256
+            },
+            "imagenette": {
+              "in_domain": 0.6988416988416989,
+              "few_shot": 0.6650943396226414
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.6037546336232119,
+          "few_shot": 0.5666446760786383,
+          "score": 0.5851996548509251,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.5637860082304527,
+              "few_shot": 0.5555944055944056
+            },
+            "galaxy10": {
+              "in_domain": 0.6451612903225806,
+              "few_shot": 0.5735849056603775
+            },
+            "imagenette": {
+              "in_domain": 0.6023166023166023,
+              "few_shot": 0.570754716981132
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7702585671522351,
+          "few_shot": 0.7423370130917301,
+          "score": 0.7562977901219825,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9218106995884774,
+              "few_shot": 0.9027972027972029
+            },
+            "galaxy10": {
+              "in_domain": 0.6129032258064516,
+              "few_shot": 0.5628930817610064
+            },
+            "imagenette": {
+              "in_domain": 0.7760617760617761,
+              "few_shot": 0.7613207547169811
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.6818173566978823,
+          "few_shot": 0.6133270293647652,
+          "score": 0.6475721930313239,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8559670781893004,
+              "few_shot": 0.812937062937063
+            },
+            "galaxy10": {
+              "in_domain": 0.5524193548387096,
+              "few_shot": 0.4783018867924528
+            },
+            "imagenette": {
+              "in_domain": 0.637065637065637,
+              "few_shot": 0.5487421383647799
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7503844730547239,
+          "few_shot": 0.7180366803008313,
+          "score": 0.7342105766777776,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9135802469135802,
+              "few_shot": 0.8814685314685315
+            },
+            "galaxy10": {
+              "in_domain": 0.5846774193548387,
+              "few_shot": 0.5421383647798742
+            },
+            "imagenette": {
+              "in_domain": 0.752895752895753,
+              "few_shot": 0.7305031446540882
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7159885179598442,
+          "few_shot": 0.6535228922021373,
+          "score": 0.6847557050809907,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8765432098765432,
+              "few_shot": 0.8237762237762236
+            },
+            "galaxy10": {
+              "in_domain": 0.5725806451612904,
+              "few_shot": 0.49528301886792453
+            },
+            "imagenette": {
+              "in_domain": 0.6988416988416989,
+              "few_shot": 0.6415094339622641
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.5992667654854035,
+          "few_shot": 0.5371391711014352,
+          "score": 0.5682029682934193,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.691358024691358,
+              "few_shot": 0.6384615384615385
+            },
+            "galaxy10": {
+              "in_domain": 0.4153225806451613,
+              "few_shot": 0.31886792452830187
+            },
+            "imagenette": {
+              "in_domain": 0.6911196911196911,
+              "few_shot": 0.6540880503144654
+            }
+          }
+        },
+        "mean": 0.6629804537859635
+      }
+    },
+    "mae-fin-dl-single": {
+      "path": "/nbu/people/averma59/ssl-encoders-handoff/fin-dl-s0/model.onnx",
+      "sha256": "9a8adde4fe1a8cfd0d5499edcbd605e6b9f97cff563b94fe1f1ec675587b4c62",
+      "result": {
+        "clean": {
+          "in_domain": 0.8102957241248759,
+          "few_shot": 0.7834513494890855,
+          "score": 0.7968735368069807,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9218106995884774,
+              "few_shot": 0.9066433566433567
+            },
+            "galaxy10": {
+              "in_domain": 0.7137096774193549,
+              "few_shot": 0.6732704402515723
+            },
+            "imagenette": {
+              "in_domain": 0.7953667953667953,
+              "few_shot": 0.770440251572327
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.8009754079049181,
+          "few_shot": 0.769551098796382,
+          "score": 0.7852632533506501,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9094650205761317,
+              "few_shot": 0.8828671328671328
+            },
+            "galaxy10": {
+              "in_domain": 0.7096774193548387,
+              "few_shot": 0.6625786163522013
+            },
+            "imagenette": {
+              "in_domain": 0.7837837837837838,
+              "few_shot": 0.7632075471698114
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7764517589786406,
+          "few_shot": 0.7368444972218559,
+          "score": 0.7566481281002482,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8518518518518519,
+              "few_shot": 0.8234265734265735
+            },
+            "galaxy10": {
+              "in_domain": 0.6975806451612904,
+              "few_shot": 0.6323899371069183
+            },
+            "imagenette": {
+              "in_domain": 0.7799227799227799,
+              "few_shot": 0.7547169811320755
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.8104375496848615,
+          "few_shot": 0.7792232924308395,
+          "score": 0.7948304210578505,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9259259259259259,
+              "few_shot": 0.9055944055944056
+            },
+            "galaxy10": {
+              "in_domain": 0.717741935483871,
+              "few_shot": 0.6663522012578615
+            },
+            "imagenette": {
+              "in_domain": 0.7876447876447876,
+              "few_shot": 0.7657232704402516
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7958256302043637,
+          "few_shot": 0.7679223292430839,
+          "score": 0.7818739797237237,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9176954732510288,
+              "few_shot": 0.8905594405594405
+            },
+            "galaxy10": {
+              "in_domain": 0.6975806451612904,
+              "few_shot": 0.6663522012578617
+            },
+            "imagenette": {
+              "in_domain": 0.7722007722007722,
+              "few_shot": 0.7468553459119497
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.8065194610893536,
+          "few_shot": 0.7775226869566493,
+          "score": 0.7920210740230014,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9259259259259259,
+              "few_shot": 0.904895104895105
+            },
+            "galaxy10": {
+              "in_domain": 0.7137096774193549,
+              "few_shot": 0.6657232704402516
+            },
+            "imagenette": {
+              "in_domain": 0.7799227799227799,
+              "few_shot": 0.7619496855345913
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7931374581613531,
+          "few_shot": 0.7708236208236209,
+          "score": 0.781980539492487,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9176954732510288,
+              "few_shot": 0.8958041958041958
+            },
+            "galaxy10": {
+              "in_domain": 0.6895161290322581,
+              "few_shot": 0.6600628930817609
+            },
+            "imagenette": {
+              "in_domain": 0.7722007722007722,
+              "few_shot": 0.7566037735849057
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.6445572343123119,
+          "few_shot": 0.5874507044318366,
+          "score": 0.6160039693720742,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7325102880658436,
+              "few_shot": 0.6758741258741258
+            },
+            "galaxy10": {
+              "in_domain": 0.4637096774193548,
+              "few_shot": 0.38207547169811323
+            },
+            "imagenette": {
+              "in_domain": 0.7374517374517374,
+              "few_shot": 0.7044025157232705
+            }
+          }
+        },
+        "mean": 0.7583744807314335
+      }
+    },
+    "mae-hyb1600-flip-raw": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/shared-shift-b029ef1/exports/mae-hyb1600-flip-raw.onnx",
+      "sha256": "b4abf3c8f71a859da13bea2def53315bd76f545952bdb66e75e5049f674b2371",
+      "result": {
+        "clean": {
+          "in_domain": 0.8023453774648518,
+          "few_shot": 0.781935464954333,
+          "score": 0.7921404212095924,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9218106995884774,
+              "few_shot": 0.898951048951049
+            },
+            "galaxy10": {
+              "in_domain": 0.6975806451612904,
+              "few_shot": 0.670440251572327
+            },
+            "imagenette": {
+              "in_domain": 0.7876447876447876,
+              "few_shot": 0.7764150943396226
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.6875250826863729,
+          "few_shot": 0.6515781912008326,
+          "score": 0.6695516369436028,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.6666666666666666,
+              "few_shot": 0.625174825174825
+            },
+            "galaxy10": {
+              "in_domain": 0.6854838709677419,
+              "few_shot": 0.6581761006289308
+            },
+            "imagenette": {
+              "in_domain": 0.7104247104247104,
+              "few_shot": 0.671383647798742
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.6008952073766888,
+          "few_shot": 0.5721907023793816,
+          "score": 0.5865429548780352,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.5637860082304527,
+              "few_shot": 0.5646853146853147
+            },
+            "galaxy10": {
+              "in_domain": 0.625,
+              "few_shot": 0.5776729559748428
+            },
+            "imagenette": {
+              "in_domain": 0.6138996138996139,
+              "few_shot": 0.5742138364779874
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7715161397957097,
+          "few_shot": 0.742325284778115,
+          "score": 0.7569207122869124,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9259259259259259,
+              "few_shot": 0.9024475524475525
+            },
+            "galaxy10": {
+              "in_domain": 0.6048387096774194,
+              "few_shot": 0.5654088050314464
+            },
+            "imagenette": {
+              "in_domain": 0.7837837837837838,
+              "few_shot": 0.7591194968553461
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.685821958671421,
+          "few_shot": 0.6143862426881296,
+          "score": 0.6501041006797753,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8518518518518519,
+              "few_shot": 0.8101398601398602
+            },
+            "galaxy10": {
+              "in_domain": 0.5685483870967742,
+              "few_shot": 0.47955974842767296
+            },
+            "imagenette": {
+              "in_domain": 0.637065637065637,
+              "few_shot": 0.5534591194968553
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7517285590762294,
+          "few_shot": 0.7180835935552917,
+          "score": 0.7349060763157605,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9135802469135802,
+              "few_shot": 0.882867132867133
+            },
+            "galaxy10": {
+              "in_domain": 0.5887096774193549,
+              "few_shot": 0.5424528301886792
+            },
+            "imagenette": {
+              "in_domain": 0.752895752895753,
+              "few_shot": 0.7289308176100628
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7041789399913654,
+          "few_shot": 0.6548973039539077,
+          "score": 0.6795381219726365,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8683127572016461,
+              "few_shot": 0.824125874125874
+            },
+            "galaxy10": {
+              "in_domain": 0.5685483870967742,
+              "few_shot": 0.4949685534591194
+            },
+            "imagenette": {
+              "in_domain": 0.6756756756756757,
+              "few_shot": 0.6455974842767296
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.5964956251694603,
+          "few_shot": 0.5374770931374705,
+          "score": 0.5669863591534654,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.6790123456790124,
+              "few_shot": 0.6391608391608392
+            },
+            "galaxy10": {
+              "in_domain": 0.41935483870967744,
+              "few_shot": 0.3182389937106918
+            },
+            "imagenette": {
+              "in_domain": 0.6911196911196911,
+              "few_shot": 0.6550314465408804
+            }
+          }
+        },
+        "mean": 0.6635071374614554
+      }
+    },
+    "mae-fin-dl-flip-raw": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/shared-shift-b029ef1/exports/mae-fin-dl-flip-raw.onnx",
+      "sha256": "9426d9b3c1159c4af2a29a1e7ed37c3561efb7cd0a4844eb6bc3e33b852256ad",
+      "result": {
+        "clean": {
+          "in_domain": 0.8050906342423666,
+          "few_shot": 0.781983844247995,
+          "score": 0.7935372392451808,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9218106995884774,
+              "few_shot": 0.9066433566433565
+            },
+            "galaxy10": {
+              "in_domain": 0.7096774193548387,
+              "few_shot": 0.6704402515723271
+            },
+            "imagenette": {
+              "in_domain": 0.7837837837837838,
+              "few_shot": 0.7688679245283019
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.7983166645054339,
+          "few_shot": 0.7712047910161117,
+          "score": 0.7847607277607729,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9053497942386831,
+              "few_shot": 0.882167832167832
+            },
+            "galaxy10": {
+              "in_domain": 0.7096774193548387,
+              "few_shot": 0.6632075471698113
+            },
+            "imagenette": {
+              "in_domain": 0.7799227799227799,
+              "few_shot": 0.7682389937106918
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.7804545883996302,
+          "few_shot": 0.7406774567151926,
+          "score": 0.7605660225574113,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8559670781893004,
+              "few_shot": 0.8283216783216785
+            },
+            "galaxy10": {
+              "in_domain": 0.7016129032258065,
+              "few_shot": 0.6364779874213836
+            },
+            "imagenette": {
+              "in_domain": 0.7837837837837838,
+              "few_shot": 0.7572327044025157
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.8077493776418508,
+          "few_shot": 0.7786991834161645,
+          "score": 0.7932242805290077,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9259259259259259,
+              "few_shot": 0.9055944055944058
+            },
+            "galaxy10": {
+              "in_domain": 0.7096774193548387,
+              "few_shot": 0.6628930817610061
+            },
+            "imagenette": {
+              "in_domain": 0.7876447876447876,
+              "few_shot": 0.7676100628930818
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.7957408893788823,
+          "few_shot": 0.7672354898769994,
+          "score": 0.7814881896279409,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9135802469135802,
+              "few_shot": 0.891958041958042
+            },
+            "galaxy10": {
+              "in_domain": 0.6975806451612904,
+              "few_shot": 0.6650943396226415
+            },
+            "imagenette": {
+              "in_domain": 0.7760617760617761,
+              "few_shot": 0.7446540880503145
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.8038312890463427,
+          "few_shot": 0.7782798962044245,
+          "score": 0.7910555926253836,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9259259259259259,
+              "few_shot": 0.9055944055944055
+            },
+            "galaxy10": {
+              "in_domain": 0.7056451612903226,
+              "few_shot": 0.6666666666666666
+            },
+            "imagenette": {
+              "in_domain": 0.7799227799227799,
+              "few_shot": 0.7625786163522013
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7944815441828584,
+          "few_shot": 0.7705091554148158,
+          "score": 0.7824953497988372,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9176954732510288,
+              "few_shot": 0.8958041958041958
+            },
+            "galaxy10": {
+              "in_domain": 0.6935483870967742,
+              "few_shot": 0.6594339622641509
+            },
+            "imagenette": {
+              "in_domain": 0.7722007722007722,
+              "few_shot": 0.7562893081761006
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.6526476339797725,
+          "few_shot": 0.5890692117107211,
+          "score": 0.6208584228452468,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.7448559670781894,
+              "few_shot": 0.6741258741258741
+            },
+            "galaxy10": {
+              "in_domain": 0.4717741935483871,
+              "few_shot": 0.38522012578616355
+            },
+            "imagenette": {
+              "in_domain": 0.7413127413127413,
+              "few_shot": 0.7078616352201259
+            }
+          }
+        },
+        "mean": 0.7592069408206573
+      }
+    },
+    "mae-hyb1600-avgmaxstd": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/shared-shift-b029ef1/exports/mae-hyb1600-avgmaxstd.onnx",
+      "sha256": "1f1898e78787b43be006ab7e4de107bcfc77d45a6d9a12fb6a62bb159e584e97",
+      "result": {
+        "clean": {
+          "in_domain": 0.7836458877378828,
+          "few_shot": 0.7733166204864318,
+          "score": 0.7784812541121573,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9053497942386831,
+              "few_shot": 0.8982517482517481
+            },
+            "galaxy10": {
+              "in_domain": 0.6733870967741935,
+              "few_shot": 0.6525157232704403
+            },
+            "imagenette": {
+              "in_domain": 0.7722007722007722,
+              "few_shot": 0.769182389937107
+            }
+          }
+        },
+        "noise-0.05": {
+          "in_domain": 0.6793517147459801,
+          "few_shot": 0.6454633416897567,
+          "score": 0.6624075282178684,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.6419753086419753,
+              "few_shot": 0.6241258741258741
+            },
+            "galaxy10": {
+              "in_domain": 0.6895161290322581,
+              "few_shot": 0.6421383647798742
+            },
+            "imagenette": {
+              "in_domain": 0.7065637065637066,
+              "few_shot": 0.670125786163522
+            }
+          }
+        },
+        "noise-0.10": {
+          "in_domain": 0.5952664133667717,
+          "few_shot": 0.5568676606412456,
+          "score": 0.5760670370040086,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.5432098765432098,
+              "few_shot": 0.5328671328671328
+            },
+            "galaxy10": {
+              "in_domain": 0.6209677419354839,
+              "few_shot": 0.5616352201257861
+            },
+            "imagenette": {
+              "in_domain": 0.6216216216216216,
+              "few_shot": 0.5761006289308176
+            }
+          }
+        },
+        "blur-1": {
+          "in_domain": 0.7700596568577452,
+          "few_shot": 0.7483697644075002,
+          "score": 0.7592147106326228,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9176954732510288,
+              "few_shot": 0.9013986013986013
+            },
+            "galaxy10": {
+              "in_domain": 0.6048387096774194,
+              "few_shot": 0.580503144654088
+            },
+            "imagenette": {
+              "in_domain": 0.7876447876447876,
+              "few_shot": 0.7632075471698112
+            }
+          }
+        },
+        "blur-2": {
+          "in_domain": 0.6953153016474403,
+          "few_shot": 0.6310675697468152,
+          "score": 0.6631914356971278,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8559670781893004,
+              "few_shot": 0.8230769230769232
+            },
+            "galaxy10": {
+              "in_domain": 0.5967741935483871,
+              "few_shot": 0.4996855345911951
+            },
+            "imagenette": {
+              "in_domain": 0.6332046332046332,
+              "few_shot": 0.5704402515723271
+            }
+          }
+        },
+        "lowres-48": {
+          "in_domain": 0.7651417632003056,
+          "few_shot": 0.7300801923443433,
+          "score": 0.7476109777723244,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.9094650205761317,
+              "few_shot": 0.8842657342657343
+            },
+            "galaxy10": {
+              "in_domain": 0.6330645161290323,
+              "few_shot": 0.5779874213836479
+            },
+            "imagenette": {
+              "in_domain": 0.752895752895753,
+              "few_shot": 0.7279874213836478
+            }
+          }
+        },
+        "lowres-32": {
+          "in_domain": 0.7147621465124452,
+          "few_shot": 0.6662070633768747,
+          "score": 0.69048460494466,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.8600823045267489,
+              "few_shot": 0.8269230769230769
+            },
+            "galaxy10": {
+              "in_domain": 0.6008064516129032,
+              "few_shot": 0.5342767295597484
+            },
+            "imagenette": {
+              "in_domain": 0.6833976833976834,
+              "few_shot": 0.6374213836477988
+            }
+          }
+        },
+        "jpeg-20": {
+          "in_domain": 0.6050132740694271,
+          "few_shot": 0.5441768922900998,
+          "score": 0.5745950831797635,
+          "per_domain": {
+            "eurosat": {
+              "in_domain": 0.6954732510288066,
+              "few_shot": 0.6513986013986014
+            },
+            "galaxy10": {
+              "in_domain": 0.45161290322580644,
+              "few_shot": 0.3408805031446541
+            },
+            "imagenette": {
+              "in_domain": 0.667953667953668,
+              "few_shot": 0.6402515723270439
+            }
+          }
+        },
+        "mean": 0.6676530539211966
+      }
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "tuned-control": {
+    "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/resnet18-degradation-400/evaluation/tuned-control/corruption.json",
+    "sha256": "e723361dc2ac22d4b068de666e0ebc2986252961f422f5e3ce08090187d8eb43",
+    "spec": {
+      "name": "tuned-control",
+      "backbone": "resnet18",
+      "checkpoint": "experiment_outputs/next-round/training/resnet18-tuned-400/checkpoints/retained-epoch-399-step-23200.ckpt",
+      "seed": 42
+    },
+    "checkpoint_sha256": "2f6c8109898abb4c1d76f8a2133d32622e0a8c56ddd5ec3392305dfdd7657923",
+    "seed": 42,
+    "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+    "folds_sha256": "7ca078f5a0c8938979aa689628b3a39efa72735e32ed81eb4e62d1dab45876cb",
+    "policy_sha256": "bab2f4e7cfbda6f524ee095bed07167c4eb38735d5b8ca82210e713188b5f16d",
+    "gap": {
+      "clean_to_clean": {
+        "accuracy": 0.744,
+        "macro_accuracy": 0.71296733259035
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "clean_to_corrupted": {
+            "accuracy": 0.728,
+            "macro_accuracy": 0.7019696873913652
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.7453333333333333,
+            "macro_accuracy": 0.7122737579012093
+          }
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "clean_to_corrupted": {
+            "accuracy": 0.496,
+            "macro_accuracy": 0.5048734932490121
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.704,
+            "macro_accuracy": 0.6636941006989994
+          }
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "clean_to_corrupted": {
+            "accuracy": 0.7426666666666667,
+            "macro_accuracy": 0.7181805976374153
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.752,
+            "macro_accuracy": 0.7188953240280866
+          }
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "clean_to_corrupted": {
+            "accuracy": 0.312,
+            "macro_accuracy": 0.324243484820032
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.6653333333333333,
+            "macro_accuracy": 0.6263222058177103
+          }
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "clean_to_corrupted": {
+            "accuracy": 0.38666666666666666,
+            "macro_accuracy": 0.3373356375086049
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.6573333333333333,
+            "macro_accuracy": 0.6173728829447127
+          }
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "clean_to_corrupted": {
+            "accuracy": 0.22,
+            "macro_accuracy": 0.19628094217141798
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.5773333333333334,
+            "macro_accuracy": 0.532898250866786
+          }
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "clean_to_corrupted": {
+            "accuracy": 0.6346666666666667,
+            "macro_accuracy": 0.6154743762230847
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.7453333333333333,
+            "macro_accuracy": 0.7112415299390908
+          }
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "clean_to_corrupted": {
+            "accuracy": 0.464,
+            "macro_accuracy": 0.4735629703689837
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.7026666666666667,
+            "macro_accuracy": 0.6725247184041206
+          }
+        }
+      },
+      "corruption_mean_accuracy": {
+        "clean_to_corrupted": 0.498,
+        "corrupted_to_corrupted": 0.6936666666666667
+      }
+    }
+  },
+  "degradation": {
+    "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/resnet18-degradation-400/evaluation/degradation/corruption.json",
+    "sha256": "61ef44ad56b87431a0b579303487b355a7ec4d5c8c60dc7f49653b0fc83b035a",
+    "spec": {
+      "name": "degradation",
+      "backbone": "resnet18",
+      "checkpoint": "/nbu/people/ppopescu/stable-challenge-image-next-round/resnet18-degradation-400/checkpoints/retained-epoch-399-step-23200.ckpt",
+      "seed": 42
+    },
+    "checkpoint_sha256": "b1f77e1ea48295b8c7f6684f02d24d49dfb183d576c54de166974a6a9602e7d0",
+    "seed": 42,
+    "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+    "folds_sha256": "7ca078f5a0c8938979aa689628b3a39efa72735e32ed81eb4e62d1dab45876cb",
+    "policy_sha256": "bab2f4e7cfbda6f524ee095bed07167c4eb38735d5b8ca82210e713188b5f16d",
+    "gap": {
+      "clean_to_clean": {
+        "accuracy": 0.7386666666666667,
+        "macro_accuracy": 0.7038256997754927
+      },
+      "corruptions": {
+        "resize_1": {
+          "severity": 0.65,
+          "clean_to_corrupted": {
+            "accuracy": 0.7386666666666667,
+            "macro_accuracy": 0.7002773394560791
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.744,
+            "macro_accuracy": 0.7107926098242235
+          }
+        },
+        "resize_2": {
+          "severity": 0.4,
+          "clean_to_corrupted": {
+            "accuracy": 0.7306666666666667,
+            "macro_accuracy": 0.6945126366988528
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.732,
+            "macro_accuracy": 0.6974537480289364
+          }
+        },
+        "blur_1": {
+          "severity": 0.75,
+          "clean_to_corrupted": {
+            "accuracy": 0.74,
+            "macro_accuracy": 0.7037170040245825
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.7386666666666667,
+            "macro_accuracy": 0.7039797803367117
+          }
+        },
+        "blur_2": {
+          "severity": 1.5,
+          "clean_to_corrupted": {
+            "accuracy": 0.7293333333333333,
+            "macro_accuracy": 0.6927767853569491
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.7386666666666667,
+            "macro_accuracy": 0.7043531283705761
+          }
+        },
+        "noise_1": {
+          "severity": 0.04,
+          "clean_to_corrupted": {
+            "accuracy": 0.7333333333333333,
+            "macro_accuracy": 0.6987674660444262
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.74,
+            "macro_accuracy": 0.7063618051802714
+          }
+        },
+        "noise_2": {
+          "severity": 0.08,
+          "clean_to_corrupted": {
+            "accuracy": 0.7293333333333333,
+            "macro_accuracy": 0.6943793827316604
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.7293333333333333,
+            "macro_accuracy": 0.6950500000277222
+          }
+        },
+        "jpeg_1": {
+          "severity": 55,
+          "clean_to_corrupted": {
+            "accuracy": 0.736,
+            "macro_accuracy": 0.7000130157813551
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.74,
+            "macro_accuracy": 0.7056040899351589
+          }
+        },
+        "jpeg_2": {
+          "severity": 30,
+          "clean_to_corrupted": {
+            "accuracy": 0.7373333333333333,
+            "macro_accuracy": 0.7026201624998654
+          },
+          "corrupted_to_corrupted": {
+            "accuracy": 0.7346666666666667,
+            "macro_accuracy": 0.6999584118986938
+          }
+        }
+      },
+      "corruption_mean_accuracy": {
+        "clean_to_corrupted": 0.7343333333333333,
+        "corrupted_to_corrupted": 0.7371666666666666
+      }
+    }
+  }
+}

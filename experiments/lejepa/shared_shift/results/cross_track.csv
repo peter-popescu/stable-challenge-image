@@ -1,0 +1,8 @@
+track,comparison,model,C_pct,S_pct,relative_drop_pct,provenance
+SwAV,matched degradation (5 paired seeds),b128-e800,75.1,63.8,15.046605,published rounded means
+SwAV,matched degradation (5 paired seeds),b128-e800-degrade0.3,76.4,73.1,4.319372,published rounded means
+LeJEPA,matched degradation (seed 42),lejepa-clean-gap,73.570254,64.303853,12.595309,job 348268
+LeJEPA,matched degradation (seed 42),lejepa-degraded-gap,73.135143,71.668104,2.00593,job 348268
+MAE+SIGReg,broader recipe change (seed 0),mae-hyb1600-single,79.260662,66.298045,16.354414,job 348268
+MAE+SIGReg,broader recipe change (seed 0),mae-fin-dl-single,79.687354,75.837448,4.831263,job 348268
+DINO,author evaluation,,,,,handled by Chris

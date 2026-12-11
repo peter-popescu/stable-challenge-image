@@ -1,0 +1,77 @@
+{
+  "data_sha256": "a5da94e1e90b6c62ce325706c8e9046bb3bd94231a621754d6eb76952fe367e4",
+  "matched_config": {
+    "seed": 42,
+    "epochs": 400,
+    "batch_size": 128,
+    "workers": 0,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 10,
+    "lamb": 0.005,
+    "n_slices": 1024,
+    "global_views": 2,
+    "local_views": 2,
+    "local_size": 48,
+    "global_scale": [
+      0.6,
+      1.0
+    ],
+    "local_scale": [
+      0.3,
+      0.6
+    ],
+    "jitter": 0.2,
+    "jitter_probability": 0.5,
+    "grayscale_probability": 0.05,
+    "horizontal_flip": 0.5,
+    "vertical_flip": 0.0,
+    "global_size": 96,
+    "crop_ratio": [
+      0.9,
+      1.1
+    ],
+    "jitter_hue": 0.02,
+    "jitter_contrast": 0.2,
+    "jitter_saturation": 0.2,
+    "blur_probability": 0.0,
+    "blur_kernel": 7,
+    "blur_sigma": [
+      0.1,
+      2.0
+    ],
+    "solarization_probability": 0.0,
+    "solarization_threshold": 128,
+    "backbone": "resnet18",
+    "stage_widths": [
+      40,
+      80,
+      160,
+      320
+    ],
+    "stage_depths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "readout": "gap",
+    "resource_metrics": true
+  },
+  "difference": {
+    "degradation_probability": {
+      "clean": null,
+      "degraded": 0.3
+    }
+  },
+  "sources": {
+    "clean": {
+      "path": "experiment_outputs/next-round/training/resnet18-tuned-400/epoch400/provenance.json",
+      "sha256": "dbfd245545855b30e6c2a1d16ab23b2b549986d2af141aee80c5d62481fff28c"
+    },
+    "degraded": {
+      "path": "/nbu/people/ppopescu/stable-challenge-image-next-round/resnet18-degradation-400/resolved.json",
+      "sha256": "9819ae4d1ecced88fd4c28b2ab9158132c2737ca17d8acf7fe76e328eb22e5bc"
+    }
+  }
+}

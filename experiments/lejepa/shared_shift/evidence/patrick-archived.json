@@ -1,0 +1,1301 @@
+{
+  "manifest": {
+    "source": "/nbu/people/averma59/ssl-encoders-handoff/manifest.json",
+    "sha256": "a35a84df9d14673dff9c344de2685e76d598c2e1e26f158d0a86e7bac18d79d3"
+  },
+  "fin_dl_s0_handoff": {
+    "source": "/nbu/people/averma59/ssl-encoders-handoff/fin-dl-s0/handoff.json",
+    "sha256": "980942657e383e80c285a366c959ebcbf649d150ec45216a0e8145a2873ba0f7",
+    "data": {
+      "run": "fin-dl-s0",
+      "objective": "hybrid",
+      "objective_detail": "MAE + 0.3 x LeJEPA (recon_weight=1.0, sigreg_weight=0.3, sigreg_lambda=0.02)",
+      "epochs": 1200,
+      "seed": 0,
+      "architecture": {
+        "img_size": 96,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "num_heads": 3,
+        "num_classes": 0,
+        "params": 4514112
+      },
+      "augmentation": {
+        "global_views": 2,
+        "global_size": 96,
+        "crop_min": 0.2,
+        "hflip": true,
+        "color_jitter_p": 0.8,
+        "grayscale_p": 0.2,
+        "rot90_p": 0.0,
+        "degrade_p": 0.3,
+        "degrade_ops": "applied to the uint8 view with probability degrade_p; one kind chosen uniformly, strength drawn uniformly: gaussian noise sigma U(0.02, 0.10) on [0,1] pixels; gaussian blur sigma U(0.5, 2.0), kernel 2*ceil(3*sigma)+1; or bilinear antialiased downsample of both sides by one factor U(0.33, 0.75), then bilinear back up (align_corners=False); result clamped to [0,1] and rounded back to uint8. JPEG is not used in training",
+        "transform_order": "random resized crop, hflip, rot90, color jitter, grayscale, degrade, normalize",
+        "local_views": 2,
+        "local_size": 48,
+        "local_crop_scale": [
+          0.05,
+          0.3
+        ],
+        "local_views_note": "local crops enter only the LeJEPA term, pulled toward the mean of the global views; MAE reconstruction uses the global views only"
+      },
+      "readout_native": "model.onnx: final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d, zero-padded to 1024; single unaugmented 96x96 input",
+      "readout_submitted": "model_zoom-flip.onnx: native readout averaged over 6 views: centre crops of 96/80/64 px (offset (96-s)//2), each resized to 96x96 with bilinear align_corners=False, plus each one mirrored left-right; no normalization before averaging",
+      "reported_score_zoom_flip": {
+        "score": 0.7996,
+        "in_domain": 0.8129,
+        "few_shot": 0.7863,
+        "id:eurosat": 0.9177,
+        "fs:eurosat": 0.9038,
+        "id:galaxy10": 0.7218,
+        "fs:galaxy10": 0.6717,
+        "id:imagenette": 0.7992,
+        "fs:imagenette": 0.7833
+      },
+      "reported_shift_zoom_flip": {
+        "clean": 0.7996,
+        "noise-0.05": 0.7882,
+        "noise-0.10": 0.7574,
+        "blur-1": 0.7963,
+        "blur-2": 0.784,
+        "lowres-48": 0.7952,
+        "lowres-32": 0.7848,
+        "jpeg-20": 0.6918,
+        "mean": 0.7711
+      },
+      "score_source": "runs/final_clean.txt (challenge_score.py) and runs/final_shift.txt (shift_score.py from origin/patch-swav), on model_zoom-flip.onnx",
+      "native_readout_score": null,
+      "training_log_final_probe_loo_acc_all_750": 0.7906666666666666,
+      "training_gpu_hours_logged": 3.19,
+      "files": {
+        "encoder.pt": "438c89b692c5ecf159c1bcc23fdd4600c9ab3fefedf08c646970e751d39841e6",
+        "model.onnx": "9a8adde4fe1a8cfd0d5499edcbd605e6b9f97cff563b94fe1f1ec675587b4c62",
+        "model_zoom-flip.onnx": "8ffed909e43b32901031c6beb5d60f50535053adf42e452513e77bf44cdf480f",
+        "args.json": "06ffe9161e864f1a996f27315a415c33f96cacb9bcf8bf04564f2062f9545b1e",
+        "log.jsonl": "7b2662acaeba57e48533555d227c5982bad263fe056e8abf46ad1ba6ea01f968"
+      },
+      "encoder_pt_vs_onnx_max_abs_err": 1.9073486328125e-06,
+      "source_commit": "fc7168b31e1f5c989272d001be6301a01bebdb8d",
+      "source_uncommitted_changes": "M mae.sbatch",
+      "created": "2026-12-07T10:31:05"
+    }
+  },
+  "runs": {
+    "mae-e400": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/mae-e400",
+        "seed": 0,
+        "epochs": 400,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 20,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.0,
+        "gray": 0.0,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 0.0,
+        "recon_weight": 1.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 50,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/mae-e400/args.json",
+        "sha256": "c03c1cfa2680e674e261ae6ec0832086508b2fba15a27e7f1dd7937f57a16695"
+      },
+      "handoff_entry": {
+        "run": "mae-e400",
+        "objective": "mae",
+        "objective_detail": "MAE (pixel reconstruction, 75% mask, 4-block decoder)",
+        "epochs": 400,
+        "seed": 0,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.0,
+          "grayscale_p": 0.0
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.5398,
+          "in_domain": 0.5781,
+          "few_shot": 0.5015
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.8066,
+            "few_shot": 0.7434
+          },
+          "galaxy10": {
+            "in_domain": 0.3911,
+            "few_shot": 0.3085
+          },
+          "imagenette": {
+            "in_domain": 0.5367,
+            "few_shot": 0.4525
+          }
+        },
+        "score_source": "runs/step6_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.5413,
+        "files": {
+          "encoder.pt": "b509d339c3e3ce3dcadaa7e2106020c65ea1a7e4186992eedbdc994cfe3eab31",
+          "model.onnx": "a3f158ee09a6f794509709f1babf378694d2c78cdadb88fe62fc9d3de02522a2"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 1.9073486328125e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-e400/conditions/gap/results.json",
+          "sha256": "eec543c9bac131e7fd079d376395d0d265ba6cc2013e81e9f46d92f9ebed5025",
+          "dimensions": 192,
+          "fivefold": 0.5386666666666666,
+          "loo": 0.5413333333333333,
+          "fold_sd": 0.015916448515084447
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-e400/conditions/avgmaxstd/results.json",
+          "sha256": "e7bbbaa91323aa8cb3a57a685b95fa8a33eb2d39c5ba89fcc5fc1642bde044ae",
+          "dimensions": 576,
+          "fivefold": 0.5533333333333333,
+          "loo": 0.5546666666666666,
+          "fold_sd": 0.016329931618554536
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-e400/conditions/cls/results.json",
+          "sha256": "d3879812904999b9e388bd7bd8bd572c931a555722a193e7d8aca8402750dc80",
+          "dimensions": 192,
+          "fivefold": 0.5226666666666666,
+          "loo": 0.516,
+          "fold_sd": 0.035465162875387715
+        }
+      }
+    },
+    "mae-jit-e400": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/mae-jit-e400",
+        "seed": 0,
+        "epochs": 400,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 20,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 0.0,
+        "recon_weight": 1.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 50,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/mae-jit-e400/args.json",
+        "sha256": "4d9a6fb9429262c3fb04366eedfb698b4ee1d5e9e0dc32991af356d2e5273de5"
+      },
+      "handoff_entry": {
+        "run": "mae-jit-e400",
+        "objective": "mae",
+        "objective_detail": "MAE (pixel reconstruction, 75% mask, 4-block decoder)",
+        "epochs": 400,
+        "seed": 0,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.8,
+          "grayscale_p": 0.2
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.5198,
+          "in_domain": 0.546,
+          "few_shot": 0.4935
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.7778,
+            "few_shot": 0.7231
+          },
+          "galaxy10": {
+            "in_domain": 0.3468,
+            "few_shot": 0.2987
+          },
+          "imagenette": {
+            "in_domain": 0.5135,
+            "few_shot": 0.4588
+          }
+        },
+        "score_source": "runs/step7_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.5333,
+        "files": {
+          "encoder.pt": "67ef611f99c908c64c638a64c64eb068de43cab9380d83ee78a0de1919e9b567",
+          "model.onnx": "b632aaae8a184b699ddf20c6bfbfc93dabe549fb6d1a19c6b2305982ce1b7dbf"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 1.9073486328125e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-jit-e400/conditions/gap/results.json",
+          "sha256": "0a44a6939e2d60e4fc35769845f709ad4472eb1997a99bcccf6d4f04438739ea",
+          "dimensions": 192,
+          "fivefold": 0.5346666666666666,
+          "loo": 0.5333333333333333,
+          "fold_sd": 0.028828997747252883
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-jit-e400/conditions/avgmaxstd/results.json",
+          "sha256": "3432ee968d4b090cea0ebb3401c6d664b4e612fe8633509d09b4e7646258bfeb",
+          "dimensions": 576,
+          "fivefold": 0.544,
+          "loo": 0.536,
+          "fold_sd": 0.031832897030168845
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-jit-e400/conditions/cls/results.json",
+          "sha256": "1766f6d1f93ae45505e7e8d707c4e3372cb284ff6249e62cb0067fe07ee70f57",
+          "dimensions": 192,
+          "fivefold": 0.532,
+          "loo": 0.5133333333333333,
+          "fold_sd": 0.04506785008308152
+        }
+      }
+    },
+    "mae-dec4-e1600": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/mae-dec4-e1600",
+        "seed": 0,
+        "epochs": 1600,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 40,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "probe_every": 100,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/mae-dec4-e1600/args.json",
+        "sha256": "8ce8bc97e02365ed7fead2f85aa5747aecdbf3dd00bb8bd9a0e1f5dac165e282"
+      },
+      "handoff_entry": {
+        "run": "mae-dec4-e1600",
+        "objective": "mae",
+        "objective_detail": "MAE (pixel reconstruction, 75% mask, 4-block decoder)",
+        "epochs": 1600,
+        "seed": 0,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.0,
+          "grayscale_p": 0.0
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.5931,
+          "in_domain": 0.6254,
+          "few_shot": 0.5608
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.8395,
+            "few_shot": 0.7927
+          },
+          "galaxy10": {
+            "in_domain": 0.4073,
+            "few_shot": 0.3047
+          },
+          "imagenette": {
+            "in_domain": 0.6293,
+            "few_shot": 0.5849
+          }
+        },
+        "score_source": "runs/step5b_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.6,
+        "files": {
+          "encoder.pt": "48a430d5745de8c3cb0fdc63625191a3683c850e016e355331cc7ab683e5e9cc",
+          "model.onnx": "a6de67f5634b2d638255a04dc8cceaaf1132558e7c55a13fc1ca2f5ccfac7c17"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 2.384185791015625e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600/conditions/gap/results.json",
+          "sha256": "b5495612a1ff1fdf7b2ce5d3e1bf4ef8908219fc8a0d9ba733f671a91c2834c0",
+          "dimensions": 192,
+          "fivefold": 0.5933333333333334,
+          "loo": 0.6,
+          "fold_sd": 0.02357022603955161
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600/conditions/avgmaxstd/results.json",
+          "sha256": "3e8e072be5b440096c8a9428ed18aeda2083cc74b8784e02bd546f1ceaf4dec1",
+          "dimensions": 576,
+          "fivefold": 0.6026666666666667,
+          "loo": 0.6173333333333333,
+          "fold_sd": 0.025210227201585365
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600/conditions/cls/results.json",
+          "sha256": "bfaf874a58149f7d4a62a495e3dacd9f64e70cf2cc24363543ee94814122b343",
+          "dimensions": 192,
+          "fivefold": 0.5426666666666666,
+          "loo": 0.5613333333333334,
+          "fold_sd": 0.025210227201585358
+        }
+      }
+    },
+    "mae-dec4-e1600-s1": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/mae-dec4-e1600-s1",
+        "seed": 1,
+        "epochs": 1600,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 40,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "probe_every": 100,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/mae-dec4-e1600-s1/args.json",
+        "sha256": "590cae23c2f0d4868ef95c8c4027af284ad1cd7f95d58cf285266c5bfe51d3e5"
+      },
+      "handoff_entry": {
+        "run": "mae-dec4-e1600-s1",
+        "objective": "mae",
+        "objective_detail": "MAE (pixel reconstruction, 75% mask, 4-block decoder)",
+        "epochs": 1600,
+        "seed": 1,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.0,
+          "grayscale_p": 0.0
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": null,
+        "reported_score_per_domain": null,
+        "score_source": null,
+        "training_log_final_probe_loo_acc_all_750": 0.612,
+        "files": {
+          "encoder.pt": "da2a3fe40cb324f80c1b254be8cd57cf6cb57fb34967df6ace4c61511d29b55e",
+          "model.onnx": "b7a6613253144a22f31073b673dfd842296c64037280411f917bb98464b387d6"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 1.9073486328125e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600-s1/conditions/gap/results.json",
+          "sha256": "b48ca4e17f5f24a47102ab992c1a9b33d5363aeaf70b568f14a80f53d5b64d59",
+          "dimensions": 192,
+          "fivefold": 0.6053333333333333,
+          "loo": 0.612,
+          "fold_sd": 0.044820630170590944
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600-s1/conditions/avgmaxstd/results.json",
+          "sha256": "1e7a1b35425c8306b5f49f7c61f2da4fbfa31e9d7473a7611184be8bbe4dc6f5",
+          "dimensions": 576,
+          "fivefold": 0.616,
+          "loo": 0.612,
+          "fold_sd": 0.03386246693120078
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600-s1/conditions/cls/results.json",
+          "sha256": "6cd886b2980a0d16547784f07e758a051ee0a1f53eccef981dbc2636e0668197",
+          "dimensions": 192,
+          "fivefold": 0.5746666666666667,
+          "loo": 0.5786666666666667,
+          "fold_sd": 0.035714920629277
+        }
+      }
+    },
+    "mae-dec4-e1600-s2": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/mae-dec4-e1600-s2",
+        "seed": 2,
+        "epochs": 1600,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 40,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "probe_every": 100,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/mae-dec4-e1600-s2/args.json",
+        "sha256": "5ef8b4f69590e7d88f23717425379f8d806c4964899cec8252430b672ed0e483"
+      },
+      "handoff_entry": {
+        "run": "mae-dec4-e1600-s2",
+        "objective": "mae",
+        "objective_detail": "MAE (pixel reconstruction, 75% mask, 4-block decoder)",
+        "epochs": 1600,
+        "seed": 2,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.0,
+          "grayscale_p": 0.0
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": null,
+        "reported_score_per_domain": null,
+        "score_source": null,
+        "training_log_final_probe_loo_acc_all_750": 0.616,
+        "files": {
+          "encoder.pt": "830a4de0211606405f08774e9a9a3e8604c46eedbfcd3d908af4f5d84cc5fa01",
+          "model.onnx": "664a63413040a46ec2b7c6515b1213040d1caed8ccb830f3bade41eb8347bee9"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 2.384185791015625e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600-s2/conditions/gap/results.json",
+          "sha256": "c65be2362e287034df3651cc92a014696d84eda109d0d36e9c213d4212b4da4d",
+          "dimensions": 192,
+          "fivefold": 0.6,
+          "loo": 0.616,
+          "fold_sd": 0.034960294939005064
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600-s2/conditions/avgmaxstd/results.json",
+          "sha256": "408576a33446df2d936e6ac59850ba0c11e23619056bfb7471cfd094e89c0b84",
+          "dimensions": 576,
+          "fivefold": 0.6106666666666667,
+          "loo": 0.6066666666666667,
+          "fold_sd": 0.023851391759997728
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/mae-dec4-e1600-s2/conditions/cls/results.json",
+          "sha256": "2f05bcb8475ac51efa95936e12e5262470cb3129939342a9060fb84ead031c2d",
+          "dimensions": 192,
+          "fivefold": 0.5866666666666667,
+          "loo": 0.5893333333333334,
+          "fold_sd": 0.02867441755680873
+        }
+      }
+    },
+    "hyb-w03": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/hyb-w03",
+        "seed": 0,
+        "epochs": 400,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 20,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 0.3,
+        "recon_weight": 1.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 50,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/hyb-w03/args.json",
+        "sha256": "9b6994a38dd2c5a50fe044cb954e3588168a3b652e8ebee5a39a7690315a4554"
+      },
+      "handoff_entry": {
+        "run": "hyb-w03",
+        "objective": "hybrid",
+        "objective_detail": "MAE + 0.3 x LeJEPA (recon_weight=1, sigreg_weight=0.3, sigreg_lambda=0.02)",
+        "epochs": 400,
+        "seed": 0,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.8,
+          "grayscale_p": 0.2
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.7093,
+          "in_domain": 0.7226,
+          "few_shot": 0.696
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.856,
+            "few_shot": 0.8259
+          },
+          "galaxy10": {
+            "in_domain": 0.6169,
+            "few_shot": 0.5987
+          },
+          "imagenette": {
+            "in_domain": 0.695,
+            "few_shot": 0.6635
+          }
+        },
+        "score_source": "runs/step6_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.7,
+        "files": {
+          "encoder.pt": "76aaf0ed33500b93cbf4391a9c934745447298d79aea51f4bda524e04bb6be48",
+          "model.onnx": "e14488e750a6b3e47253adeee21a460741dde0ddf91ce917244a5076ea497617"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 2.7418136596679688e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03/conditions/gap/results.json",
+          "sha256": "3bc68404f16a7dff9bcb1a60d4057561430fbaebe05ac6c1d74a41dd12fe99bf",
+          "dimensions": 192,
+          "fivefold": 0.7146666666666667,
+          "loo": 0.7,
+          "fold_sd": 0.012823589374447554
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03/conditions/avgmaxstd/results.json",
+          "sha256": "72c71a1800a7e297422ac8f3a73d4b20950047b024cb1862c2d5dcac2dc18460",
+          "dimensions": 576,
+          "fivefold": 0.7013333333333334,
+          "loo": 0.696,
+          "fold_sd": 0.012823589374447553
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03/conditions/cls/results.json",
+          "sha256": "8517671354b3fb137f3e2262e4fcdef19c2909167b6880f807f47e3d94cd45fc",
+          "dimensions": 192,
+          "fivefold": 0.6826666666666666,
+          "loo": 0.6906666666666667,
+          "fold_sd": 0.0229007520497569
+        }
+      }
+    },
+    "hyb-w03-s1": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/hyb-w03-s1",
+        "seed": 1,
+        "epochs": 400,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 20,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 0.3,
+        "recon_weight": 1.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 50,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/hyb-w03-s1/args.json",
+        "sha256": "2e4b140a7fec5b5999e7d58818699f253caec3e9b30dccc06d6cc1b6cca72459"
+      },
+      "handoff_entry": {
+        "run": "hyb-w03-s1",
+        "objective": "hybrid",
+        "objective_detail": "MAE + 0.3 x LeJEPA (recon_weight=1, sigreg_weight=0.3, sigreg_lambda=0.02)",
+        "epochs": 400,
+        "seed": 1,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.8,
+          "grayscale_p": 0.2
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.718,
+          "in_domain": 0.7347,
+          "few_shot": 0.7013
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.856,
+            "few_shot": 0.8245
+          },
+          "galaxy10": {
+            "in_domain": 0.6492,
+            "few_shot": 0.5962
+          },
+          "imagenette": {
+            "in_domain": 0.6988,
+            "few_shot": 0.6833
+          }
+        },
+        "score_source": "runs/step7_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.716,
+        "files": {
+          "encoder.pt": "e3993a96732925678b83081c1bf3e5585689f8d0bafc0457fe4f9c3e1f02259d",
+          "model.onnx": "09a1e74a102971634bf77d951cf3cb056c3d2def7c176de379216676d5725f51"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 2.384185791015625e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-s1/conditions/gap/results.json",
+          "sha256": "278fa4c101d432801ae4817eccb2dbf1c419713ecc45b462b68c4f2ac41784f9",
+          "dimensions": 192,
+          "fivefold": 0.7186666666666667,
+          "loo": 0.716,
+          "fold_sd": 0.012823589374447563
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-s1/conditions/avgmaxstd/results.json",
+          "sha256": "1f8d9db786e75a93bf7e086b38317ca35c125a395f03d2992c0f8b57ac55bbb4",
+          "dimensions": 576,
+          "fivefold": 0.7173333333333334,
+          "loo": 0.7133333333333334,
+          "fold_sd": 0.013824294235551815
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-s1/conditions/cls/results.json",
+          "sha256": "f58de5ecf238711ec2694f0e976beb153a3e07eb0aa58748dcd26bbaa95b0019",
+          "dimensions": 192,
+          "fivefold": 0.6373333333333333,
+          "loo": 0.6506666666666666,
+          "fold_sd": 0.03546516287538771
+        }
+      }
+    },
+    "hyb-w03-s2": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/hyb-w03-s2",
+        "seed": 2,
+        "epochs": 400,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 20,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 0.3,
+        "recon_weight": 1.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 50,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/hyb-w03-s2/args.json",
+        "sha256": "3be545ae79f511d66a72038d3ae4460d66102f1937c65f75ad5123598c3abda6"
+      },
+      "handoff_entry": {
+        "run": "hyb-w03-s2",
+        "objective": "hybrid",
+        "objective_detail": "MAE + 0.3 x LeJEPA (recon_weight=1, sigreg_weight=0.3, sigreg_lambda=0.02)",
+        "epochs": 400,
+        "seed": 2,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.8,
+          "grayscale_p": 0.2
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.7347,
+          "in_domain": 0.7545,
+          "few_shot": 0.715
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.8683,
+            "few_shot": 0.8357
+          },
+          "galaxy10": {
+            "in_domain": 0.6653,
+            "few_shot": 0.6157
+          },
+          "imagenette": {
+            "in_domain": 0.7297,
+            "few_shot": 0.6937
+          }
+        },
+        "score_source": "runs/step7_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.7387,
+        "files": {
+          "encoder.pt": "697533a4cbfa15f117a23d4038f7cc3bc98ce04b4c1d7de00bab3631f15eceb9",
+          "model.onnx": "b87bd7062149af4c0c72c6d2b75463654edb51deba53ec5dd6d4d94c8a8a1e94"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 2.086162567138672e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-s2/conditions/gap/results.json",
+          "sha256": "ec9efca457294b0a2cba4aee2f46051394f678e767617376e1b4312b00c972e3",
+          "dimensions": 192,
+          "fivefold": 0.7466666666666667,
+          "loo": 0.7386666666666667,
+          "fold_sd": 0.024037008503093257
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-s2/conditions/avgmaxstd/results.json",
+          "sha256": "4918a2ff31f5f54bfe75b651692699f57d078c5265c999f1034bd0a1e66a8722",
+          "dimensions": 576,
+          "fivefold": 0.74,
+          "loo": 0.7346666666666667,
+          "fold_sd": 0.0210818510677892
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-s2/conditions/cls/results.json",
+          "sha256": "4fe39a45bf2b76d40bc2d31696779c3e521335205e0c2da5f36e19fef1a71ec7",
+          "dimensions": 192,
+          "fivefold": 0.6733333333333333,
+          "loo": 0.6906666666666667,
+          "fold_sd": 0.045460605656619496
+        }
+      }
+    },
+    "hyb-w03-e1600": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/hyb-w03-e1600",
+        "seed": 0,
+        "epochs": 1600,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 40,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 0.3,
+        "recon_weight": 1.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 100,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/hyb-w03-e1600/args.json",
+        "sha256": "2a6323fd7c9ea79d14145cef72851ca1bbfc9941f6a453c8865758ca252205b3"
+      },
+      "handoff_entry": {
+        "run": "hyb-w03-e1600",
+        "objective": "hybrid",
+        "objective_detail": "MAE + 0.3 x LeJEPA (recon_weight=1, sigreg_weight=0.3, sigreg_lambda=0.02)",
+        "epochs": 1600,
+        "seed": 0,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.8,
+          "grayscale_p": 0.2
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.7926,
+          "in_domain": 0.8023,
+          "few_shot": 0.7829
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.9218,
+            "few_shot": 0.9017
+          },
+          "galaxy10": {
+            "in_domain": 0.6976,
+            "few_shot": 0.6679
+          },
+          "imagenette": {
+            "in_domain": 0.7876,
+            "few_shot": 0.7789
+          }
+        },
+        "score_source": "runs/step7_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.796,
+        "files": {
+          "encoder.pt": "9f7810853db05de32b2f8e8660c93a522e6f46c445f7f104ee52357622a42553",
+          "model.onnx": "0560428d6f88c9ded5a4e6cd25d2e868d15b9318cccda35eaf44ed827ea42077"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 2.2798776626586914e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-e1600/conditions/gap/results.json",
+          "sha256": "a4483af76ab1095dd9c785dce21ba2f6b8add6affd1baf13af6d8726b808603a",
+          "dimensions": 192,
+          "fivefold": 0.8066666666666666,
+          "loo": 0.796,
+          "fold_sd": 0.036514837167011045
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-e1600/conditions/avgmaxstd/results.json",
+          "sha256": "b22565e1fbd8fcf290f94c821fa6372febd1f43b498f54364aef1482aa7cc39f",
+          "dimensions": 576,
+          "fivefold": 0.7933333333333333,
+          "loo": 0.792,
+          "fold_sd": 0.03681787005729088
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/hyb-w03-e1600/conditions/cls/results.json",
+          "sha256": "0b7f3e8a0b91bd9e2884ad55bfc6756b7bea949e73a773d4152e9c7991c39d85",
+          "dimensions": 192,
+          "fivefold": 0.74,
+          "loo": 0.732,
+          "fold_sd": 0.024494897427831796
+        }
+      }
+    },
+    "lejepa-only": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/lejepa-only",
+        "seed": 0,
+        "epochs": 400,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 20,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 1.0,
+        "recon_weight": 0.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 50,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/lejepa-only/args.json",
+        "sha256": "41033490d758622e0ef60c2f1bd1d1024a97e53c76343a982b7e1e659e66d2b2"
+      },
+      "handoff_entry": {
+        "run": "lejepa-only",
+        "objective": "lejepa",
+        "objective_detail": "LeJEPA only (2-view invariance + 0.02*SIGReg; recon_weight=0)",
+        "epochs": 400,
+        "seed": 0,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.8,
+          "grayscale_p": 0.2
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.6812,
+          "in_domain": 0.6937,
+          "few_shot": 0.6687
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.8272,
+            "few_shot": 0.8031
+          },
+          "galaxy10": {
+            "in_domain": 0.6169,
+            "few_shot": 0.6041
+          },
+          "imagenette": {
+            "in_domain": 0.6371,
+            "few_shot": 0.5987
+          }
+        },
+        "score_source": "runs/step6_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.6933,
+        "files": {
+          "encoder.pt": "98676b2672955063d44aef65b5b273e94cd8e9ecc46d3e34dfbad0cf237abcf4",
+          "model.onnx": "b372e2e9c616f8ba216faa5c9c1d1a72a717f482404d1e59e8b14c02a8db0d02"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 2.86102294921875e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only/conditions/gap/results.json",
+          "sha256": "ac0b3b2a2e780d0afa99e425ed5453d37550fa7093963890bfbce6979e89d4ac",
+          "dimensions": 192,
+          "fivefold": 0.6986666666666667,
+          "loo": 0.6933333333333334,
+          "fold_sd": 0.034448028487370164
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only/conditions/avgmaxstd/results.json",
+          "sha256": "0167401d4b605ec2fa4d9e0758adb20e511df6294f19256e8277f4c80ce88090",
+          "dimensions": 576,
+          "fivefold": 0.6786666666666666,
+          "loo": 0.6773333333333333,
+          "fold_sd": 0.03313272970610449
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only/conditions/cls/results.json",
+          "sha256": "e802a1ec9a1239dc708a4cf067ef77531f38282042779b3e112ad1cc83d096f9",
+          "dimensions": 192,
+          "fivefold": 0.6146666666666667,
+          "loo": 0.5986666666666667,
+          "fold_sd": 0.03069563848859025
+        }
+      }
+    },
+    "lejepa-only-e1600": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/lejepa-only-e1600",
+        "seed": 0,
+        "epochs": 1600,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 40,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 1.0,
+        "recon_weight": 0.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 100,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/lejepa-only-e1600/args.json",
+        "sha256": "3e77ee5029bbddc008ae81c8dd81ef0762145a2540bdf0523d01229ef0e3531c"
+      },
+      "handoff_entry": {
+        "run": "lejepa-only-e1600",
+        "objective": "lejepa",
+        "objective_detail": "LeJEPA only (2-view invariance + 0.02*SIGReg; recon_weight=0)",
+        "epochs": 1600,
+        "seed": 0,
+        "augmentation": {
+          "crop_min": 0.2,
+          "hflip": true,
+          "color_jitter_p": 0.8,
+          "grayscale_p": 0.2
+        },
+        "readout": "final LayerNorm output, mean over 144 patch tokens (CLS excluded), 192-d; model.onnx zero-pads to 1024",
+        "reported_score": {
+          "score": 0.7725,
+          "in_domain": 0.7865,
+          "few_shot": 0.7586
+        },
+        "reported_score_per_domain": {
+          "eurosat": {
+            "in_domain": 0.9012,
+            "few_shot": 0.872
+          },
+          "galaxy10": {
+            "in_domain": 0.6976,
+            "few_shot": 0.6833
+          },
+          "imagenette": {
+            "in_domain": 0.7606,
+            "few_shot": 0.7204
+          }
+        },
+        "score_source": "runs/step7_scores.txt (challenge_score.py on model.onnx)",
+        "training_log_final_probe_loo_acc_all_750": 0.7813,
+        "files": {
+          "encoder.pt": "ce0b2d7a0e27d90cd1bdd9d53abc6bd8aa5f15dcd925d41256e363551b39fa07",
+          "model.onnx": "8b76a0b52f1062a315656c98a6a88ff166b4d73d4581b0c964874787e25eea7e"
+        },
+        "encoder_pt_vs_onnx_max_abs_err": 3.933906555175781e-06
+      },
+      "readouts": {
+        "gap": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only-e1600/conditions/gap/results.json",
+          "sha256": "e9622cda27ca0aefea6896e1a844c997d18f8e3e1f920ba538847defce9f6697",
+          "dimensions": 192,
+          "fivefold": 0.7813333333333333,
+          "loo": 0.7813333333333333,
+          "fold_sd": 0.017256238807393035
+        },
+        "avgmaxstd": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only-e1600/conditions/avgmaxstd/results.json",
+          "sha256": "f2f5f744bdf76953458f4ce1d515f0cf8e81ef94158f0d9721a7ffc4a89d8255",
+          "dimensions": 576,
+          "fivefold": 0.78,
+          "loo": 0.772,
+          "fold_sd": 0.02538591035287969
+        },
+        "cls": {
+          "source": "/nbu/people/ppopescu/stable-challenge-image-next-round/cnn-round/patrick/lejepa-only-e1600/conditions/cls/results.json",
+          "sha256": "59ef6fdf4ed4b410903be9a8c2fd6fcb3fdbd2427b41a426ffec37afef3530dd",
+          "dimensions": 192,
+          "fivefold": 0.6773333333333333,
+          "loo": 0.6786666666666666,
+          "fold_sd": 0.039044134571590186
+        }
+      }
+    },
+    "fin-dl-s0": {
+      "args": {
+        "data": "data/train.parquet",
+        "out": "runs/fin-dl-s0",
+        "seed": 0,
+        "epochs": 1200,
+        "batch_size": 256,
+        "lr": 0.001,
+        "min_lr": 1e-05,
+        "warmup_epochs": 40,
+        "weight_decay": 0.05,
+        "crop_min": 0.2,
+        "jitter": 0.8,
+        "gray": 0.2,
+        "rot90": 0.0,
+        "degrade": 0.3,
+        "mask_ratio": 0.75,
+        "no_norm_pix": false,
+        "patch_size": 8,
+        "embed_dim": 192,
+        "depth": 10,
+        "heads": 3,
+        "dec_dim": 256,
+        "dec_depth": 4,
+        "dec_heads": 8,
+        "pool": "mean",
+        "feature_layers": "",
+        "sigreg_weight": 0.3,
+        "recon_weight": 1.0,
+        "sigreg_lambda": 0.02,
+        "views": 2,
+        "local_views": 2,
+        "local_size": 48,
+        "local_crop": [
+          0.05,
+          0.3
+        ],
+        "proj_hidden": 1024,
+        "proj_dim": 256,
+        "slices": 1024,
+        "probe_every": 100,
+        "workers": 6,
+        "no_amp": false,
+        "smoke": false
+      },
+      "args_provenance": {
+        "source": "/nbu/people/averma59/ssl-encoders-handoff/fin-dl-s0/args.json",
+        "sha256": "06ffe9161e864f1a996f27315a415c33f96cacb9bcf8bf04564f2062f9545b1e"
+      },
+      "handoff_entry": {
+        "run": "fin-dl-s0",
+        "path": "fin-dl-s0",
+        "seed": 0,
+        "epochs": 1200,
+        "architecture": "ViT-Tiny/8 (embed 192, depth 10, 3 heads), MAE + SIGReg hybrid",
+        "files": {
+          "encoder.pt": "438c89b692c5ecf159c1bcc23fdd4600c9ab3fefedf08c646970e751d39841e6",
+          "model.onnx": "9a8adde4fe1a8cfd0d5499edcbd605e6b9f97cff563b94fe1f1ec675587b4c62",
+          "model_zoom-flip.onnx": "8ffed909e43b32901031c6beb5d60f50535053adf42e452513e77bf44cdf480f",
+          "args.json": "06ffe9161e864f1a996f27315a415c33f96cacb9bcf8bf04564f2062f9545b1e",
+          "log.jsonl": "7b2662acaeba57e48533555d227c5982bad263fe056e8abf46ad1ba6ea01f968"
+        },
+        "reported_score_zoom_flip": {
+          "score": 0.7996,
+          "in_domain": 0.8129,
+          "few_shot": 0.7863,
+          "id:eurosat": 0.9177,
+          "fs:eurosat": 0.9038,
+          "id:galaxy10": 0.7218,
+          "fs:galaxy10": 0.6717,
+          "id:imagenette": 0.7992,
+          "fs:imagenette": 0.7833
+        },
+        "reported_shift_zoom_flip": {
+          "clean": 0.7996,
+          "noise-0.05": 0.7882,
+          "noise-0.10": 0.7574,
+          "blur-1": 0.7963,
+          "blur-2": 0.784,
+          "lowres-48": 0.7952,
+          "lowres-32": 0.7848,
+          "jpeg-20": 0.6918,
+          "mean": 0.7711
+        },
+        "score_protocol": "runs/final_clean.txt (challenge_score.py) and runs/final_shift.txt (shift_score.py from origin/patch-swav), on model_zoom-flip.onnx",
+        "source_commit": "fc7168b31e1f5c989272d001be6301a01bebdb8d"
+      }
+    }
+  }
+}

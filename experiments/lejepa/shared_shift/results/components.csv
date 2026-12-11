@@ -1,0 +1,541 @@
+model,condition,domain,C_style_pct,domain_LOO_pct,10shot_pct
+lejepa-clean-gap,clean,macro over domains,73.570254,75.254009,71.886499
+lejepa-clean-gap,clean,eurosat,,86.831276,83.741259
+lejepa-clean-gap,clean,galaxy10,,62.096774,56.698113
+lejepa-clean-gap,clean,imagenette,,76.833977,75.220126
+lejepa-clean-gap,noise-0.05,macro over domains,63.173732,65.643985,60.703479
+lejepa-clean-gap,noise-0.05,eurosat,,66.666667,60.034965
+lejepa-clean-gap,noise-0.05,galaxy10,,58.064516,52.924528
+lejepa-clean-gap,noise-0.05,imagenette,,72.200772,69.150943
+lejepa-clean-gap,noise-0.10,macro over domains,54.21672,56.732249,51.701192
+lejepa-clean-gap,noise-0.10,eurosat,,55.967078,53.216783
+lejepa-clean-gap,noise-0.10,galaxy10,,53.225806,44.622642
+lejepa-clean-gap,noise-0.10,imagenette,,61.003861,57.264151
+lejepa-clean-gap,blur-1,macro over domains,72.745574,74.770516,70.720632
+lejepa-clean-gap,blur-1,eurosat,,87.242798,83.671329
+lejepa-clean-gap,blur-1,galaxy10,,63.709677,57.578616
+lejepa-clean-gap,blur-1,imagenette,,73.359073,70.91195
+lejepa-clean-gap,blur-2,macro over domains,59.591519,63.189796,55.993242
+lejepa-clean-gap,blur-2,eurosat,,79.012346,73.986014
+lejepa-clean-gap,blur-2,galaxy10,,57.66129,48.36478
+lejepa-clean-gap,blur-2,imagenette,,52.895753,45.628931
+lejepa-clean-gap,lowres-48,macro over domains,69.005592,70.956237,67.054947
+lejepa-clean-gap,lowres-48,eurosat,,83.539095,81.888112
+lejepa-clean-gap,lowres-48,galaxy10,,63.306452,55.786164
+lejepa-clean-gap,lowres-48,imagenette,,66.023166,63.490566
+lejepa-clean-gap,lowres-32,macro over domains,65.286757,68.154257,62.419258
+lejepa-clean-gap,lowres-32,eurosat,,80.658436,75.874126
+lejepa-clean-gap,lowres-32,galaxy10,,60.483871,52.924528
+lejepa-clean-gap,lowres-32,imagenette,,63.320463,58.459119
+lejepa-clean-gap,jpeg-20,macro over domains,66.107076,68.641927,63.572224
+lejepa-clean-gap,jpeg-20,eurosat,,75.308642,70.559441
+lejepa-clean-gap,jpeg-20,galaxy10,,57.258065,48.647799
+lejepa-clean-gap,jpeg-20,imagenette,,73.359073,71.509434
+lejepa-clean-gap,seven-shift mean,macro over domains,64.303853,66.869852,61.737853
+lejepa-clean-gap,seven-shift mean,eurosat,,75.485009,71.318681
+lejepa-clean-gap,seven-shift mean,galaxy10,,59.101382,51.549865
+lejepa-clean-gap,seven-shift mean,imagenette,,66.023166,62.345013
+lejepa-degraded-gap,clean,macro over domains,73.135143,74.350874,71.919412
+lejepa-degraded-gap,clean,eurosat,,83.950617,80.034965
+lejepa-degraded-gap,clean,galaxy10,,66.129032,64.937107
+lejepa-degraded-gap,clean,imagenette,,72.972973,70.786164
+lejepa-degraded-gap,noise-0.05,macro over domains,71.980401,73.40466,70.556142
+lejepa-degraded-gap,noise-0.05,eurosat,,82.304527,77.517483
+lejepa-degraded-gap,noise-0.05,galaxy10,,65.322581,64.874214
+lejepa-degraded-gap,noise-0.05,imagenette,,72.586873,69.27673
+lejepa-degraded-gap,noise-0.10,macro over domains,70.925292,72.18704,69.663544
+lejepa-degraded-gap,noise-0.10,eurosat,,79.423868,75.594406
+lejepa-degraded-gap,noise-0.10,galaxy10,,65.322581,64.025157
+lejepa-degraded-gap,noise-0.10,imagenette,,71.814672,69.371069
+lejepa-degraded-gap,blur-1,macro over domains,72.930473,74.591504,71.269443
+lejepa-degraded-gap,blur-1,eurosat,,82.304527,79.72028
+lejepa-degraded-gap,blur-1,galaxy10,,67.33871,64.591195
+lejepa-degraded-gap,blur-1,imagenette,,74.131274,69.496855
+lejepa-degraded-gap,blur-2,macro over domains,70.66696,72.730029,68.603891
+lejepa-degraded-gap,blur-2,eurosat,,81.069959,76.503497
+lejepa-degraded-gap,blur-2,galaxy10,,64.919355,61.698113
+lejepa-degraded-gap,blur-2,imagenette,,72.200772,67.610063
+lejepa-degraded-gap,lowres-48,macro over domains,72.642295,74.336869,70.947721
+lejepa-degraded-gap,lowres-48,eurosat,,82.716049,78.566434
+lejepa-degraded-gap,lowres-48,galaxy10,,66.935484,64.496855
+lejepa-degraded-gap,lowres-48,imagenette,,73.359073,69.779874
+lejepa-degraded-gap,lowres-32,macro over domains,71.207731,73.13602,69.279442
+lejepa-degraded-gap,lowres-32,eurosat,,81.481481,76.643357
+lejepa-degraded-gap,lowres-32,galaxy10,,65.725806,62.830189
+lejepa-degraded-gap,lowres-32,imagenette,,72.200772,68.36478
+lejepa-degraded-gap,jpeg-20,macro over domains,71.323573,72.819478,69.827667
+lejepa-degraded-gap,jpeg-20,eurosat,,77.777778,75.174825
+lejepa-degraded-gap,jpeg-20,galaxy10,,66.935484,64.465409
+lejepa-degraded-gap,jpeg-20,imagenette,,73.745174,69.842767
+lejepa-degraded-gap,seven-shift mean,macro over domains,71.668104,73.315086,70.021121
+lejepa-degraded-gap,seven-shift mean,eurosat,,81.01117,77.102897
+lejepa-degraded-gap,seven-shift mean,galaxy10,,66.071429,63.854447
+lejepa-degraded-gap,seven-shift mean,imagenette,,72.862659,69.10602
+lejepa-final-flip-raw,clean,macro over domains,76.3773,77.816246,74.938353
+lejepa-final-flip-raw,clean,eurosat,,87.242798,85.34965
+lejepa-final-flip-raw,clean,galaxy10,,69.758065,66.352201
+lejepa-final-flip-raw,clean,imagenette,,76.447876,73.113208
+lejepa-final-flip-raw,noise-0.05,macro over domains,75.506908,77.433089,73.580727
+lejepa-final-flip-raw,noise-0.05,eurosat,,86.831276,82.062937
+lejepa-final-flip-raw,noise-0.05,galaxy10,,70.564516,66.540881
+lejepa-final-flip-raw,noise-0.05,imagenette,,74.903475,72.138365
+lejepa-final-flip-raw,noise-0.10,macro over domains,72.829295,74.311447,71.347143
+lejepa-final-flip-raw,noise-0.10,eurosat,,81.481481,78.286713
+lejepa-final-flip-raw,noise-0.10,galaxy10,,66.935484,64.496855
+lejepa-final-flip-raw,noise-0.10,imagenette,,74.517375,71.257862
+lejepa-final-flip-raw,blur-1,macro over domains,75.926072,77.567498,74.284646
+lejepa-final-flip-raw,blur-1,eurosat,,86.831276,83.986014
+lejepa-final-flip-raw,blur-1,galaxy10,,70.967742,66.509434
+lejepa-final-flip-raw,blur-1,imagenette,,74.903475,72.358491
+lejepa-final-flip-raw,blur-2,macro over domains,73.026353,74.905457,71.147249
+lejepa-final-flip-raw,blur-2,eurosat,,84.773663,80.13986
+lejepa-final-flip-raw,blur-2,galaxy10,,67.741935,64.27673
+lejepa-final-flip-raw,blur-2,imagenette,,72.200772,69.025157
+lejepa-final-flip-raw,lowres-48,macro over domains,75.493497,76.903929,74.083066
+lejepa-final-flip-raw,lowres-48,eurosat,,87.242798,83.601399
+lejepa-final-flip-raw,lowres-48,galaxy10,,68.951613,66.72956
+lejepa-final-flip-raw,lowres-48,imagenette,,74.517375,71.918239
+lejepa-final-flip-raw,lowres-32,macro over domains,73.572862,75.151617,71.994107
+lejepa-final-flip-raw,lowres-32,eurosat,,83.950617,80.699301
+lejepa-final-flip-raw,lowres-32,galaxy10,,68.145161,65.220126
+lejepa-final-flip-raw,lowres-32,imagenette,,73.359073,70.062893
+lejepa-final-flip-raw,jpeg-20,macro over domains,73.385428,75.109247,71.661609
+lejepa-final-flip-raw,jpeg-20,eurosat,,81.893004,78.286713
+lejepa-final-flip-raw,jpeg-20,galaxy10,,68.145161,64.716981
+lejepa-final-flip-raw,jpeg-20,imagenette,,75.289575,71.981132
+lejepa-final-flip-raw,seven-shift mean,macro over domains,74.248631,75.911755,72.585507
+lejepa-final-flip-raw,seven-shift mean,eurosat,,84.714874,81.008991
+lejepa-final-flip-raw,seven-shift mean,galaxy10,,68.778802,65.498652
+lejepa-final-flip-raw,seven-shift mean,imagenette,,74.241589,71.248877
+mae-fin-dl-zoom-flip,clean,macro over domains,79.959584,81.289916,78.629253
+mae-fin-dl-zoom-flip,clean,eurosat,,91.769547,90.384615
+mae-fin-dl-zoom-flip,clean,galaxy10,,72.177419,67.169811
+mae-fin-dl-zoom-flip,clean,imagenette,,79.92278,78.333333
+mae-fin-dl-zoom-flip,noise-0.05,macro over domains,78.819058,80.340758,77.297357
+mae-fin-dl-zoom-flip,noise-0.05,eurosat,,90.534979,87.552448
+mae-fin-dl-zoom-flip,noise-0.05,galaxy10,,70.564516,66.761006
+mae-fin-dl-zoom-flip,noise-0.05,imagenette,,79.92278,77.578616
+mae-fin-dl-zoom-flip,noise-0.10,macro over domains,75.740837,77.605394,73.876281
+mae-fin-dl-zoom-flip,noise-0.10,eurosat,,84.36214,80.874126
+mae-fin-dl-zoom-flip,noise-0.10,galaxy10,,68.145161,64.622642
+mae-fin-dl-zoom-flip,noise-0.10,imagenette,,80.30888,76.132075
+mae-fin-dl-zoom-flip,blur-1,macro over domains,79.627586,80.755224,78.499949
+mae-fin-dl-zoom-flip,blur-1,eurosat,,91.358025,90.27972
+mae-fin-dl-zoom-flip,blur-1,galaxy10,,71.370968,67.389937
+mae-fin-dl-zoom-flip,blur-1,imagenette,,79.53668,77.830189
+mae-fin-dl-zoom-flip,blur-2,macro over domains,78.399573,79.960367,76.83878
+mae-fin-dl-zoom-flip,blur-2,eurosat,,90.534979,88.881119
+mae-fin-dl-zoom-flip,blur-2,galaxy10,,70.967742,66.981132
+mae-fin-dl-zoom-flip,blur-2,imagenette,,78.378378,74.654088
+mae-fin-dl-zoom-flip,lowres-48,macro over domains,79.524162,80.632232,78.416091
+mae-fin-dl-zoom-flip,lowres-48,eurosat,,91.358025,90.27972
+mae-fin-dl-zoom-flip,lowres-48,galaxy10,,71.774194,67.924528
+mae-fin-dl-zoom-flip,lowres-48,imagenette,,78.764479,77.044025
+mae-fin-dl-zoom-flip,lowres-32,macro over domains,78.476236,79.719914,77.232558
+mae-fin-dl-zoom-flip,lowres-32,eurosat,,91.358025,89.370629
+mae-fin-dl-zoom-flip,lowres-32,galaxy10,,70.967742,66.981132
+mae-fin-dl-zoom-flip,lowres-32,imagenette,,76.833977,75.345912
+mae-fin-dl-zoom-flip,jpeg-20,macro over domains,69.182197,72.490634,65.873759
+mae-fin-dl-zoom-flip,jpeg-20,eurosat,,78.1893,71.048951
+mae-fin-dl-zoom-flip,jpeg-20,galaxy10,,61.290323,51.918239
+mae-fin-dl-zoom-flip,jpeg-20,imagenette,,77.992278,74.654088
+mae-fin-dl-zoom-flip,seven-shift mean,macro over domains,77.10995,78.78636,75.433539
+mae-fin-dl-zoom-flip,seven-shift mean,eurosat,,88.24221,85.46953
+mae-fin-dl-zoom-flip,seven-shift mean,galaxy10,,69.297235,64.654088
+mae-fin-dl-zoom-flip,seven-shift mean,imagenette,,78.819636,76.176999
+lejepa-clean-multiscale,clean,macro over domains,74.744637,76.331866,73.157409
+lejepa-clean-multiscale,clean,eurosat,,88.065844,84.755245
+lejepa-clean-multiscale,clean,galaxy10,,63.709677,58.930818
+lejepa-clean-multiscale,clean,imagenette,,77.220077,75.786164
+lejepa-clean-multiscale,noise-0.05,macro over domains,64.036102,66.033383,62.038821
+lejepa-clean-multiscale,noise-0.05,eurosat,,64.609053,62.657343
+lejepa-clean-multiscale,noise-0.05,galaxy10,,61.290323,53.899371
+lejepa-clean-multiscale,noise-0.05,imagenette,,72.200772,69.559748
+lejepa-clean-multiscale,noise-0.10,macro over domains,55.506142,57.938806,53.073478
+lejepa-clean-multiscale,noise-0.10,eurosat,,57.201646,54.440559
+lejepa-clean-multiscale,noise-0.10,galaxy10,,54.83871,45.566038
+lejepa-clean-multiscale,noise-0.10,imagenette,,61.776062,59.213836
+lejepa-clean-multiscale,blur-1,macro over domains,72.921177,75.030682,70.811673
+lejepa-clean-multiscale,blur-1,eurosat,,87.654321,84.51049
+lejepa-clean-multiscale,blur-1,galaxy10,,63.306452,58.27044
+lejepa-clean-multiscale,blur-1,imagenette,,74.131274,69.654088
+lejepa-clean-multiscale,blur-2,macro over domains,60.573701,63.575897,57.571506
+lejepa-clean-multiscale,blur-2,eurosat,,79.012346,74.475524
+lejepa-clean-multiscale,blur-2,galaxy10,,57.66129,49.716981
+lejepa-clean-multiscale,blur-2,imagenette,,54.054054,48.522013
+lejepa-clean-multiscale,lowres-48,macro over domains,69.555377,71.616509,67.494246
+lejepa-clean-multiscale,lowres-48,eurosat,,85.185185,82.797203
+lejepa-clean-multiscale,lowres-48,galaxy10,,62.096774,56.163522
+lejepa-clean-multiscale,lowres-48,imagenette,,67.567568,63.522013
+lejepa-clean-multiscale,lowres-32,macro over domains,65.311808,66.947522,63.676093
+lejepa-clean-multiscale,lowres-32,eurosat,,80.246914,76.468531
+lejepa-clean-multiscale,lowres-32,galaxy10,,57.66129,55.157233
+lejepa-clean-multiscale,lowres-32,imagenette,,62.934363,59.402516
+lejepa-clean-multiscale,jpeg-20,macro over domains,67.432265,70.09741,64.76712
+lejepa-clean-multiscale,jpeg-20,eurosat,,76.131687,70.244755
+lejepa-clean-multiscale,jpeg-20,galaxy10,,58.870968,51.163522
+lejepa-clean-multiscale,jpeg-20,imagenette,,75.289575,72.893082
+lejepa-clean-multiscale,seven-shift mean,macro over domains,65.048082,67.32003,62.776134
+lejepa-clean-multiscale,seven-shift mean,eurosat,,75.720165,72.227772
+lejepa-clean-multiscale,seven-shift mean,galaxy10,,59.389401,52.848158
+lejepa-clean-multiscale,seven-shift mean,imagenette,,66.850524,63.252471
+lejepa-degraded-multiscale,clean,macro over domains,73.988405,75.299677,72.677134
+lejepa-degraded-multiscale,clean,eurosat,,86.831276,82.937063
+lejepa-degraded-multiscale,clean,galaxy10,,65.322581,64.465409
+lejepa-degraded-multiscale,clean,imagenette,,73.745174,70.628931
+lejepa-degraded-multiscale,noise-0.05,macro over domains,73.047448,75.02586,71.069036
+lejepa-degraded-multiscale,noise-0.05,eurosat,,83.539095,79.370629
+lejepa-degraded-multiscale,noise-0.05,galaxy10,,68.951613,64.622642
+lejepa-degraded-multiscale,noise-0.05,imagenette,,72.586873,69.213836
+lejepa-degraded-multiscale,noise-0.10,macro over domains,71.022079,72.324392,69.719767
+lejepa-degraded-multiscale,noise-0.10,eurosat,,79.012346,76.958042
+lejepa-degraded-multiscale,noise-0.10,galaxy10,,66.532258,63.207547
+lejepa-degraded-multiscale,noise-0.10,imagenette,,71.428571,68.993711
+lejepa-degraded-multiscale,blur-1,macro over domains,73.528355,75.174097,71.882614
+lejepa-degraded-multiscale,blur-1,eurosat,,85.596708,82.062937
+lejepa-degraded-multiscale,blur-1,galaxy10,,67.33871,64.308176
+lejepa-degraded-multiscale,blur-1,imagenette,,72.586873,69.27673
+lejepa-degraded-multiscale,blur-2,macro over domains,70.842346,72.769633,68.915058
+lejepa-degraded-multiscale,blur-2,eurosat,,82.716049,77.342657
+lejepa-degraded-multiscale,blur-2,galaxy10,,65.322581,61.761006
+lejepa-degraded-multiscale,blur-2,imagenette,,70.27027,67.641509
+lejepa-degraded-multiscale,lowres-48,macro over domains,73.153634,74.922228,71.385041
+lejepa-degraded-multiscale,lowres-48,eurosat,,86.419753,80.979021
+lejepa-degraded-multiscale,lowres-48,galaxy10,,66.532258,64.496855
+lejepa-degraded-multiscale,lowres-48,imagenette,,71.814672,68.679245
+lejepa-degraded-multiscale,lowres-32,macro over domains,71.932799,74.090708,69.77489
+lejepa-degraded-multiscale,lowres-32,eurosat,,83.539095,78.601399
+lejepa-degraded-multiscale,lowres-32,galaxy10,,66.532258,62.767296
+lejepa-degraded-multiscale,lowres-32,imagenette,,72.200772,67.955975
+lejepa-degraded-multiscale,jpeg-20,macro over domains,72.048597,74.071172,70.026022
+lejepa-degraded-multiscale,jpeg-20,eurosat,,81.481481,76.713287
+lejepa-degraded-multiscale,jpeg-20,galaxy10,,68.145161,64.056604
+lejepa-degraded-multiscale,jpeg-20,imagenette,,72.586873,69.308176
+lejepa-degraded-multiscale,seven-shift mean,macro over domains,72.225037,74.054013,70.396061
+lejepa-degraded-multiscale,seven-shift mean,eurosat,,83.186361,78.861139
+lejepa-degraded-multiscale,seven-shift mean,galaxy10,,67.050691,63.602875
+lejepa-degraded-multiscale,seven-shift mean,imagenette,,71.924986,68.724169
+lejepa-continuation-multiscale,clean,macro over domains,73.941081,75.165445,72.716717
+lejepa-continuation-multiscale,clean,eurosat,,86.00823,82.867133
+lejepa-continuation-multiscale,clean,galaxy10,,66.129032,64.811321
+lejepa-continuation-multiscale,clean,imagenette,,73.359073,70.471698
+lejepa-continuation-multiscale,noise-0.05,macro over domains,73.751711,75.991788,71.511633
+lejepa-continuation-multiscale,noise-0.05,eurosat,,86.419753,79.440559
+lejepa-continuation-multiscale,noise-0.05,galaxy10,,69.354839,65.314465
+lejepa-continuation-multiscale,noise-0.05,imagenette,,72.200772,69.779874
+lejepa-continuation-multiscale,noise-0.10,macro over domains,71.495646,73.110775,69.880518
+lejepa-continuation-multiscale,noise-0.10,eurosat,,79.423868,77.062937
+lejepa-continuation-multiscale,noise-0.10,galaxy10,,66.935484,63.584906
+lejepa-continuation-multiscale,noise-0.10,imagenette,,72.972973,68.993711
+lejepa-continuation-multiscale,blur-1,macro over domains,73.808741,75.69184,71.925642
+lejepa-continuation-multiscale,blur-1,eurosat,,85.185185,81.783217
+lejepa-continuation-multiscale,blur-1,galaxy10,,68.145161,64.779874
+lejepa-continuation-multiscale,blur-1,imagenette,,73.745174,69.213836
+lejepa-continuation-multiscale,blur-2,macro over domains,71.059416,73.301559,68.817273
+lejepa-continuation-multiscale,blur-2,eurosat,,82.716049,77.552448
+lejepa-continuation-multiscale,blur-2,galaxy10,,66.532258,61.72956
+lejepa-continuation-multiscale,blur-2,imagenette,,70.656371,67.169811
+lejepa-continuation-multiscale,lowres-48,macro over domains,73.458764,75.316979,71.600548
+lejepa-continuation-multiscale,lowres-48,eurosat,,86.00823,81.153846
+lejepa-continuation-multiscale,lowres-48,galaxy10,,67.741935,64.465409
+lejepa-continuation-multiscale,lowres-48,imagenette,,72.200772,69.18239
+lejepa-continuation-multiscale,lowres-32,macro over domains,72.050234,74.365234,69.735233
+lejepa-continuation-multiscale,lowres-32,eurosat,,83.539095,78.356643
+lejepa-continuation-multiscale,lowres-32,galaxy10,,67.741935,62.767296
+lejepa-continuation-multiscale,lowres-32,imagenette,,71.814672,68.081761
+lejepa-continuation-multiscale,jpeg-20,macro over domains,72.046627,73.942472,70.150782
+lejepa-continuation-multiscale,jpeg-20,eurosat,,81.481481,77.307692
+lejepa-continuation-multiscale,jpeg-20,galaxy10,,68.145161,64.056604
+lejepa-continuation-multiscale,jpeg-20,imagenette,,72.200772,69.08805
+lejepa-continuation-multiscale,seven-shift mean,macro over domains,72.524448,74.531521,70.517376
+lejepa-continuation-multiscale,seven-shift mean,eurosat,,83.539095,78.951049
+lejepa-continuation-multiscale,seven-shift mean,galaxy10,,67.799539,63.814016
+lejepa-continuation-multiscale,seven-shift mean,imagenette,,72.255929,68.787062
+lejepa-final-single,clean,macro over domains,75.570096,76.49776,74.642433
+lejepa-final-single,clean,eurosat,,87.654321,84.965035
+lejepa-final-single,clean,galaxy10,,66.935484,65.534591
+lejepa-final-single,clean,imagenette,,74.903475,73.427673
+lejepa-final-single,noise-0.05,macro over domains,74.690793,76.349523,73.032062
+lejepa-final-single,noise-0.05,eurosat,,85.596708,81.643357
+lejepa-final-single,noise-0.05,galaxy10,,68.548387,65.345912
+lejepa-final-single,noise-0.05,imagenette,,74.903475,72.106918
+lejepa-final-single,noise-0.10,macro over domains,72.253157,73.642524,70.86379
+lejepa-final-single,noise-0.10,eurosat,,80.246914,78.251748
+lejepa-final-single,noise-0.10,galaxy10,,66.935484,63.710692
+lejepa-final-single,noise-0.10,imagenette,,73.745174,70.628931
+lejepa-final-single,blur-1,macro over domains,74.655075,75.685954,73.624196
+lejepa-final-single,blur-1,eurosat,,86.00823,83.671329
+lejepa-final-single,blur-1,galaxy10,,66.532258,65.345912
+lejepa-final-single,blur-1,imagenette,,74.517375,71.855346
+lejepa-final-single,blur-2,macro over domains,72.299267,74.368,70.230535
+lejepa-final-single,blur-2,eurosat,,83.950617,79.685315
+lejepa-final-single,blur-2,galaxy10,,67.33871,62.45283
+lejepa-final-single,blur-2,imagenette,,71.814672,68.553459
+lejepa-final-single,lowres-48,macro over domains,74.917123,76.49776,73.336485
+lejepa-final-single,lowres-48,eurosat,,87.654321,83.531469
+lejepa-final-single,lowres-48,galaxy10,,66.935484,65.157233
+lejepa-final-single,lowres-48,imagenette,,74.903475,71.320755
+lejepa-final-single,lowres-32,macro over domains,72.999226,74.630931,71.367521
+lejepa-final-single,lowres-32,eurosat,,84.773663,80.769231
+lejepa-final-single,lowres-32,galaxy10,,66.532258,63.836478
+lejepa-final-single,lowres-32,imagenette,,72.586873,69.496855
+lejepa-final-single,jpeg-20,macro over domains,73.739011,75.663652,71.81437
+lejepa-final-single,jpeg-20,eurosat,,83.539095,79.090909
+lejepa-final-single,jpeg-20,galaxy10,,68.548387,64.622642
+lejepa-final-single,jpeg-20,imagenette,,74.903475,71.72956
+lejepa-final-single,seven-shift mean,macro over domains,73.650522,75.262621,72.038423
+lejepa-final-single,seven-shift mean,eurosat,,84.538507,80.949051
+lejepa-final-single,seven-shift mean,galaxy10,,67.33871,64.3531
+lejepa-final-single,seven-shift mean,imagenette,,73.910645,70.813118
+lejepa-post-flip-raw,clean,macro over domains,75.290689,76.763812,73.817566
+lejepa-post-flip-raw,clean,eurosat,,87.242798,83.811189
+lejepa-post-flip-raw,clean,galaxy10,,68.145161,66.132075
+lejepa-post-flip-raw,clean,imagenette,,74.903475,71.509434
+lejepa-post-flip-raw,noise-0.05,macro over domains,74.412706,76.352643,72.472768
+lejepa-post-flip-raw,noise-0.05,eurosat,,84.36214,80.594406
+lejepa-post-flip-raw,noise-0.05,galaxy10,,70.564516,66.194969
+lejepa-post-flip-raw,noise-0.05,imagenette,,74.131274,70.628931
+lejepa-post-flip-raw,noise-0.10,macro over domains,72.253284,73.928289,70.578279
+lejepa-post-flip-raw,noise-0.10,eurosat,,81.069959,77.552448
+lejepa-post-flip-raw,noise-0.10,galaxy10,,67.741935,64.27673
+lejepa-post-flip-raw,noise-0.10,imagenette,,72.972973,69.90566
+lejepa-post-flip-raw,blur-1,macro over domains,74.820966,76.226354,73.415578
+lejepa-post-flip-raw,blur-1,eurosat,,86.419753,83.076923
+lejepa-post-flip-raw,blur-1,galaxy10,,67.741935,66.100629
+lejepa-post-flip-raw,blur-1,imagenette,,74.517375,71.069182
+lejepa-post-flip-raw,blur-2,macro over domains,72.432055,74.493934,70.370175
+lejepa-post-flip-raw,blur-2,eurosat,,83.539095,79.160839
+lejepa-post-flip-raw,blur-2,galaxy10,,67.741935,63.584906
+lejepa-post-flip-raw,blur-2,imagenette,,72.200772,68.36478
+lejepa-post-flip-raw,lowres-48,macro over domains,74.635163,76.114602,73.155723
+lejepa-post-flip-raw,lowres-48,eurosat,,87.242798,82.517483
+lejepa-post-flip-raw,lowres-48,galaxy10,,67.741935,66.415094
+lejepa-post-flip-raw,lowres-48,imagenette,,73.359073,70.534591
+lejepa-post-flip-raw,lowres-32,macro over domains,73.029342,74.628343,71.430341
+lejepa-post-flip-raw,lowres-32,eurosat,,83.539095,80.454545
+lejepa-post-flip-raw,lowres-32,galaxy10,,68.145161,64.465409
+lejepa-post-flip-raw,lowres-32,imagenette,,72.200772,69.371069
+lejepa-post-flip-raw,jpeg-20,macro over domains,72.300818,74.031567,70.570069
+lejepa-post-flip-raw,jpeg-20,eurosat,,79.835391,77.307692
+lejepa-post-flip-raw,jpeg-20,galaxy10,,67.741935,63.710692
+lejepa-post-flip-raw,jpeg-20,imagenette,,74.517375,70.691824
+lejepa-post-flip-raw,seven-shift mean,macro over domains,73.412048,75.110819,71.713276
+lejepa-post-flip-raw,seven-shift mean,eurosat,,83.715461,80.094905
+lejepa-post-flip-raw,seven-shift mean,galaxy10,,68.202765,64.964061
+lejepa-post-flip-raw,seven-shift mean,imagenette,,73.414231,70.080863
+lejepa-post-single,clean,macro over domains,74.370984,75.417137,73.32483
+lejepa-post-single,clean,eurosat,,86.00823,83.496503
+lejepa-post-single,clean,galaxy10,,65.725806,65.220126
+lejepa-post-single,clean,imagenette,,74.517375,71.257862
+lejepa-post-single,noise-0.05,macro over domains,73.993503,75.840431,72.146575
+lejepa-post-single,noise-0.05,eurosat,,85.596708,80.244755
+lejepa-post-single,noise-0.05,galaxy10,,68.951613,65.81761
+lejepa-post-single,noise-0.05,imagenette,,72.972973,70.377358
+lejepa-post-single,noise-0.10,macro over domains,71.81026,73.396363,70.224157
+lejepa-post-single,noise-0.10,eurosat,,81.069959,77.307692
+lejepa-post-single,noise-0.10,galaxy10,,66.532258,63.679245
+lejepa-post-single,noise-0.10,imagenette,,72.586873,69.685535
+lejepa-post-single,blur-1,macro over domains,74.038939,75.165445,72.912433
+lejepa-post-single,blur-1,eurosat,,86.00823,83.076923
+lejepa-post-single,blur-1,galaxy10,,66.129032,65.283019
+lejepa-post-single,blur-1,imagenette,,73.359073,70.377358
+lejepa-post-single,blur-2,macro over domains,71.582726,73.707374,69.458079
+lejepa-post-single,blur-2,eurosat,,83.950617,78.531469
+lejepa-post-single,blur-2,galaxy10,,66.129032,62.264151
+lejepa-post-single,blur-2,imagenette,,71.042471,67.578616
+lejepa-post-single,lowres-48,macro over domains,74.120767,75.571437,72.670097
+lejepa-post-single,lowres-48,eurosat,,86.419753,82.727273
+lejepa-post-single,lowres-48,galaxy10,,66.935484,65.283019
+lejepa-post-single,lowres-48,imagenette,,73.359073,70.0
+lejepa-post-single,lowres-32,macro over domains,72.136595,74.09624,70.176951
+lejepa-post-single,lowres-32,eurosat,,84.36214,79.65035
+lejepa-post-single,lowres-32,galaxy10,,65.725806,62.484277
+lejepa-post-single,lowres-32,imagenette,,72.200772,68.396226
+lejepa-post-single,jpeg-20,macro over domains,72.891004,74.740095,71.041914
+lejepa-post-single,jpeg-20,eurosat,,82.716049,77.937063
+lejepa-post-single,jpeg-20,galaxy10,,68.145161,64.779874
+lejepa-post-single,jpeg-20,imagenette,,73.359073,70.408805
+lejepa-post-single,seven-shift mean,macro over domains,72.939114,74.645341,71.232887
+lejepa-post-single,seven-shift mean,eurosat,,84.303351,79.925075
+lejepa-post-single,seven-shift mean,galaxy10,,66.935484,64.227314
+lejepa-post-single,seven-shift mean,imagenette,,72.697187,69.546271
+mae-hyb1600-single,clean,macro over domains,79.260662,80.234538,78.286787
+mae-hyb1600-single,clean,eurosat,,92.18107,90.174825
+mae-hyb1600-single,clean,galaxy10,,69.758065,66.792453
+mae-hyb1600-single,clean,imagenette,,78.764479,77.893082
+mae-hyb1600-single,noise-0.05,macro over domains,66.462429,68.092059,64.832798
+mae-hyb1600-single,noise-0.05,eurosat,,65.843621,62.202797
+mae-hyb1600-single,noise-0.05,galaxy10,,68.548387,65.786164
+mae-hyb1600-single,noise-0.05,imagenette,,69.88417,66.509434
+mae-hyb1600-single,noise-0.10,macro over domains,58.519965,60.375463,56.664468
+mae-hyb1600-single,noise-0.10,eurosat,,56.378601,55.559441
+mae-hyb1600-single,noise-0.10,galaxy10,,64.516129,57.358491
+mae-hyb1600-single,noise-0.10,imagenette,,60.23166,57.075472
+mae-hyb1600-single,blur-1,macro over domains,75.629779,77.025857,74.233701
+mae-hyb1600-single,blur-1,eurosat,,92.18107,90.27972
+mae-hyb1600-single,blur-1,galaxy10,,61.290323,56.289308
+mae-hyb1600-single,blur-1,imagenette,,77.606178,76.132075
+mae-hyb1600-single,blur-2,macro over domains,64.757219,68.181736,61.332703
+mae-hyb1600-single,blur-2,eurosat,,85.596708,81.293706
+mae-hyb1600-single,blur-2,galaxy10,,55.241935,47.830189
+mae-hyb1600-single,blur-2,imagenette,,63.706564,54.874214
+mae-hyb1600-single,lowres-48,macro over domains,73.421058,75.038447,71.803668
+mae-hyb1600-single,lowres-48,eurosat,,91.358025,88.146853
+mae-hyb1600-single,lowres-48,galaxy10,,58.467742,54.213836
+mae-hyb1600-single,lowres-48,imagenette,,75.289575,73.050314
+mae-hyb1600-single,lowres-32,macro over domains,68.475571,71.598852,65.352289
+mae-hyb1600-single,lowres-32,eurosat,,87.654321,82.377622
+mae-hyb1600-single,lowres-32,galaxy10,,57.258065,49.528302
+mae-hyb1600-single,lowres-32,imagenette,,69.88417,64.150943
+mae-hyb1600-single,jpeg-20,macro over domains,56.820297,59.926677,53.713917
+mae-hyb1600-single,jpeg-20,eurosat,,69.135802,63.846154
+mae-hyb1600-single,jpeg-20,galaxy10,,41.532258,31.886792
+mae-hyb1600-single,jpeg-20,imagenette,,69.111969,65.408805
+mae-hyb1600-single,seven-shift mean,macro over domains,66.298045,68.605584,63.990506
+mae-hyb1600-single,seven-shift mean,eurosat,,78.306878,74.815185
+mae-hyb1600-single,seven-shift mean,galaxy10,,58.12212,51.841869
+mae-hyb1600-single,seven-shift mean,imagenette,,69.387755,65.314465
+mae-fin-dl-single,clean,macro over domains,79.687354,81.029572,78.345135
+mae-fin-dl-single,clean,eurosat,,92.18107,90.664336
+mae-fin-dl-single,clean,galaxy10,,71.370968,67.327044
+mae-fin-dl-single,clean,imagenette,,79.53668,77.044025
+mae-fin-dl-single,noise-0.05,macro over domains,78.526325,80.097541,76.95511
+mae-fin-dl-single,noise-0.05,eurosat,,90.946502,88.286713
+mae-fin-dl-single,noise-0.05,galaxy10,,70.967742,66.257862
+mae-fin-dl-single,noise-0.05,imagenette,,78.378378,76.320755
+mae-fin-dl-single,noise-0.10,macro over domains,75.664813,77.645176,73.68445
+mae-fin-dl-single,noise-0.10,eurosat,,85.185185,82.342657
+mae-fin-dl-single,noise-0.10,galaxy10,,69.758065,63.238994
+mae-fin-dl-single,noise-0.10,imagenette,,77.992278,75.471698
+mae-fin-dl-single,blur-1,macro over domains,79.483042,81.043755,77.922329
+mae-fin-dl-single,blur-1,eurosat,,92.592593,90.559441
+mae-fin-dl-single,blur-1,galaxy10,,71.774194,66.63522
+mae-fin-dl-single,blur-1,imagenette,,78.764479,76.572327
+mae-fin-dl-single,blur-2,macro over domains,78.187398,79.582563,76.792233
+mae-fin-dl-single,blur-2,eurosat,,91.769547,89.055944
+mae-fin-dl-single,blur-2,galaxy10,,69.758065,66.63522
+mae-fin-dl-single,blur-2,imagenette,,77.220077,74.685535
+mae-fin-dl-single,lowres-48,macro over domains,79.202107,80.651946,77.752269
+mae-fin-dl-single,lowres-48,eurosat,,92.592593,90.48951
+mae-fin-dl-single,lowres-48,galaxy10,,71.370968,66.572327
+mae-fin-dl-single,lowres-48,imagenette,,77.992278,76.194969
+mae-fin-dl-single,lowres-32,macro over domains,78.198054,79.313746,77.082362
+mae-fin-dl-single,lowres-32,eurosat,,91.769547,89.58042
+mae-fin-dl-single,lowres-32,galaxy10,,68.951613,66.006289
+mae-fin-dl-single,lowres-32,imagenette,,77.220077,75.660377
+mae-fin-dl-single,jpeg-20,macro over domains,61.600397,64.455723,58.74507
+mae-fin-dl-single,jpeg-20,eurosat,,73.251029,67.587413
+mae-fin-dl-single,jpeg-20,galaxy10,,46.370968,38.207547
+mae-fin-dl-single,jpeg-20,imagenette,,73.745174,70.440252
+mae-fin-dl-single,seven-shift mean,macro over domains,75.837448,77.541493,74.133403
+mae-fin-dl-single,seven-shift mean,eurosat,,88.300999,85.414585
+mae-fin-dl-single,seven-shift mean,galaxy10,,66.993088,61.936208
+mae-fin-dl-single,seven-shift mean,imagenette,,77.330392,75.049416
+mae-hyb1600-flip-raw,clean,macro over domains,79.214042,80.234538,78.193546
+mae-hyb1600-flip-raw,clean,eurosat,,92.18107,89.895105
+mae-hyb1600-flip-raw,clean,galaxy10,,69.758065,67.044025
+mae-hyb1600-flip-raw,clean,imagenette,,78.764479,77.641509
+mae-hyb1600-flip-raw,noise-0.05,macro over domains,66.955164,68.752508,65.157819
+mae-hyb1600-flip-raw,noise-0.05,eurosat,,66.666667,62.517483
+mae-hyb1600-flip-raw,noise-0.05,galaxy10,,68.548387,65.81761
+mae-hyb1600-flip-raw,noise-0.05,imagenette,,71.042471,67.138365
+mae-hyb1600-flip-raw,noise-0.10,macro over domains,58.654295,60.089521,57.21907
+mae-hyb1600-flip-raw,noise-0.10,eurosat,,56.378601,56.468531
+mae-hyb1600-flip-raw,noise-0.10,galaxy10,,62.5,57.767296
+mae-hyb1600-flip-raw,noise-0.10,imagenette,,61.389961,57.421384
+mae-hyb1600-flip-raw,blur-1,macro over domains,75.692071,77.151614,74.232528
+mae-hyb1600-flip-raw,blur-1,eurosat,,92.592593,90.244755
+mae-hyb1600-flip-raw,blur-1,galaxy10,,60.483871,56.540881
+mae-hyb1600-flip-raw,blur-1,imagenette,,78.378378,75.91195
+mae-hyb1600-flip-raw,blur-2,macro over domains,65.01041,68.582196,61.438624
+mae-hyb1600-flip-raw,blur-2,eurosat,,85.185185,81.013986
+mae-hyb1600-flip-raw,blur-2,galaxy10,,56.854839,47.955975
+mae-hyb1600-flip-raw,blur-2,imagenette,,63.706564,55.345912
+mae-hyb1600-flip-raw,lowres-48,macro over domains,73.490608,75.172856,71.808359
+mae-hyb1600-flip-raw,lowres-48,eurosat,,91.358025,88.286713
+mae-hyb1600-flip-raw,lowres-48,galaxy10,,58.870968,54.245283
+mae-hyb1600-flip-raw,lowres-48,imagenette,,75.289575,72.893082
+mae-hyb1600-flip-raw,lowres-32,macro over domains,67.953812,70.417894,65.48973
+mae-hyb1600-flip-raw,lowres-32,eurosat,,86.831276,82.412587
+mae-hyb1600-flip-raw,lowres-32,galaxy10,,56.854839,49.496855
+mae-hyb1600-flip-raw,lowres-32,imagenette,,67.567568,64.559748
+mae-hyb1600-flip-raw,jpeg-20,macro over domains,56.698636,59.649563,53.747709
+mae-hyb1600-flip-raw,jpeg-20,eurosat,,67.901235,63.916084
+mae-hyb1600-flip-raw,jpeg-20,galaxy10,,41.935484,31.823899
+mae-hyb1600-flip-raw,jpeg-20,imagenette,,69.111969,65.503145
+mae-hyb1600-flip-raw,seven-shift mean,macro over domains,66.350714,68.545164,64.156263
+mae-hyb1600-flip-raw,seven-shift mean,eurosat,,78.130511,74.98002
+mae-hyb1600-flip-raw,seven-shift mean,galaxy10,,58.006912,51.949686
+mae-hyb1600-flip-raw,seven-shift mean,imagenette,,69.498069,65.539084
+mae-fin-dl-flip-raw,clean,macro over domains,79.353724,80.509063,78.198384
+mae-fin-dl-flip-raw,clean,eurosat,,92.18107,90.664336
+mae-fin-dl-flip-raw,clean,galaxy10,,70.967742,67.044025
+mae-fin-dl-flip-raw,clean,imagenette,,78.378378,76.886792
+mae-fin-dl-flip-raw,noise-0.05,macro over domains,78.476073,79.831666,77.120479
+mae-fin-dl-flip-raw,noise-0.05,eurosat,,90.534979,88.216783
+mae-fin-dl-flip-raw,noise-0.05,galaxy10,,70.967742,66.320755
+mae-fin-dl-flip-raw,noise-0.05,imagenette,,77.992278,76.823899
+mae-fin-dl-flip-raw,noise-0.10,macro over domains,76.056602,78.045459,74.067746
+mae-fin-dl-flip-raw,noise-0.10,eurosat,,85.596708,82.832168
+mae-fin-dl-flip-raw,noise-0.10,galaxy10,,70.16129,63.647799
+mae-fin-dl-flip-raw,noise-0.10,imagenette,,78.378378,75.72327
+mae-fin-dl-flip-raw,blur-1,macro over domains,79.322428,80.774938,77.869918
+mae-fin-dl-flip-raw,blur-1,eurosat,,92.592593,90.559441
+mae-fin-dl-flip-raw,blur-1,galaxy10,,70.967742,66.289308
+mae-fin-dl-flip-raw,blur-1,imagenette,,78.764479,76.761006
+mae-fin-dl-flip-raw,blur-2,macro over domains,78.148819,79.574089,76.723549
+mae-fin-dl-flip-raw,blur-2,eurosat,,91.358025,89.195804
+mae-fin-dl-flip-raw,blur-2,galaxy10,,69.758065,66.509434
+mae-fin-dl-flip-raw,blur-2,imagenette,,77.606178,74.465409
+mae-fin-dl-flip-raw,lowres-48,macro over domains,79.105559,80.383129,77.82799
+mae-fin-dl-flip-raw,lowres-48,eurosat,,92.592593,90.559441
+mae-fin-dl-flip-raw,lowres-48,galaxy10,,70.564516,66.666667
+mae-fin-dl-flip-raw,lowres-48,imagenette,,77.992278,76.257862
+mae-fin-dl-flip-raw,lowres-32,macro over domains,78.249535,79.448154,77.050916
+mae-fin-dl-flip-raw,lowres-32,eurosat,,91.769547,89.58042
+mae-fin-dl-flip-raw,lowres-32,galaxy10,,69.354839,65.943396
+mae-fin-dl-flip-raw,lowres-32,imagenette,,77.220077,75.628931
+mae-fin-dl-flip-raw,jpeg-20,macro over domains,62.085842,65.264763,58.906921
+mae-fin-dl-flip-raw,jpeg-20,eurosat,,74.485597,67.412587
+mae-fin-dl-flip-raw,jpeg-20,galaxy10,,47.177419,38.522013
+mae-fin-dl-flip-raw,jpeg-20,imagenette,,74.131274,70.786164
+mae-fin-dl-flip-raw,seven-shift mean,macro over domains,75.920694,77.617457,74.223931
+mae-fin-dl-flip-raw,seven-shift mean,eurosat,,88.418577,85.47952
+mae-fin-dl-flip-raw,seven-shift mean,galaxy10,,66.993088,61.985624
+mae-fin-dl-flip-raw,seven-shift mean,imagenette,,77.440706,75.206649
+mae-hyb1600-avgmaxstd,clean,macro over domains,77.848125,78.364589,77.331662
+mae-hyb1600-avgmaxstd,clean,eurosat,,90.534979,89.825175
+mae-hyb1600-avgmaxstd,clean,galaxy10,,67.33871,65.251572
+mae-hyb1600-avgmaxstd,clean,imagenette,,77.220077,76.918239
+mae-hyb1600-avgmaxstd,noise-0.05,macro over domains,66.240753,67.935171,64.546334
+mae-hyb1600-avgmaxstd,noise-0.05,eurosat,,64.197531,62.412587
+mae-hyb1600-avgmaxstd,noise-0.05,galaxy10,,68.951613,64.213836
+mae-hyb1600-avgmaxstd,noise-0.05,imagenette,,70.656371,67.012579
+mae-hyb1600-avgmaxstd,noise-0.10,macro over domains,57.606704,59.526641,55.686766
+mae-hyb1600-avgmaxstd,noise-0.10,eurosat,,54.320988,53.286713
+mae-hyb1600-avgmaxstd,noise-0.10,galaxy10,,62.096774,56.163522
+mae-hyb1600-avgmaxstd,noise-0.10,imagenette,,62.162162,57.610063
+mae-hyb1600-avgmaxstd,blur-1,macro over domains,75.921471,77.005966,74.836976
+mae-hyb1600-avgmaxstd,blur-1,eurosat,,91.769547,90.13986
+mae-hyb1600-avgmaxstd,blur-1,galaxy10,,60.483871,58.050314
+mae-hyb1600-avgmaxstd,blur-1,imagenette,,78.764479,76.320755
+mae-hyb1600-avgmaxstd,blur-2,macro over domains,66.319144,69.53153,63.106757
+mae-hyb1600-avgmaxstd,blur-2,eurosat,,85.596708,82.307692
+mae-hyb1600-avgmaxstd,blur-2,galaxy10,,59.677419,49.968553
+mae-hyb1600-avgmaxstd,blur-2,imagenette,,63.320463,57.044025
+mae-hyb1600-avgmaxstd,lowres-48,macro over domains,74.761098,76.514176,73.008019
+mae-hyb1600-avgmaxstd,lowres-48,eurosat,,90.946502,88.426573
+mae-hyb1600-avgmaxstd,lowres-48,galaxy10,,63.306452,57.798742
+mae-hyb1600-avgmaxstd,lowres-48,imagenette,,75.289575,72.798742
+mae-hyb1600-avgmaxstd,lowres-32,macro over domains,69.04846,71.476215,66.620706
+mae-hyb1600-avgmaxstd,lowres-32,eurosat,,86.00823,82.692308
+mae-hyb1600-avgmaxstd,lowres-32,galaxy10,,60.080645,53.427673
+mae-hyb1600-avgmaxstd,lowres-32,imagenette,,68.339768,63.742138
+mae-hyb1600-avgmaxstd,jpeg-20,macro over domains,57.459508,60.501327,54.417689
+mae-hyb1600-avgmaxstd,jpeg-20,eurosat,,69.547325,65.13986
+mae-hyb1600-avgmaxstd,jpeg-20,galaxy10,,45.16129,34.08805
+mae-hyb1600-avgmaxstd,jpeg-20,imagenette,,66.795367,64.025157
+mae-hyb1600-avgmaxstd,seven-shift mean,macro over domains,66.765305,68.92729,64.603321
+mae-hyb1600-avgmaxstd,seven-shift mean,eurosat,,77.483833,74.915085
+mae-hyb1600-avgmaxstd,seven-shift mean,galaxy10,,59.965438,53.387242
+mae-hyb1600-avgmaxstd,seven-shift mean,imagenette,,69.332598,65.507637

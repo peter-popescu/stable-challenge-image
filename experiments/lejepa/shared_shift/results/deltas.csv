@@ -1,0 +1,16 @@
+comparison,before,after,delta_C_pp,delta_S_pp,delta_relative_drop_pp,delta_noise-0.05_pp,delta_noise-0.10_pp,delta_blur-1_pp,delta_blur-2_pp,delta_lowres-48_pp,delta_lowres-32_pp,delta_jpeg-20_pp
+LeJEPA matched degradation (GAP),lejepa-clean-gap,lejepa-degraded-gap,-0.435111,7.364251,-10.58938,8.806669,16.708572,0.184899,11.075441,3.636703,5.920974,5.216497
+LeJEPA clean pooling,lejepa-clean-gap,lejepa-clean-multiscale,1.174383,0.744229,0.377602,0.86237,1.289422,0.175603,0.982182,0.549785,0.02505,1.325189
+LeJEPA multiscale degradation,lejepa-clean-multiscale,lejepa-degraded-multiscale,-0.756232,7.176955,-10.589607,9.011346,15.515937,0.607178,10.268644,3.598257,6.620991,4.616332
+LeJEPA degraded continuation,lejepa-degraded-multiscale,lejepa-continuation-multiscale,-0.047324,0.299412,-0.46741,0.704263,0.473567,0.280386,0.217071,0.30513,0.117435,-0.00197
+LeJEPA distillation vs continuation,lejepa-continuation-multiscale,lejepa-final-single,1.629015,1.126073,0.624231,0.939082,0.757511,0.846334,1.239851,1.458359,0.948993,1.692384
+LeJEPA submitted raw flip,lejepa-final-single,lejepa-final-flip-raw,0.807203,0.598109,0.246919,0.816115,0.576138,1.270997,0.727086,0.576375,0.573636,-0.353583
+"LeJEPA teacher swap, single view",lejepa-final-single,lejepa-post-single,-1.199113,-0.711408,-0.614817,-0.69729,-0.442897,-0.616136,-0.716541,-0.796356,-0.862631,-0.848007
+"LeJEPA teacher swap, raw flip",lejepa-final-flip-raw,lejepa-post-flip-raw,-1.086611,-0.836583,-0.29186,-1.094202,-0.576011,-1.105106,-0.594298,-0.858335,-0.54352,-1.08461
+LeJEPA newer student raw flip,lejepa-post-single,lejepa-post-flip-raw,0.919705,0.472934,0.569876,0.419203,0.443024,0.782027,0.849328,0.514396,0.892747,-0.590186
+Patrick broader recipe (native),mae-hyb1600-single,mae-fin-dl-single,0.426692,9.539403,-11.523151,12.063896,17.144847,3.853263,13.430179,5.78105,9.722483,4.7801
+"Patrick 1,600-epoch hybrid raw flip",mae-hyb1600-single,mae-hyb1600-flip-raw,-0.04662,0.052668,-0.115717,0.492735,0.13433,0.062292,0.253191,0.06955,-0.521758,-0.121661
+Patrick fin-dl-s0 raw flip,mae-fin-dl-single,mae-fin-dl-flip-raw,-0.33363,0.083246,-0.505026,-0.050253,0.391789,-0.160614,-0.038579,-0.096548,0.051481,0.485445
+Patrick fin-dl-s0 zoom/flip,mae-fin-dl-single,mae-fin-dl-zoom-flip,0.272231,1.272502,-1.267419,0.292732,0.076025,0.144544,0.212175,0.322054,0.278182,7.5818
+Patrick fin-dl-s0 zoom over raw flip,mae-fin-dl-flip-raw,mae-fin-dl-zoom-flip,0.605861,1.189256,-0.762393,0.342985,-0.315765,0.305158,0.250754,0.418603,0.226701,7.096354
+"Patrick 1,600-epoch hybrid pooling",mae-hyb1600-single,mae-hyb1600-avgmaxstd,-1.412537,0.46726,-2.11795,-0.221676,-0.913262,0.291692,1.561924,1.34004,0.57289,0.639211
